@@ -1,0 +1,348 @@
+
+
+
+%*********************************** Single Species; Multi Season - NSO Using MARK  ******************
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - Exampe}
+\begin{center}
+{\LARGE Single-Species Multi-Season Occupancy Studies}\\
+Analysis of Northern Spotted Owl study using \MARK.
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Start a new project and select the {\bf Robust Design Occupancy} 
+and the parameterization for the multi-season study.\\
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+Open the {\it NSO.inp} dataset in the OccupancySampleData folder.\\
+View the data.\\
+Enter the TOTAL number of sampling occasions and $\ldots$\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-002}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+$\ldots$ split into the primary sessions:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-003}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-004}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Fit the $\psi(1997), p(year), \epsilon(*), \gamma(*)$ model in the usual way.\\
+LOTS of PIMS! Remember that the actual entries in the PIM are not that important -- what is important
+is the pattern of the entries.\\
+\includegraphics[width=0.6 \textwidth]{Images/NSO-ssms-MARK-005}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Fit the $\psi(1997), p(year), \epsilon(*), \gamma(*)$ model in the usual way.\\
+More PIMS! 
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-006}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Specifying the $\psi(1997), p(year), \epsilon(*), \gamma(*)$ model in a different way:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-007}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-008}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Specifying the $\psi(1997), p(year), \epsilon(*), \gamma(*)$ model in a different way:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-009}\\
+$\ldots$ and repeat for other parameter sets.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Fit the $\psi(1997), p(year), \epsilon(*), \gamma(*)$ and look at  estimates:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-010}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-011}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+$\psi(1997), p(year), \epsilon(*), \gamma(*)$ DERIVED parameter estimates:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-012}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Fit the $\psi(1997), p(year), \epsilon(year), \gamma(year)$ model.\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-013}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-014}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+$\psi(1997), p(year), \epsilon(year), \gamma(year)$ derived estimates\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-015}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+What model would represent NO CHANGE IN OCCUPANCY over the multiple seasons?
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+What model would represent NO CHANGE IN OCCUPANCY over the multiple seasons, i.e.
+convert this to an `equivalent single season model=?\\
+\vspace{2mm}
+$\gamma_y=0$ and $\epsilon_y$=0 for all years.\\
+\vspace{2mm}
+Fit the model and FIX some parameters:\\
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-016}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-017}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+$\psi(1997), p(year), \epsilon(NONE), \gamma(NONE)$ has no support.
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-018}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+What model would represent RANDOM occupancy over seasons, i.e.\ no site fidelity between 
+seasons? \\
+\vspace{3mm}
+A RANDOM occupancy model says that occupancy in each season is a random process with no regard
+to sites being occupied or not occupied in previous seasons. For example, migrating birds
+return each year to select nesting sites but the process each year is independent of previous years.
+Site could be occupied for multiple years in a row, but this the result of random chance rather than
+any site fidelty.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+A RANDOM occupancy model implies that an occupied site in season $y$ has the same
+chance of being occupied in year $y+1$ (i.e.\ $(1-\epsilon_y)$ as
+does an unoccupied site in season $y$ being occupied in year $y+1$ (i.e.\ $\gamma_y$).\\
+\vspace{3mm}
+Or, $\ldots$ RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$.\\
+\vspace{3mm}
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+RANDOM occupancy implies that $\gamma_y$ = $(1-\epsilon_y)$.\\
+This is tricky!\\
+\vspace{3mm}
+Recall that 
+\begin{itemize}
+\item $logit(\gamma)=\log{\frac{\gamma}{1-\gamma}}$
+\item $logit(\epsilon)=\log{\frac{\epsilon}{1-\epsilon}}$
+\item $-logit(\epsilon)=-\log{\frac{\epsilon}{1-\epsilon}}=\log{\frac{1-\epsilon}{\epsilon}}$
+\end{itemize}
+\vspace{3mm}
+So $\ldots$ if $logit(\gamma)=-logit(\epsilon)$ then 
+$\log{\frac{\gamma}{1-\gamma}}= \log{\frac{1-\epsilon}{\epsilon}}$ and this implies
+$\epsilon = (1-\gamma)$ and vice-versa. \\
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$ 
+needs  $logit(\gamma)=-logit(\epsilon)$ and this is specified using the DESIGN Matrix of MARK:
+
+\vspace{3mm}
+Fit model: $\psi(1997), p(year), \epsilon(year), \gamma=1-\epsilon$  by starting with the PIMs
+in the usual way $\ldots$:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-019}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$ 
+needs  $logit(\gamma)=-logit(\epsilon)$ and this is specified using the DESIGN Matrix of MARK:
+
+
+$\ldots$ and then ask for the design matrix $\ldots$:
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-020}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$ 
+needs  $logit(\gamma)=-logit(\epsilon)$.
+\vspace{3mm}
+$\ldots$ and modify the design matrix to be $\ldots$ (why?)
+\includegraphics[width=.9 \textwidth]{Images/NSO-ssms-MARK-021}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+RUN the model and specify the LOGIT link:\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-022}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-023}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+Fit model: $\psi(1997), p(year), \epsilon(*), \gamma=1-\epsilon$ \\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-024}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+Fit model: $\psi(1997), p(year), \epsilon(*), \gamma=1-\epsilon$ \\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-025}\\
+
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+What model would represent a population in equilibrium in occupancy?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+What model would represent a population in equilibrium in occupancy?\\
+\vspace{3mm}
+\hspace{1cm}$\psi_{y+1}=\psi_y \rightarrow \psi_{EQ}=\frac{\gamma}{\gamma+\epsilon}$\\
+\vspace{3mm}
+Change data type to different parameterization:
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-026}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-027}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Equilibrium:\\
+Fit: $\psi(*), p(year), \gamma(year)$ (implicitly models $\epsilon(year))$\\
+Fit: $\psi(*), p(year), \epsilon(year)$ (implicitly models $\gamma(year))$\\
+Fit: $\psi(*), p(year), \epsilon(*)$ (implicitly models $\gamma(*))$\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-MARK-028}\\
+Delete one of the duplicate models before continuing.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \MARK}
+
+Conclusion:
+\begin{itemize}
+\item Changed in occupancy best represented by a Markov process (as expected), i.e.\ site fidelity at the species level (but not necessarily
+at the individual level).
+\item Random occupancy or no changes in occupancy have no support.
+\item Highest weight given to models in equilibrium (90\% of model weights).
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+

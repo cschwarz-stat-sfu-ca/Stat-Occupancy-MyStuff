@@ -1,0 +1,349 @@
+
+
+
+%*********************************** MultiState; Single Season - complete   ******************
+\begin{frame}
+\frametitle{Multiple States; Single-Season}
+\begin{center}
+{\LARGE Multiple-States Single-Season Occupancy Studies}
+\end{center}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season}
+Objectives:
+\begin{itemize}
+\item Estimate ``gross'' occupancy rates.
+\item Partition occupancy into a number of hierarchical states (e.g.\ non-breeders vs.\ breeders)
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Sampling Protocol}
+
+Sampling Protocol:
+\begin{itemize}
+\item Landscape divided (artificially or naturally) into $S$ patches or cells or SITES.
+
+\item Select $s << S$ sites at random (all sites have equal probability of selection).
+\item Visit each site $K$ times .
+\item Record detection or not detection of species in site $i$ in  survey $k$. 
+\item If occupancy detected, classify (with detection error) state of occupancy (e.g.\ adults seen, vs.\ adults seen with young.)
+[Most software can only deal with 2 states.]
+\end{itemize}
+Note:
+\begin{itemize}
+\item Two levels of false negatives, i.e.\ not detecting a species does not imply that site was unoccupied, and
+given that see an animal, no detection of breeding does not imply that breeding did not take place.
+\item States can be classified in a hierarchy.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Dynamics}
+
+Data: Detection/Encounter histories with ., 0, 1, and 2.
+\begin{itemize}
+\item 1021 Confirmed breeding status in survey 3.
+\item 0101 Occupied, but breeding status is unknown.
+\item 0000 Unsure if unoccupied or occupied.
+\end{itemize}
+
+Parameters:
+\begin{itemize}
+\item $\psi^{1}_i$ Prob( site $i$ is occupied regardless of state).
+\item $\psi^2_i$ Prob( site $i$  in state 2  (typically breeders) given that site is occupied.
+\item $p^1_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 1, non-breeder).
+\item $p^2_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 2, breeder).
+\item $\delta_{ij}$ Prob( identify as breeder (state 2) in site $i$ in survey $j$ given that site is occupied, in state 2, and species detected).
+\end{itemize}
+Then Prob(occupied in state 2) = $\psi^1 \psi^2$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Dynamics}
+
+Parameters:
+\begin{itemize}
+\item $\psi^{1}_i$ Prob( site $i$ is occupied regardless of state).
+\item $\psi^2_i$ Prob( site $i$  in state 2  (typically breeders) given that site is occupied.
+\item $p^1_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 1, non-breeder).
+\item $p^2_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 2, breeder).
+\item $\delta_{ij}$ Prob( identify as breeder (state 2) in site $i$ in survey $j$ given that site is occupied, in state 2, and species detected).
+\end{itemize}
+
+Prob(1021) =\\
+$$\psi^1_i \psi^2_i p^2_{i1}(1-\delta_{i1}) (1-p^2_{i2}) p^2_{i3}\delta_{i3} p^2_{i4}(1-\delta_{i4})$$
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Dynamics}
+
+Parameters:
+\begin{itemize}
+\item $\psi^{1}_i$ Prob( site $i$ is occupied regardless of state).
+\item $\psi^2_i$ Prob( site $i$  in state 2  (typically breeders) given that site is occupied.
+\item $p^1_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 1, non-breeder).
+\item $p^2_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 2, breeder).
+\item $\delta_{ij}$ Prob( identify as breeder (state 2) in site $i$ in survey $j$ given that site is occupied, in state 2, and species detected).
+\end{itemize}
+
+Prob(0101) =\\
+$$\psi^1_i (1-\psi^2_i) \left[{(1-p^1_{i1}) p^1_{i2}  (1-p^1_{i3}) p^1_{i4}}\right] + $$
+$$\psi^1_i  \psi^2_i \left[{(1-p^2_{i1}) p^2_{i2} (1-\delta_{i2}) (1-p^2_{i3}) p^2_{i4}(1-\delta_{i4})}\right]$$
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Dynamics}
+
+Parameters:
+\begin{itemize}
+\item $\psi^{1}_i$ Prob( site $i$ is occupied regardless of state).
+\item $\psi^2_i$ Prob( site $i$  in state 2  (typically breeders) given that site is occupied.
+\item $p^1_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 1, non-breeder).
+\item $p^2_{ij}$ Prob( detection in site $i$ in survey $j$ given that in state 2, breeder).
+\item $\delta_{ij}$ Prob( identify as breeder (state 2) in site $i$ in survey $j$ given that site is occupied, in state 2, and species detected).
+\end{itemize}
+
+Prob(0000) = Long and messy expression!
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Assumptions}
+
+\begin{enumerate}
+\item Occupancy STATE of sites is constant during season (closure).
+\item Probability of occupancy in each state ($\psi^1, \psi^2$) is equal across all sites (homogeneity) unless modified by covariates.
+\item Probability of detection ($p^1, p^2$) given occupancy is equal across all sites (homogeneity) unless modified by covaraites.
+\item Detection in each survey of a site is independent of those on other surveys
+\item Detections  at each site are independent
+\item No false positives.
+\item {\LARGE NEW} Reproduction has occurred at start of ``season'' and evidence
+of reproduction continues for entire season (i.e.\ reproduction doesn't start in survey 5 or 10, and you must know
+that breeding took place even after chicks fledged).
+\item {\LARGE NEW} Evidence of states independent across surveys. Not valid to return to a new nest once chick found in subsequent surveys as
+no longer independent. Truncate record at confirmed reproduction and fill remainder with missing values.
+ \end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Biological Hypotheses}
+
+\begin{enumerate}
+\item Do different habitats have different occupancy in state 1 and state 2?
+\item Is detection in state 1 and state 2 the same?
+\item Sink and Source habitat identification.
+\end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Nichols et al (2007) Ecology 88:1395-1400 looked at breeding and non-breeding California Spotted Owls 
+in $s=54$ sites over $k=5$ surveys.\\
+\bigskip
+Hand-fed mice confirmed occupancy; breeding status only confirmed when owl took mouse to nest.\\
+\bigskip
+\begin{itemize}
+\item . = site not visited.
+\item 0 = owl not detected.
+\item 1 = owl detected, but no detection of young.
+\item 2 = owl detected, along with evidence of young.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+\begin{center}
+{\Large Using MARK}
+\end{center}
+
+Locate the data file, and start MARK in the usual fashion:\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Biological models:
+\begin{itemize}
+\item $p^s_{it}=p$, or $p^s_{it}=p^s$ or $p^s_{it}=p_t$ or $p^s_{it}=p^s_{it}$
+\item $\delta_{it}=\delta$ or $\delta_{it}=\delta_{it}$ or $\delta_{it}=\delta^{12}~or~\delta^{345}$  based on it being ``hard'' to detect reproduction early and ``easier'' to detect 
+reproduction later in season.
+\end{itemize}
+
+Start by fitting the the model $\psi^1, \psi^2, p(*,*), \delta(*)$
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Model $\psi^1, \psi^2, p(*,*), \delta(*)$\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-002}\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-003}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Model $\psi^1, \psi^2, p(*,*), \delta(*)$ results. Interpret these.
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-004}\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-005}\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-006}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Other models to fit:
+\begin{itemize}
+\item $\psi^1, \psi^2, p(*,t), \delta(*)$
+\item $\psi^1, \psi^2, p(s,*), \delta(*)$
+\item $\psi^1, \psi^2, p(s,t), \delta(*)$
+\item $\psi^1, \psi^2, p(*,*), \delta(12,345)$ 
+\item $\psi^1, \psi^2, p(*,t), \delta(12,345)$ 
+\end{itemize}
+Results:\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-007}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Results:\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-008}\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-MARK-009}\\
+Unfortunately, GOF and $\widehat{c}$ not yet implemented in MARK.
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+\begin{center}
+{\Large Using PRESENCE}
+\end{center}
+
+Locate the data file, start PRESENCE, and enter the data in the usual fashion:\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-PRESENCE-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+
+Biological models:
+\begin{itemize}
+\item $p^s_{it}=p$, or $p^s_{it}=p^s$ or $p^s_{it}=p_t$ or $p^s_{it}=p^s_{it}$
+\item $\delta_{it}=\delta$ or $\delta_{it}=\delta_{it}$ or $\delta_{it}=\delta^{12}~or~\delta^{345}$  based on it being ``hard'' to detect reproduction early and ``easier'' to detect 
+reproduction later in season.
+\end{itemize}
+
+Start by fiting the the model $\psi^1, \psi^2, p(*,*), \delta(*)$.\\
+Note: PRESENCE uses $R$ for $\psi^2$.\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Model $\psi^1, \psi^2, p(*,*), \delta(*)$\\
+\includegraphics[width=0.25 \textwidth]{Images/CalSpotOwl-PRESENCE-002}
+\includegraphics[width=0.25 \textwidth]{Images/CalSpotOwl-PRESENCE-003}
+\includegraphics[width=0.25 \textwidth]{Images/CalSpotOwl-PRESENCE-004}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Model $\psi^1, \psi^2, p(*,*), \delta(*)$ results. Interpret these.
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-PRESENCE-005}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Other models to fit:
+\begin{itemize}
+\item $\psi^1, \psi^2, p(*,t), \delta(*)$
+\item $\psi^1, \psi^2, p(s,*), \delta(*)$
+\item $\psi^1, \psi^2, p(s,t), \delta(*)$
+\item $\psi^1, \psi^2, p(*,*), \delta(12,345)$ 
+\item $\psi^1, \psi^2, p(*,t), \delta(12,345)$ 
+\end{itemize}
+Results:\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-PRESENCE-006}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Multiple States; Single-Season - Example}
+
+Results:\\
+\includegraphics[width=\textwidth]{Images/CalSpotOwl-PRESENCE-007}\\
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

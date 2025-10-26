@@ -1,0 +1,116 @@
+
+
+
+%*********************************** Single Species; Single Season  Missing Values and GOF ******************
+% for umarked and JAGS
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values}
+
+Missing Completely at Random:
+\begin{itemize}
+\item Bad weather 
+\item Equipment breakdown 
+\end{itemize}
+
+Modify histories in input files as follows:
+\begin{itemize}
+\item \PRESENCE: Use a ``-'' (hyphen) to represent a missing value.
+\item \MARK: Use a ``.'' (period) to represent a missing value.
+\item \RPresence: Use NA to represent a missing value
+\item \RMark: Use a ``.'' (period) to represent a missing value in the \textit{ch} variable in the data.frame.
+\item \unmarked: Use NA to represent a missing value
+\item \JAGS: Need to delete the missing values
+\end{itemize}
+Do NOT use a 0 to represent a missing value!
+
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \JAGS}
+
+You must remove any missing values from the input vector to \JAGS.
+\begin{lstlisting}
+input.data <- readxl::read_excel("Blue_Ridge_pg99.xls",
+                                 sheet="SomeMissingValues",
+                                 na='-',
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+...
+# Remove misstng values in History, Site, Visit, and any other observation covariates
+no.visit <- is.na(History)
+
+Site   <- Site   [ !no.visit]
+Visit  <- Visit  [ !no.visit]
+History<- History[ !no.visit]
+
+\end{lstlisting}
+Any covariates (e.g. Time) will be ignored for missing values
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+%-----------------------------------------------
+%-----------------------------------------------
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \JAGS}
+
+Common practice is to compute Bayesian posterior predictive checks.\\
+Beyond the scope of this workshop.
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,177 @@
+
+
+
+%*********************************** Grand  : Summary ****************
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+
+\begin{center}
+{\LARGE Occupancy Modeling Final Summary}
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+
+Key parameters of interest:
+\begin{itemize}
+\item Occupancy
+\begin{itemize}
+\item in its own right; or
+\item a function of covariates; or
+\item a function of state; or
+\item a function of other species.
+\end{itemize}
+\item Colonization and Local Extinction at the site level 
+\item Transition among states
+\item Competition among species.
+\end{itemize}
+Key problem is to account for FALSE NEGATIVES, i.e.\ failing to detect a species in a site does not mean the site is
+unoccupied because detection $< 1$. This requires multiple surveys of the same site.
+
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+ 
+Planning considerations:
+\begin{itemize}
+\item Definition of ``occupancy''. Occupancy $\ne$ Usage!
+\item Ensure closure during a season within a site.
+\begin{itemize}
+\item Don't make span of visits within a season too long
+\item Don't make a site too small
+\end{itemize}
+\item Seasons vs.\ sites vs.\ visits.
+\begin{itemize}
+\item Aim for $0.85+$ detection over $K$ visits $p*=1-(1-p)^K \ge 0.85$
+\item Measure enough SITES to obtain desired precision in estimated occupancy.
+\item Fewer sites measured longer is better to study dynamics of occupancy.
+\item Use GENPRES to study a proposed design for bias and precision. Consider hybrid designs.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+
+Types of models we covered.
+\begin{itemize}
+\item Single-Species Single-season.
+\item Single-Species Multi-season .
+
+%\item Single-Species Single-season-heterogeneity. Mixture and Royle/Nichols models.
+\item Two-species Single-season.
+\item Multi-state Single-season.
+%\item Single-species Multi-season-heterogeneity. Mixture model.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+
+Other models we did NOT cover in this short course:
+\begin{itemize}
+\item Single-season-multi-method model - uses data similar to the multi-season model data, except that each survey within a season represents a different method of detection, instead of just another survey.
+
+\item Spatial-dependence model - Accounts for spatial correlation when surveys are chosen non-randomly.
+\item False-positive detection model - Relaxes assumption that no detections occur when the 
+species is absent and estimates the probability of a false detection.
+
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+
+Other models we did NOT cover in this short course (continued):
+\begin{itemize}
+\item Multi-season multi-state models - extension of multi-state single-season model.
+\item Multi-season-two-species model - computes occupancy, colonization, extinction and detection probabilities with interactions when there two species present.
+\item Staggered-entry model - relaxes closure assumption such that a site may -locally colonize and go locally extinct once during the surveys (i.e.\ delayed arrival and/or early departure).
+\item Integrated-habitat-occupancy models - models changes in occupancy state in relation to changes in habitat state.
+
+\item Royle-point-count Single-season model - Uses species counts instead of just presence/absence .
+\item Multi-event models. Extension of detect/not detect to more than 2 classes, e.g.\ no detect, low call, medium calls, high
+calls in anuran surveys which map to 3 abundance classes with detection error. For example, the actual abundance could be
+high, but only a medium number of calls is observed.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+ 
+Analysis
+\begin{enumerate}
+\item Unit of analysis is the occupancy history, i.e.\ 011..01 for each site.
+\item Develop a suite of models based on biological principles. 
+\item Maximum Likelihood used to fit models.
+\item AIC(c) used to rank models followed by model averaging.
+\item Software
+\begin{itemize}
+\item MARK, PRESENCE - stand alone
+\item \RMark, \RPresence - advantages/disadvantages of scripting.
+\item \JAGS (Bayesian methods) - for more complex models esp. with spatial effectis
+\item \unmarked - not very user friendly.
+\item GENPRES for planning studies
+\end{itemize}
+\end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Occupancy Modeling - Final Summary}
+\begin{center}
+Where to get help?
+\end{center}
+
+\begin{itemize}
+\item PhiDot forum \url{http://www.phidot.org/forum/index.php}
+\item cschwarz.stat.sfu.ca@gmail.com
+\end{itemize}
+\vspace{1cm}
+\begin{center}
+{\LARGE DON'T PANIC!}
+\end{center}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

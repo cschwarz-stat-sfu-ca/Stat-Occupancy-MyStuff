@@ -1,0 +1,626 @@
+
+
+
+%*********************************** Single Species; Single Season  Covariates ******************
+% Using Presence software
+
+\begin{frame}
+\frametitle{Single Species; Single-Season}
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Covariates and \PRESENCE}
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Mahoenui giant weta ({\it Deinacrida mahoenui}) is endemic to New Zealand and under stress from rats and other predators.
+
+72 circular plots (3 m radius, primarily prickly gorse plants) were surveyed for weta.\\
+Each plot surveyed 3-5 times.
+
+Covariates to be considered:
+\begin{itemize}
+\item Observer. Three different observers and not every plot surveyed by each observer.
+\item Browse. Was each site browsed by goats, yes or no.
+\end{itemize}
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Open the Weta file and look at how the data have been entered.
+
+Detection histories include many missing values. Are these MCAR?
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-001}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Browse covariate entered as two indicator variables (this has implications later on).
+No missing values allowed in site-level covariate.
+
+\includegraphics[]{Images/weta-covariates-presence-002}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Observer covariate entered as three sets of indicator variables that span all five
+sampling occasions (why?), and has many missing values (why?) (this has implications later on).
+
+Observer 1 covariate values (other observers similar):\\
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-003}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Start PRESENCE and start a new project:
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-004}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cut and paste the detection histories and adjust the number of occasions/seasons,
+number of site covariates, and number of sampling covariates:
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-005}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cut and paste the site covariate. Because these are FIXED for the study,
+there is only one tab. 
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-006}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cut and paste the three observer covariate sets. Because these vary by occassion and by site,
+you need a separate covariate set for each observer. Rename the covariate (look under the Edit menu item).
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-007}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Create a new folder, and save the detection histories and covarariates into *.pao files
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-008}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Check that you are ready to go:
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-009}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fit the $\psi(*), p(*)$ model and look at estimates.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-010}\\
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-011}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fitting a model where occupancy varies by browse. [Doesn't make sense
+to model occupancy as a function of observer - why?]
+
+There are several (equivalent) ways to do this.
+\begin{itemize}
+\item Cell-effects approach.\\
+$$logit(\psi) = \alpha_1 + \alpha_2 (browse)$$
+This requires a design matrix with an initial column of 1's (for $\alpha_1$) and
+a second column of 0/1's to indicate if browsed (for $\alpha_2$).\\
+$\alpha_1$ is interpreted as the logit(occupancy) for the (baseline) of unbrowsed and
+$\alpha_2$ is the difference in logits between unbrowsed and browsed.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+
+Models where occupancy varies by browse.
+\begin{itemize}
+\item Cell-means approach.\\
+$$logit(\psi) = \alpha_1 (unbrowsed) + \alpha_2 (browsed)$$
+This requires a design matrix with initial columns of 0/1's to indicate UNbrowsed,
+and second column of 0/1's to indicate Browsed.\\
+$\alpha_1$ is interpreted as the logit (occupancy) for the unbrowsed sites and
+$\alpha_2$ is interpreted as the logit(occupancy) for the browsed sites directly.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach: Fit Custom Model
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-012}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach: Add a second column to design matrix for occupancy
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-013}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach: Place the {\it Browse} covariate in second column of design matrix.
+
+\includegraphics[width=0.70 \textwidth]{Images/weta-covariates-presence-014}\\
+\includegraphics[width=0.70 \textwidth]{Images/weta-covariates-presence-015}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach: Run the model (give a sensible model name)
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-016}\\
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-017}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach: Look at the estimates -- $\alpha_2$ is the difference in logit(occupancy) between
+the two browse classes.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-018}\\
+
+\begin{align*}
+logit(\psi_{unbrowsed}) =& \alpha_1 (1) + \alpha_2 (0) = -0.076  \\
+       \psi_{unbrowsed}   =& 1/(1+exp(-(-0.076)) = 0.4810 \\
+logit(\psi_{browsed}       =& \alpha_1(1) + \alpha_2 (1) = -0.076+1.23 = 1.1493\\
+        \psi_{browsed}      =& 1/(1+exp(-(1.1493)) = 0.7594.    
+\end{align*}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach: Look at the estimates for each site. Site 1=browsed, Site 4=unbrowsed.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-019}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-effects approach:  $\alpha_2$ is the difference in logit(occupancy) between
+the two browse classes or $\exp{\alpha_2}$ is the ODDS-RATIO of occupancy in browsed vs.\ unbrowsed
+sites.\\[3mm]
+
+The odds of occupancy in browsed sites are 
+$\exp(1.23) = 3.42$
+times larger than in unbrowsed sites.\\[3mm]
+
+The 95\% c.i. for the odds ratio is found as ($\exp(1.24-2\times 0.72)$, $\exp(1.24+2\times 0.72$) = (0.82, 14.6).
+Note that this covers the value of 1, so there isn't very strong evidence of a browse effect.\\[3mm]
+The $\Delta AIC$ is also within 2 units of the model with no browse effect, so the evidence for a browse effect is minimal.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-means approach:  Fit a custom model, create two columns in the design matrix for $\psi$
+but now use the browse/unbrowsed indicator variables directly:
+
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-020}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-means approach:  Fit the model, notice that the AIC results are identical between the two approaches.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-021}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Cell-means approach:  Now the estimates for each browse class are given directly:
+
+\begin{align*}
+logit(\psi_{unbrowsed}) =& \alpha_1 (0) + \alpha_2(1) = -0.076  \\
+       \psi_{unbrowsed}   =& 1/(1+exp(-(-0.076)) = 0.4810 \\
+logit(\psi_{browsed}       =& \alpha_1(1) + \alpha_2 (0) = 1.1493\\
+        \psi_{browsed}      =& 1/(1+exp(-(1.1493)) = 0.7594.    
+\end{align*}
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-022}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Which approach is better? 
+\begin{itemize}
+\item For a single covariate, it makes no difference.
+\item For more than one covariate, use the cell effects approach where a factor with $m$ levels has $m-1$ indicator variables
+and columns in the design matrix. Otherwise you can end up with a design matrix that is not full rank.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability also depends on browse status of the site. i.e.\
+$\psi(browse), p(browse)$. Hint: You can retrieve the design matrices from models already
+done.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability also depends on browse status of the site
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-023}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability also depends on browse status of the site.
+What does $\Delta AIC$ tell you?
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-024}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability also depends on browse status of the site.
+Can you estimate the actual occupancy and detection probabilities in browsed/unbrowsed sites?
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-025}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability also depends on browse status of the site.
+Estimates of occupancy and detection in the two types of sites.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-026}\\
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-027}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability depends on the visit 
+$\psi(browse), p(t)$.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability depends on the visit 
+$\psi(browse), p(t)$.
+
+\includegraphics[width=0.50 \textwidth]{Images/weta-covariates-presence-028}
+\includegraphics[width=0.43 \textwidth]{Images/weta-covariates-presence-028b}\\
+Either design matrix works (why?) but have different interpretation of estimates (why?).
+
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability depends on the visit 
+$\psi(browse), p(t)$. Estimate temporal effects.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-029}\\
+
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability depends on the observer, but NOT on time
+$\psi(browse), p(observer)$. Hint: 3 observers need 2 NEW indicator columns. What does
+the intercept now mean?
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability depends on the observer, but NOT on time
+$\psi(browse), p(observer)$.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-030}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Try fitting a model where detectability depends on the observer, but NOT on time
+$\psi(browse), p(observer)$. Interpret the estimates.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-031}\\
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-032}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+{\bf Joint effects of covariates}.\\
+Suppose that detectability depended both on occasion effects and observer effects.
+There are two types of models:
+\begin{itemize}
+\item Additive models. Observers vary among themselves, but are consistent among occasions. For example, one
+observer has a lower (and consistent) detectability in all occasions even though the detectability varies over occasions.
+Notation is $p(t~ +~ obs)$. Append columns for each covariate.
+\item Interaction models. Observers are not consistent over occasions. In some days, observer 1 is worst; on other
+days observer 2 is worst, etc. Notation is $p(t~*~obs)$. Append columns and then append multiplication of columns.
+\end{itemize}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fit the model: $\psi(browse), p(observer~+~time)$. 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Model: $\psi(browse), p(observer~+~time)$. 
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-033}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Model: $\psi(browse), p(observer~+~time)$. 
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-034}\\
+
+Examine and interpret the estimates.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fit the model: $\psi(browse), p(observer ~ * ~time)$. 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fit the model: $\psi(browse), p(observer ~ * ~time)$. 
+Notice how ``columns are multiplied'' after the intercept column.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-035}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fit the model: $\psi(browse), p(observer ~ * ~time)$. 
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-036}\\
+This model has same support as additive model, so don't include in final model table.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+Fit the following models: 
+\begin{itemize}
+\item $\psi(browse), p(observer ~ + ~time ~+~ browse)$. 
+\item $\psi(*), p(observer ~ + ~time ~+~ browse)$.
+\item $\psi(*), p(observer ~ + ~time )$.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - PRESENCE}
+
+What do you conclude?
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-presence-037}\\
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,658 @@
+
+
+
+%*********************************** Single Species; Single Season  Covariates - RMark ******************
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Covariates and \RMark}
+\end{center}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Site-level covariates.
+\begin{itemize}
+\item Continuous covariates
+\begin{itemize}
+\item Enter as a numeric columns in the history data frame.
+\item Specify variable name in formula, e.g. $Psi=list(formula= \sim Area)$.
+\end{itemize}
+
+\item Categorical covariates
+\begin{itemize}
+\item Enter as a alphanumeric columns in the history data frame and declare as a factor.
+\item Specify the categorical covariates in the {\it groups=} option in the \function{process.data()} function.
+\item Specify variable name in formula, e.g. $Psi=list(formula=\sim Browse)$.
+\end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Visit (Survey)-level covariates. The value of the covariate is applicable to ALL sites on this visit.
+\begin{itemize}
+\item Continuous covariates
+\begin{itemize}
+\item Enter as a numeric columns in the {\it ddl} for $p$
+\item Specify variable name in formula, e.g. $p=list(formula=\sim temperature)$.
+\end{itemize}
+
+\item Categorical covariates
+\begin{itemize}
+\item Enter as a alphanumeric columns in the {\it ddl} for $p$
+\item  Specify variable name in formula, e.g. $p=list(formula=\sim snowing)$ where {\it snowing} is coded as y/n.
+\end{itemize}
+
+\end{itemize}
+\begin{lstlisting}
+my.ddl <- make.design(my.data)
+my.ddl$p$snowing <- .....
+my.ddl$p$temperature <- ....
+
+RMark::mark(my.data, ddl=my.ddl, .....)
+\end{lstlisting}
+
+
+
+\end{frame}
+
+
+\begin{frame}[fragile, allowframebreaks]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Visit $\times$ Site (Sampling)-level covariates. The value of the covariate is applicable to a particular visit at a particular site.\\
+THIS IS MESSY!
+\begin{itemize}
+\item Continuous covariates
+\begin{itemize}
+\item Need a separate column for each visit names as {\it CovName1 CovName2 CovName3 ...}  in the {\it input.history}
+\item Specify variable name in formula, e.g. $p=list(formula=\sim CovName)$.
+\end{itemize}
+
+\item Categorical covariates (MESSY)
+\begin{itemize}
+\item You must create $K-1$ indicator variables for the $K$ categories. 
+\item Need $K-1 \times n.visits$ columns labelled as {\it Cov21 Cov22 Cov22 Cov23 ..} where CovIV represents the indicator variable I for visit V for the covariates and
+$I$ ranges from $2, \ldots, K$ and $V$ ranges from $1, \ldots, n.visits$.
+\item Specify variable name in formula, e.g. $p=list(formula=\sim Cov2 +Cov3+Cov4 ...)$.
+\end{itemize}
+The \function{make.time.factor()} is helpful here.
+
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Mahoenui giant weta ({\it Deinacrida mahoenui}) is endemic to New Zealand and under stress from rats and other predators.
+
+72 circular plots (3 m radius, primarily prickly gorse plants) were surveyed for weta.\\
+Each plot surveyed 3-5 times.
+
+Covariates to be considered:
+\begin{itemize}
+\item Observer. Three different observers and not every plot surveyed by each observer.
+\item Browse. Was each site browsed by goats, yes or no.
+\end{itemize}
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\[2mm]
+
+1. Capture History\\
+Get $n_{sites} \times n_{visit}$ data.frame (or matrix) of 1, 0, or NAs
+
+\begin{lstlisting}
+input.data <- readxl::read_excel(file.path("..","weta.xls"),
+                                    sheet="detection_histories",
+                                    na="-",
+                                    col_names=FALSE)  # notice no column names in row 1 of data file. 
+input.history <- data.frame(freq=1,
+                            ch=apply(input.data[,1:5],1,paste, collapse=""), stringsAsFactors=FALSE)
+input.history$ch <- gsub("NA",".", input.history$ch, fixed=TRUE)
+head(input.history)
+\end{lstlisting}
+Detection histories include many missing values. Are these MCAR?\\
+Check the detection histories carefully.
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\[2mm]
+2. Site Covariates\\
+Get $n_{sites} \times n_{site-covariates}$ data.frame of site covariates.
+\begin{itemize}
+\item Continuous covariates occupy 1 column
+\item Categorical covariates can either be alpha-numeric code or a set of indicator variables.
+\end{itemize}
+With modern software, the former is preferred.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\[2mm]
+2a. Site Covariates categorical and/or continuous) are added to the input.history data frame\\
+\begin{lstlisting}
+site_covar <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="site_covar",
+                                 na="-",
+                                 col_names=TRUE)  # notice col_names in row 1 of table. 
+
+# Create an alternate site level covariate that is a categorical variable 
+input.history$BrowCat <-factor( site.covar$BrowsCat) 
+xtabs(~BrowCat, data=input.history, exclude=NULL, na.action=na.pass)
+\end{lstlisting}
+NO MISSING Values allowed for site-level convariates
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\[2mm]
+2b. Visit level covariates (same for all sites) entered using \textit{ddl} as seen earlier. 
+
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\[2mm]
+3. Visit x Site Covariates - HARD\\
+\begin{lstlisting}
+# Get the individual covariates. 
+obs1 <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="Obs1",
+                                 na="-",
+                                 col_names=FALSE) 
+....
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\
+3. Visit x Site Covariates - HARD\\
+
+Must create (\# levels-1) x (\# times) covariates in data frame. \\
+E.g. Observer21 Observer31 Observer22 Observer32 Observer23 Observer33 Observer24 Obsever34 Observer25 Observer35
+
+See code in \textit{weta.R}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Getting the data into \RMark.\\
+Finally, process the data in the usual way.\\
+NOTE: categorical site-level covariates (e.g. browse category) must be entered as a "group" variable.\\
+Visit level covariates are entered using \textit{ddl}'s. (not shown here).\\
+SitexVisit covariates are tedious.\\
+\begin{lstlisting}
+weta.data <- process.data(data=input.history,
+                         group="BrowCat",
+                         model="Occupancy")
+summary(weta.data)
+\end{lstlisting}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fit the $\psi(*), p(*)$ model and look at estimates.
+\begin{lstlisting}
+mod.fit1 <-  RMark::mark(weta.data,
+                        model="Occupancy",
+                        model.parameters=list(
+                          Psi   =list(formula=~1),
+                          p      =list(formula=~1) 
+                        )
+)
+
+# look at estimated occupancy probability. 
+get.real(mod.fit1, "Psi", se=TRUE)
+
+# look at the estimated probability of detection. It gives an estimate for every site at very visit
+get.real(mod.fit1, "p",   se=TRUE)
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fit the $\psi(*), p(*)$ model and look at estimates.
+\begin{verbatim}
+# Name : p(~1)Psi(~1) 
+
+Npar :  2
+-2lnL:  261.7871
+AICc :  265.9611
+
+>get.real(mod.fit1, "Psi", se=TRUE)
+            all.diff.index par.index  estimate       se       lcl
+Psi gB a0 t1             11         2 0.6165958 0.088544 0.4356143
+Psi gN a0 t1             12         2 0.6165958 0.088544 0.4356143
+                   ucl fixed    note group age time Age Time BrowCat
+Psi gB a0 t1 0.7701624                   B   0    1   0    0       B
+Psi gN a0 t1 0.7701624                   N   0    1   0    0       N
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fit the $\psi(*), p(*)$ model and look at estimates.
+\begin{verbatim}
+> get.real(mod.fit1, "p",   se=TRUE)
+           all.diff.index par.index  estimate        se       lcl
+p gB a0 t1              1         1 0.3493651 0.0537299 0.2525377
+...
+p gB a4 t5              5         1 0.3493651 0.0537299 0.2525377
+p gN a0 t1              6         1 0.3493651 0.0537299 0.2525377
+...
+p gN a4 t5             10         1 0.3493651 0.0537299 0.2525377
+                 ucl fixed    note group age time Age Time BrowCat
+p gB a0 t1 0.4604481                   B   0    1   0    0       B
+...
+p gB a4 t5 0.4604481                   B   4    5   4    4       B
+p gN a0 t1 0.4604481                   N   0    1   0    0       N
+...
+p gN a4 t5 0.4604481                   N   4    5   4    4       N
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fitting a model where occupancy varies by browse.\\
+It doesn't make sense
+to model occupancy as a function of observer - why?\\[2mm]
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Fit the $\psi(Browse), p(*)$ model and look at estimates.
+
+\begin{lstlisting}
+mod.fit2 <-  RMark::mark(weta.data,
+                         model="Occupancy",
+                         model.parameters=list(
+                           Psi   =list(formula=~BrowCat),
+                           p     =list(formula=~1) 
+                         )
+)
+\end{lstlisting}
+No need for you to define indicator variables when using site-level categorical variables with \RMark.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fit the $\psi(Browse), p(*)$ model and look at estimates.
+\begin{verbatim}
+# Name : p(~1)Psi(~1) 
+
+Npar :  3
+-2lnL:  258.2643
+AICc :  264.6172
+
+>get.real(mod.fit2, "Psi", se=TRUE)
+            all.diff.index par.index  estimate       se       lcl
+             all.diff.index par.index  estimate        se       lcl
+Psi gB a0 t1             11         2 0.7593708 0.1198262 0.4660347
+Psi gN a0 t1             12         3 0.4809980 0.1078863 0.2843273
+                   ucl fixed    note group age time Age Time BrowCat
+Psi gB a0 t1 0.9194233                   B   0    1   0    0       B
+Psi gN a0 t1 0.6837389                   N   0    1   0    0       N\end{verbatim}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Try fitting a model where detectability also depends on browse status of the site. i.e.\
+$\psi(browse), p(browse)$. 
+
+\begin{lstlisting}
+mod.fit3 <-  RMark::mark(weta.data,
+                         model="Occupancy",
+                         model.parameters=list(
+                           Psi   =list(formula=~BrowCat),
+                           p     =list(formula=~BrowCat) 
+                         )
+)
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Model $\psi(browse), p(browse)$. 
+
+Estimated detection by browse:
+\begin{verbatim}
+# Npar :  4
+-2lnL:  258.2606
+AICc :  266.8576
+
+>get.real(mod.fit3, "p",   se=TRUE)
+           all.diff.index par.index  estimate        se       lcl
+p gB a0 t1              1         1 0.3518919 0.0689239 0.2309294
+...
+p gB a4 t5              5         1 0.3518919 0.0689239 0.2309294
+p gN a0 t1              6         2 0.3451663 0.0860159 0.2000077
+...
+p gN a4 t5             10         2 0.3451663 0.0860159 0.2000077
+                 ucl fixed    note group age time Age Time BrowCat
+p gB a0 t1 0.4954012                   B   0    1   0    0       B
+...
+p gB a4 t5 0.4954012                   B   4    5   4    4       B
+p gN a0 t1 0.5263595                   N   0    1   0    0       N
+...
+p gN a4 t5 0.5263595                   N   4    5   4    4       N
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fitting a model where detectability depends on the observer, but NOT on time
+$\psi(browse), p(observer)$. Hint: 3 observers need 2 NEW indicator columns. What does
+the intercept now mean?
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Model $\psi(browse), p(observer)$.
+\begin{lstlisting}
+mod.fit4 <-  RMark::mark(weta.data,
+              model="Occupancy",
+              model.parameters=list(
+                Psi   =list(formula=~BrowCat),
+                p     =list(formula=~Observer2+Observer3) # need to specify rest of observers after the intercept 
+                        )
+)\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+Model $\psi(browse), p(observer)$.
+\begin{verbatim}
+Npar :  5
+-2lnL:  252.0421
+AICc :  262.9512
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Model $\psi(browse), p(observer)$.
+
+What do we get if ask for estimates of $p$?
+\begin{verbatim}
+get.real(mod.fit4, "p", se=TRUE)
+           all.diff.index par.index  estimate        se       lcl
+p gB a0 t1              1         1 0.3027271 0.0546476 0.2072189
+...
+p gB a4 t5              5         5 0.2921418 0.0547807 0.1971480
+p gN a0 t1              6         1 0.3027271 0.0546476 0.2072189
+...
+p gN a4 t5             10         5 0.2921418 0.0547807 0.1971480
+                 ucl fixed    note group age time Age Time BrowCat
+p gB a0 t1 0.4189906                   B   0    1   0    0       B
+...
+p gB a4 t5 0.4095578                   B   4    5   4    4       B
+p gN a0 t1 0.4189906                   N   0    1   0    0       N
+...
+p gN a4 t5 0.4095578                   N   4    5   4    4       N
+\end{verbatim}
+Estimates of $p$ at the average value of the covariate at each time point - not useful.
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Model $\psi(browse), p(observer)$.
+
+We need to estimate the value of $p$ at specified value of the covariates.\\
+What are the parameter index numbers that refer to $p$?
+\begin{verbatim}
+>ddl = make.design.data(weta.data)
+>ddl$p # see the index numbers
+   par.index model.index group age time Age Time BrowCat
+1          1           1     B   0    1   0    0       B
+2          2           2     B   1    2   1    1       B
+3          3           3     B   2    3   2    2       B
+4          4           4     B   3    4   3    3       B
+5          5           5     B   4    5   4    4       B
+6          6           6     N   0    1   0    0       N
+7          7           7     N   1    2   1    1       N
+8          8           8     N   2    3   2    2       N
+9          9           9     N   3    4   3    3       N
+10        10          10     N   4    5   4    4       N
+\end{verbatim}
+Use the \textit{model.index} values, i.e 1:5 (since $p$ does not depend on browse category)
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Model $\psi(browse), p(observer)$.
+
+Create the value of the observer variables for which we want predictions
+\begin{lstlisting}
+obs.df <-data.frame(Observer21=c(0,1,0),
+                    Observer22=c(0,1,0),
+                    Observer23=c(0,1,0),
+                    Observer24=c(0,1,0),
+                    Observer25=c(0,1,0),
+                    Observer31=c(0,0,1),
+                    Observer32=c(0,0,1),
+                    Observer33=c(0,0,1),
+                    Observer34=c(0,0,1),
+                    Observer35=c(0,0,1))
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Model $\psi(browse), p(observer)$.
+
+Make predictions
+\begin{verbatim}
+>obs.p <- covariate.predictions(mod.fit4, indices=1:10, data=obs.df)
+>obs.p$estimates  
+   Observer35  estimate         se       lcl       ucl fixed
+1           0 0.2235211 0.06273686 0.1241452 0.3689373       
+...
+11          0 0.3786094 0.07998875 0.2383321 0.5426302      
+...
+21          1 0.4462479 0.08081048 0.2980075 0.6047077      
+
+30          1 0.4462479 0.08081048 0.2980075 0.6047077
+\end{verbatim}
+\end{frame}
+
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+{\bf Joint effects of covariates}.\\
+Suppose that detectability depended both on occasion effects and observer effects.
+There are two types of models:
+\begin{itemize}
+\item Additive models. Observers vary among themselves, but are consistent among occasions. For example, one
+observer has a lower (and consistent) detectability in all occasions even though the detectability varies over occasions.
+Notation is $p(t~ +~ obs)$. Append columns for each covariate.
+\item Interaction models. Observers are not consistent over occasions. In some days, observer 1 is worst; on other
+days observer 2 is worst, etc. Notation is $p(t~*~obs)$. Append columns and then append multiplication of columns.
+\end{itemize}
+This is easily done in \RMark\ without having to physically create the extra columns using standard modelling notation of 
+\R.
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fit the model: $\psi(browse), p(observer~+~time)$. 
+\begin{lstlisting}
+mod.fit4 <-  RMark::mark(weta.data,
+              model="Occupancy",
+              model.parameters=list(
+                Psi   =list(formula=~BrowCat),
+                p     =list(formula=~Observer2+Observer3) # need to specify rest of observers after the intercept 
+                        )
+\end{lstlisting}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Fit the following additional models: 
+\begin{itemize}
+\item $\psi(browse), p(observer ~ + ~time ~+~ browse)$. 
+\item $\psi(*), p(observer ~ + ~time ~+~ browse)$.
+\item $\psi(*), p(observer ~ + ~time )$.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+Construct the AIC table.
+
+\begin{lstlisting}
+collect.model(type="Occupancy")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RMark}
+
+What do you conclude from the AIC table?
+
+\begin{verbatim}
+                                         Model DAIC    wgt npar neg2ll warn.conv warn.VC
+                                                    model npar     AICc
+5           p(~time + Observer2 + Observer3)Psi(~BrowCat)    9 260.5027
+8                 p(~time + Observer2 + Observer3)Psi(~1)    8 260.8323
+7       p(~time + BrowCat + Observer2 + Observer3)Psi(~1)    9 262.3180
+4                  p(~Observer2 + Observer3)Psi(~BrowCat)    5 262.9512
+6 p(~time + BrowCat + Observer2 + Observer3)Psi(~BrowCat)   10 263.2059
+2                                      p(~1)Psi(~BrowCat)    3 264.6172
+1                                            p(~1)Psi(~1)    2 265.9611
+3                                p(~BrowCat)Psi(~BrowCat)    4 266.8576
+  DeltaAICc     weight  Deviance
+5 0.0000000 0.32904560  239.5994
+8 0.3296085 0.27905031  242.5466
+7 1.8152900 0.13276111  241.4147
+4 2.4485251 0.09673099  252.0421
+6 2.7032416 0.08516372  239.5993
+2 4.1145554 0.04205249 -150.1160
+1 5.4583972 0.02147732 -146.5931
+3 6.3549091 0.01371845 -150.1197
+\end{verbatim}
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

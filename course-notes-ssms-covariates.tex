@@ -1,0 +1,495 @@
+
+
+
+%*********************************** Single Species; Multi Season  Covariates ******************
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates}
+
+Covariates can be used for:
+\begin{itemize}
+\item Compare occupancy probabilties among habitat types. For example, is the occupancy in spruce sites different
+than the occupancy in lodgepole pine units.
+\item Reduce heterogeneity. For example, detectability may differ between spruce sites and lodgepole sites.
+\item {\bf Study trends in occupancy over seasons}.
+\item {\bf Colonization/extinction as function of patch area}.
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates}
+
+
+Two classes of covariates:
+\begin{itemize}
+\item External covariates that affect all sites simultaneously. For example, rain on a sampling occasion may reduce 
+detectability even though effort is same at all occasions.
+\item Site covariates specific to a site. For example, habitat would be measured on individual sites. These
+could vary over time for each site as well, but then need to be measured at each sampling occasion.
+\item {\bf Season covariates. Apply to all sites in a season}.
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates}
+
+Two types of covariates:
+\begin{itemize}
+\item Continuous, e.g.\ occupancy is a function of stem density.\\
+Use the value directly as the covariate.
+\item Discrete, e.g.\ occupancy in spruce or lodgepole pine.\\
+Create indicator variables (0,1) for category membership. If there are $M$ categories
+of the covariate, there are $M-1$ indicator variables. When using \RPresence, \RMark, \unmarked, or \JAGS\ you can use 
+categorical variables and \R\ will take care of creating indicator variables internally.
+\end{itemize}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates}
+
+Modeling covariate effects - the {\it logit} (also known as the {\it log-odds}) link.
+
+If we model $\psi_{year} = \beta_0 + \beta_1 year$, then as $year$ varies, the predicted probability
+can be $<0$ or $>1$ which is non-sensical.\\
+\vspace{3mm}
+Consequently, we model the effects of covariates on the {\it logit} scale 
+$$ logit(\psi) = \log{ \frac{\psi}{1-\psi}}$$
+where $\log()$ is the natural (to the base $e$) logarithm.\\
+\vspace{3mm}
+The inverse transform is:
+$$\psi = \frac{1}{1+e^{-logit}}$$
+\vspace{3mm}
+Model is then $logit(\psi_{year}) = \beta_0 + \beta_1 year$.
+
+
+\end{frame}
+
+
+\include{course-notes-design-mat-patterns}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - PRESENCE}
+
+Return to the Spotted Owl problem.\\
+Is there evidence that occupancy is changing over time in a ``linear'' trend?
+\vspace{3mm}
+Reopen the Spotted Owl project.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - PRESENCE}
+
+Return to the Spotted Owl problem.\\
+Is there evidence that occupancy is changing over time in a ``linear'' trend?\\
+\vspace{3mm}
+Need to choose a parameterization where $\psi$ can be modeled as changing over seasons:
+
+\includegraphics[width=0.5 \textwidth]{Images/NSO-ssms-covariates-PRESENCE-001}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - PRESENCE}
+
+$logit(\psi_{year}) = \beta_0 + \beta_1 year$ $\rightarrow$ modify the DESIGN matrix for $\psi$:
+
+\includegraphics[width=0.5 \textwidth]{Images/NSO-ssms-covariates-PRESENCE-002}\\
+Also make proper DESIGN matrix for $\epsilon$ (seasonal effects) and $p$ (seasonal effects)
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - PRESENCE}
+
+$logit(\psi_{year}) = \beta_0 + \beta_1 year$ 
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-PRESENCE-003}\\
+No real support for the LINEAR trend model relative to CONSTANT occupancy model.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - PRESENCE}
+
+$logit(\psi_{year}) = \beta_0 + \beta_1 year$ estimates of trend and actual $\psi_{year}$
+(don't forget that change is on the logit scale).
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-PRESENCE-004}\\
+\hrule
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-PRESENCE-005}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - \RPresence}
+
+The second and third parameterizations of \Presence\ are not available in \RPresence.
+
+Models for \textit{do.1} are fit in a similar way as without covariates.\\
+Models for \textit{do.4} (Random occupancy)  has some issues. See me for alternate ways to fit.
+
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - MARK}
+
+Return to the Spotted Owl problem.\\
+Is there evidence that occupancy is changing over time in a ``linear'' trend?\\
+\vspace{3mm}
+Need to choose a parameterization where $\psi$ can be modeled as changing over seasons:
+
+\includegraphics[width=0.5 \textwidth]{Images/NSO-ssms-covariates-MARK-001}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-MARK-002}\\
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - MARK}
+
+$logit(\psi_{year}) = \beta_0 + \beta_1 year$\\
+First get the correct PIM structure $\ldots$
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-MARK-003}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - MARK}
+
+$logit(\psi_{year}) = \beta_0 + \beta_1 year$\\
+$ldots$ and then create the DESIGN matrix as below (why?)
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-MARK-004}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - MARK}
+
+$logit(\psi_{year}) = \beta_0 + \beta_1 year$ model fit and estimates.
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-MARK-005}\\
+\includegraphics[width=\textwidth]{Images/NSO-ssms-covariates-MARK-006}\\
+Look at beta parameters for slope and estimate on logit scale.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Covariates - \RMark}
+
+Fit in much the same way as single season models. See \R\ code.
+
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I}
+
+Blue-Ridge salamander measured over 2 years.\\
+\vspace{3mm}
+Investigate effect of elevation and stream proximity
+ on occupancy, local extinction, and colonization.
+
+There are 2 years x 5 visits per year per site. Only one $\epsilon$ and only one $\gamma$ (why?) 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - PRESENCE}
+
+Blue-Ridge salamander. Standardize Elevation covariate (why?)
+
+\includegraphics[width=\textwidth]{Images/Salamander-ssms-covariates-PRESENCE-003}\\
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - PRESENCE}
+
+Blue-Ridge salamander. Specify DESIGN matrix (why)?
+
+\includegraphics[width=0.5 \textwidth]{Images/Salamander-ssms-covariates-PRESENCE-001}\\
+\includegraphics[width=0.5 \textwidth]{Images/Salamander-ssms-covariates-PRESENCE-002}\\
+What will you do with the STREAM PROXIMITY covariate?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - PRESENCE}
+
+Blue-Ridge salamander. Final model results:
+
+\includegraphics[width=\textwidth]{Images/Salamander-ssms-covariates-PRESENCE-004}\\
+What do you conclude?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - MARK}
+
+Blue-Ridge salamander measured over 2 years.\\
+\vspace{3mm}
+Investigate effect of elevation and stream proximity
+ on occupancy, local extinction, and colonization.
+
+There are 2 years x 5 visits per year per site. Only one $\epsilon$ or $\gamma$ (why?) 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - MARK}
+
+Blue-Ridge salamander. Specify DESIGN matrix (why)?
+
+\includegraphics[width=\textwidth]{Images/Salamander-ssms-covariates-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - MARK}
+
+Blue-Ridge salamander. Standardize the elevation covariate (why)?
+
+\includegraphics[width=\textwidth]{Images/Salamander-ssms-covariates-MARK-002}\\
+Will you standardize the SteamProximity covariate?
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise I - MARK}
+
+Blue-Ridge salamander. Final model results:
+
+\includegraphics[width=\textwidth]{Images/Salamander-ssms-covariates-MARK-003}\\
+What do you conclude?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise II}
+
+Grand Skinks.\\
+\vspace{3mm}
+Data has been collected on 352 tors over a 5 year (the ``seasons'') period,
+although not all tors (rock piles) were surveyed each year, with up to 3 surveys
+of each tor per year. \\
+\vspace{3mm} 
+There is also a site-specific covariate Pasture indicating whether the surrounding
+matrix is either predominately the modified habitat (farm pasture, Pasture =1) or
+``native'' grassland (tussock, Pasture = 0).
+\vspace{3mm}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise II}
+
+Grand Skinks.\\
+\vspace{3mm}
+
+Fit $\psi(.),\gamma(.),\epsilon(.),p(.)$ model. \\
+What do you conclude?
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise II}
+
+Grand Skinks.\\
+\vspace{3mm}
+
+Fit $\psi(.),\gamma(.),\epsilon(.),p(.)$ model.\\
+
+
+\begin{itemize}
+\item  the probability of occupancy in the first year was 0.39; 
+\item between all seasons, the probability that skinks colonize a previously unoccupied rocky outcrop is 0.07; 
+\item between all seasons, the probability that skinks go locally extinct from an occupied rocky outcrop is 0.10; 
+\item given an outcrop is occupied by skinks, the probability of detecting skinks in a single survey is 0.69.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise II}
+
+Grand Skinks.\\
+\vspace{3mm}
+Fit $\psi(.),\gamma(year),\epsilon(year),p(year)$\\
+\vspace{3mm}
+Other models to fit:
+\begin{itemize}
+\item Is the occupancy the same for all outcrops
+or is it different for outcrops surrounded by pasture?
+\item Colonization appears to vary over time, but 
+does the intervening matrix have an effect and is it consistent each year?
+\item Local Extinction eppears to vary over time, 
+but does the intervening matrix have an effect and is it consistent each year?
+\item Is there evidence that occupancy is changing over seasons in a ``linear'' fashion?
+\end{itemize}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise III}
+
+Redbreast sunfish on Lower Flint River basin in SW Georgia. Fishes were collected seasonally (spring and summer) from 2001-2004 in 26 streams using a quadrat design, i.e., fishes were collected from three  50 - 150 m long segments in each stream via electrofishing.
+
+Are $p(t)$ models within a season sensible? (Why?)
+
+Investigate effect of streamflow on local extinction and colonization.
+% refer to http://people.oregonstate.edu/~peterjam/occupancy_workshop/hands_on.html for more details
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise III}
+
+Redbreast sunfish. Fit the following models:
+\begin{itemize}
+\item $\psi(.), \epsilon(t), \gamma(t), p(season)$
+\item $\psi(size), \epsilon(lowQ), \gamma(highQ), p(season)$
+\item $\psi(size), \epsilon(lowQ), \gamma(lowQ), p(season)$
+\item $\psi(size), \epsilon(highQ), \gamma(lowQ), p(season)$
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-season - Exercise III}
+
+Redbreast sunfish\\
+\vspace{3mm}
+\includegraphics[width=\textwidth]{Images/SunFish-ssms-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - Exercise IV - HARD}
+
+In 1942 a small population of house finches ({\it Carpoldacus mexicanus}) released in Long Island, NY.
+Population has expanded since then.\\
+\vspace{3mm}
+NA Breeding Bird Survey (BBS) used to track expansion.\\
+\vspace{3mm}
+26x 100-km distance bands from LINY established.\\
+Total of 694 sites (multiple in each band) established.\\
+Six 5-year periods (starting in 1976) define the seasons, i.e.\ season 1 is from 1976-1980, season 2 is from 1981-1985, etc.\\
+50 stops in each season defined as ``visit'' to the site (not ideal).
+\vspace{3mm}
+Covariates:
+\begin{itemize}
+\item Distance from point of release in units of 1000 kms, i.e.\ distance band 0.1 = 100-199 km from release point.
+\item Detection prob as function of distance ``crudely'' modelled using $f=\{0,1\}$ if finches detected on more than 10 stops in PREVIOUS years.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - Exercise IV - HARD}
+
+House Finch. Summary of results from MacKenzie et al. (2006).\\
+\includegraphics[width=\textwidth]{Images/HouseFinchResults}\\
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1036 @@
+% Using Rpresence
+
+
+%*********************************** Multiple Species; Single Season - complete   ******************
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season}
+\begin{center}
+{\LARGE Multiple-Species Single-Season Occupancy Studies}\\
+Using \RPresence\ software.
+\end{center}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season}
+Objectives:
+\begin{itemize}
+\item Does occupancy of site by 1 species depend on presence/absence of other species?
+\item Does colonization and local extinction depend on presence/absence of other species
+\item Does detection of 1 species depend on presence/absence/detection of other species?
+\item Estimated \# species on sites - species richness.
+\item Community similarity among sites.
+\item Species turn over rates.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Sampling Protocol}
+
+Sampling Protocol:
+\begin{itemize}
+\item Landscape divided (artificially or naturally) into $S$ patches or cells or SITES.
+
+\item Select $s << S$ sites at random (all sites have equal probability of selection).
+\item Visit each site $K_y$ times in each of $Y$ (years) seasons.
+\item Record detection or not detection of {\bf two species} in site $i$ in year $y$ in  visit $k$. [Most software
+can only deal with 2 species.]
+
+\item Capture history consists of:
+\begin{itemize}
+\item 0 - Neither species detected
+\item 1 - Species A detected
+\item 2 - Species B detected
+\item 3 - Species A and B both detected
+\end{itemize}
+The 0, 1, 2, 3 code can be found as $1\times(A~detected) + 2\times(B~detected)$
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{3mm}
+\begin{itemize}
+\item If two species occupancy are INDEPENDENT, then $\psi^{AB}=\psi^A\psi^B$ and table simplifies.
+\item If two species ``like''/``dislike'' each other, then $\psi^{AB} >/< \psi^A \psi^B$.
+\item Look at margins of tables.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-001}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0}{0.3 \times 0.5}=0$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-002}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.1, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.1}{0.3 \times 0.5}=0.67$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-003}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.2, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.2}{0.3 \times 0.5}=1.33$.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-004}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.3, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.3}{0.3 \times 0.5}=2.0$.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-005}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.15, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.15}{0.3 \times 0.5}=1.0$.
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+
+
+Detection:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+$r_s^{AB}$ = prob of detecting BOTH species when both are present.\\
+$r_s^{Ab}$ = prob of detecting A, but not B when both species are present.\\
+$r_s^{aB}$ = prob of not detecting A. detecting B, when both species are present.\\
+$r_s^{ab} = 1-r_s^{AB}-r_s^{Ab}-r_s^{aB}$ = prob of detecting neither species when both are present.
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Assumptions}
+
+\begin{enumerate}
+\item Occupancy state of sites is constant during all single-season surveys  FOR EACH SPECIES (closure).
+\item Probability of occupancy ($\psi$) is equal across all sites (homogeneity).
+\item Probability of detection ($p$) given occupancy is equal across all sites (homogeneity).
+\item Detection of species in each survey of a site is independent of those on other surveys
+\item Detection histories at each location are independent
+\item No false positives.
+ \end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+History$^A$= 110; History$^B$ = 000\\
+\hspace{1cm} $\psi^{AB} r_1^{Ab} r_2^{Ab} r_3^{ab} + (\psi^A -\psi^{AB})p_1^A p_2^A (1-p_3^A)$
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+History$^A$= 011; History$^B$ = 010\\
+\hspace{1cm} $\psi^{AB} (1-r_1^{AB}-r_1^{Ab}-r_1^{aB})  r_2^{AB} r_3^{AB} $
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+
+
+History$^A$= 000; History$^B$ =101\\
+$\psi^{AB} r_1^{AB} (1-r_2^{AB}-r_2^{Ab}-r_2^{aB}) r_3^{AB} + (\psi^B-\psi^{AB})p_1^B(1-p_2^B)p_3^B$
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+
+
+History$^A$= 000; History$^B$ =000\\
+You don't want to write this out without using matrices!
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization - I}
+
+{\bf Problem}: Previous parameterization in $\psi$ leads to numerical difficulties when 
+maximizing the likelihood.\\
+\vspace{3mm}
+{\bf Alternate parameterization} starts by defining a {\it Species Interaction Factor (SIF)}
+$$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$$
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.
+\vspace{3mm}
+$$\psi^{AB} = \psi^A \psi^B SIF$$
+Note that:
+$$max(\psi^A + \psi^B -1,0 \le \psi^{AB} \le min(\psi^A, \psi^B)$$ 
+which leads to restrictions of $SIF$\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization - I}
+
+{\bf Problem}: Previous parameterization in $p$ leads to numerical difficulties.\\ 
+\vspace{3mm}
+{\bf Alternate parameterization} starts by defining a {\it Species Interaction Factor ($SIF^r$)}
+$$ r^{AB} = r^{A} r^{B} SIF^{r}$$
+where $r^A$ = marginal prob of detection of Species A regardless of detection of Species B given that both are present.\\
+$SIF^r = \delta$ in some papers.\\
+$SIF <1 \rightarrow$ detected less frequently than if independent .\\
+$SIF >1 \rightarrow$ detected more frequently than if independent.\\
+\vspace{3mm}
+There are similar restrictions on the range of the $SIF^r$.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Biological Hypotheses}
+
+\begin{enumerate}
+\item Level of co-occurance of species:
+\begin{itemize}
+\item H: $SIF^\psi$=1. E.g.\ do spotted owls and barred owls use sites independently? 
+\end{itemize}
+\item Detection of species when both are present.
+\begin{itemize}
+\item H: $SIF^r$=1.  E.g.\ does detection of a predator affect detection of a prey (given that both occupy site)?
+\end{itemize}
+\item Detection of species if other is present/absent?
+\begin{itemize}
+\item H: $r^A = p^A$? H:$r^B = p^B$? E.g.\ Does detection of a spotted owl depend if barred owl occupies site?
+\end{itemize} 
+\end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization - II}
+IMHO this is the easiest to understand.
+
+Occupancy dynamics.
+\begin{itemize}
+\item $\psi^A$ occupancy of species A.
+\item $\psi^{B|A}$ occupancy of species B IF species A is present.
+\item $\psi^{B|a}$ occupancy of species B IF species A is absent.
+\end{itemize}
+If occupancy is independent ($SIF^{\psi}=1$), then $\psi^{B|A}=\psi^{B|a}$.\\
+\vspace{3mm}
+Advantage of this parameterization is that all three parameters are free to vary between 0 and 1 and it is easy to impose covariates.\\
+\vspace{3mm}
+$\psi^B=\psi^{B|A}\psi^A + \psi^{B|a}(1-\psi^A)$, $\psi^{A~and~B}=\psi^{B|A}\psi^A$\\
+\vspace{3mm}
+A $SIF^{\psi}$ can be derived.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization - II}
+
+Detection Dynamics - Species alone.\\
+\begin{itemize}
+\item $p^{A}$ detection of species A if alone in the site.
+\item $p^{B}$ detection of species B if alone in the site.
+\end{itemize}
+These parameters have no information about joint species dynamics.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization - II}
+
+Detection Dynamics - Both species present.\\
+\begin{itemize}
+\item $r^{A}$  detection of species A if both species on site.
+\item $r^{B|A}$ detection of species B if species A detected when both species on site.
+\item $r^{B|a}$ detection of species B if species A not detected when both species on site.
+\end{itemize}
+If detection of species is independent ($SIF^r=1$) then $r^{B|A}=r^{B|a}$.\\
+\vspace{3mm}
+Advantage of this parameterization is that all three parameters are free to vary between 0 and 1 and covariates are easy
+to apply.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Co-occurence of Jordan's salamander ({\it Plethodon jordani}) (PJ) and members of {\it Plethodon glutinosus} (PG)
+in Great Smokey Mountains National Park (MacKenzie et al. 2004).\\
+\vspace{3mm}
+$s=88$ sites; $K=5$\\
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Import the history data. We create the combined history data.
+\begin{lstlisting}
+PG.data <- readxl::read_excel("Salamander co-occurrence.xls",
+                              sheet="RawData", na='-',
+                              col_names=FALSE,
+                              range = "B3:F90")
+
+PJ.data <- readxl::read_excel("Salamander co-occurrence.xls",
+                              sheet="RawData", na='-',
+                              col_names=FALSE,
+                              range = "H3:L90")
+                              
+input.history <- PG.data + 2*PJ.data
+input.history
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Import the unit covariates and standardize. (Elevation)
+\begin{lstlisting}
+site.covar <- readxl::read_excel("Salamander co-occurrence.xls",
+                              sheet="RawData", 
+                              col_names=TRUE,
+                              range = "N2:O90")
+...
+# Standardize Elevation covariates
+elevation.mean <- mean(site.covar$Elevation..m.)
+elevation.std  <- sd  (site.covar$Elevation..m.)
+site.covar$Std..Elevation <- 
+     (site.covar$Elevation..m. - elevation.mean)/
+          elevation.std
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Create the \textit{*.pao} object.
+\begin{lstlisting}
+ssalamander.pao <- createPao(input.history,
+                      unitcov=site.covar,
+                      title="Salamander multi species - co-occurance")
+summary(salamander.pao)
+\end{lstlisting}
+\begin{verbatim}
+paoname=pres.pao
+title=Salamander multi species - co-occurance
+Naive occ=0.8636364
+naiveR   =0.4204545
+       nunits      nsurveys      nseasons nsurveyseason      nmethods      nunitcov      nsurvcov 
+         "88"           "5"           "1"           "5"           "1"           "2"           "1" 
+unit covariates  : Elevation..m. Std..Elevation 
+survey covariates: SURVEY 
+\end{verbatim}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+There are two types of MSSS models (parameterization) available in \RPresence:
+\begin{itemize}
+\item type="so.2sp.1" - the $\psi^A, \psi^{B|A}, \psi_{B|a}$ parameterization.
+\item type="so.2sp.2" - an alternate parameterization (not discussed here). 
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model are specified using 2 formula (for occupancy and detection)
+\begin{lstlisting}
+occMod(model=list(psi~...., 
+                  p~....),
+               data=salamander.pao,
+               type="so.2sp.1")
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Three common models for the $\psi$ portion of the model
+\begin{itemize}
+\item $psi\sim 1$ implies  $\psi^A=\psi^{B|A}=\psi^{B|a}$ 
+\begin{itemize}
+\item Occupancy probability of B does not depend on A ($\psi^{B|A}=\psi^{B|a}$), i.e.\ independent occupancy
+\item Occupancy probability of A and B are the same $\psi^A=\psi^{B|A}=\psi^{B|a}$
+\end{itemize}
+\item $psi\sim SP$ implies  $\psi^A$ differs from $\psi^{B|A}=\psi^{B|a}$ 
+\begin{itemize}
+\item Occupancy probability of B does not depend on A ($\psi^{B|A}=\psi^{B|a}$), i.e.\ independent occupancy
+\item Occupancy probability of A and B are different $\psi^A \ne \psi^{B|A}=\psi^{B|a}$
+\end{itemize}
+\item $psi \sim SP+INT$ implies  $\psi^A$ differs from $\psi^{B|A}$ which differs from $\psi^{B|a}$ 
+\begin{itemize}
+\item Occupancy probability of B depend on occupancy of A ($\psi^{B|A} \ne \psi^{B|a}$)
+\item Occupancy probability of A and B are different $\psi^A \ne \psi^{B|A} \ne \psi^{B|a}$
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Similarly for detection portion of the model there are several common models specified using
+reserved terms
+\begin{itemize}
+\item $SP$ - species effect on detection, but same if occupied by each species individually or when both are present
+\item $INT_o$ - occupancy effects on detection but same for both species
+\item $SP:INT_o$ - occupancy effect on detection and differ between speciie
+\item $INT_d$ - detection effects of species A on detection of species B
+\end{itemize}
+The most general model has
+$p \sim SP+INT_o+SP:INT_o + INT_d$
+and is commonly the starting point.
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the full model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+\begin{lstlisting}
+mod1 <- occMod(model=list(
+          psi~SP+INT, 
+          p~SP+INT_o+SP:INT_o + INT_d),
+          data=salamander.pao,
+          type="so.2sp.1")# param="PsiBA")
+\end{lstlisting}
+This gives:
+\begin{verbatim}
+Model name=psi(SP P INT)p(SP P INT_o P SP T INT_o P INT_d),psiBA
+AIC=751.8665
+-2*log-likelihood=735.8665
+num. par=8
+\end{verbatim}
+What are the 8 parameters?
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Estimates of occupancy.
+\begin{verbatim}
+> mod1$real$psiA  [1,]
+         est     se lower  upper
+unit1 0.5719 0.0572 0.458 0.6787
+
+> # Pr(Occupancy of B | A absence)
+> mod1$real$psiBA [1,]
+         est     se  lower  upper
+unit1 0.3177 0.0716 0.1959 0.4709
+> 
+> # Pr(Occupancy of B | a absence)
+> mod1$real$psiBa[1,]
+         est     se  lower  upper
+unit1 0.7005 0.0778 0.5307 0.8287
+\end{verbatim}
+If species occupied sites independently then $\psi(BA) = \psi(Ba)$ - does not appear to be the case.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+We define $\nu$ as the odds ratio of $\psi(B|A)/\psi(B|a)$
+\begin{verbatim}
+> # If there is no interaction between species then this is 1
+> # If less than 1, then occur less often than expected if independent
+> # If greater than 1, then occur more often than expected if independent
+> mod1$derived$nu[1,]
+            est        se      lower     upper
+unit1 0.1991038 0.1027362 0.07241979 0.5473963
+> 
+> c(mod1$real$psiA[1,1],psiB[1,1], mod1$real$psiA[1,1]*psiB[1,1])
+[1] 0.5719000 0.4815767 0.2754137
+> # Actual estimation of occupancy of both species
+> mod1$real$psiBA [1,1]*mod1$real$psiA[1,1]
+[1] 0.1816926
+\end{verbatim}
+So B occupies the site less often than expected if there were no interaction.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Estimates of occupancy.
+\begin{verbatim}
+> # We can compute the marginal estimate of occupancy of B
+> psiB <-   mod1$real$psiA  * mod1$real$psiBA+
++        (1-mod1$real$psiA) * mod1$real$psiBa
+> psiB[1,]
+            est         se     lower     upper
+unit1 0.4815767 0.07744536 0.3773616 0.5858611
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Estimates of detection.
+\begin{verbatim}
+> # Probability of detection of species A if alone
+> mod1$real$pA[1,]
+             est     se  lower  upper
+unit1_1-1 0.5396 0.0416 0.4576 0.6194
+> 
+> # Probability of detection of species B if alone
+> mod1$real$pB[1,]
+             est     se lower  upper
+unit1_1-1 0.9027 0.0391 0.795 0.9569
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Estimates of detection.
+\begin{verbatim}
+> mod1$real$rA[1,]
+             est     se  lower upper
+unit1_1-1 0.4882 0.0766 0.3433 0.635
+> mod1$real$rBA[1,]
+             est     se lower  upper
+unit1_1-1 0.5014 0.0847 0.341 0.6614
+> mod1$real$rBa[1,]
+             est    se  lower  upper
+unit1_1-1 0.6067 0.092 0.4202 0.7665
+\end{verbatim}
+There may be opportunity to fit simpler models for detection here (why)?
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A),\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Conclusions - about detection 
+\begin{itemize}
+\item No interference in detection of A when other species present. Compare pA vs.\ rA.
+\item Interference in detection of B when other species present. Compare pB vs.\ ( rBA and rBa).
+\item No influence in detection of B by detection of A when both species present. Compare rBA vs.\ rBa.
+\end{itemize}
+\end{frame}
+
+
+%----------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Is there any support for independence of occupancy?\\
+Model $\psi(A), \psi(B|A)=\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+\begin{lstlisting}
+# mod1.occind is same as model 1, but we assume that species occupancy is 
+# independent. This implies that a psiBA=psiBa and is found by not
+# fitting the interaction term in the occupancy mode
+
+mod1.occind <- occMod(model=list(psi~SP,  p~SP+INT_o+INT_d+SP:INT_o),
+               data=salamander.pao,
+               type="so.2sp.1",  param="PsiBA")
+
+\end{lstlisting}
+\begin{verbatim}
+Model name=psi(SP)p(SP P INT_o P INT_d P SP T INT_o),psiBA
+AIC=760.3286
+-2*log-likelihood=746.3286
+num. par=7
+\end{verbatim}
+What are the 7 parameters?
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A)=\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Estimates of occupancy.
+\begin{verbatim}
+> # Probability of occupancy of A
+> mod1.occind$real$psiA  [1,]  
+         est    se  lower  upper
+unit1 0.5949 0.057 0.4801 0.7002
+
+> # Pr(Occupancy of B | A present)
+> mod1.occind$real$psiBA [1,]
+         est     se  lower  upper
+unit1 0.4867 0.0546 0.3819 0.5926
+> 
+> # Pr(Occupancy of B | A absent)
+> mod1.occind$real$psiBa[1,]
+         est     se  lower  upper
+unit1 0.4867 0.0546 0.3819 0.5926
+\end{verbatim}
+If species occupied sites independently then $\psi(BA) = \psi(Ba)$ (as forced by our model)
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A)=\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+We define $\nu$ as the odds ratio of $\psi(B|A)/\psi(B|a)$
+\begin{verbatim}
+> # If there is no interaction between species then this is 1
+> # If less than 1, then occur less often than expected if independent
+> # If greater than 1, then occur more often than expected if independent
+> mod1.occind$derived$nu[1,]
+      est se lower upper
+unit1   1  0     1     1
+> 
+> # For example, the marginal estimates are and prob if indendent are
+> c(mod1.occind$real$psiA[1,1],psiB[1,1], mod1.occind$real$psiA[1,1]*psiB[1,1])
+[1] 0.5949000 0.4815767 0.2864900
+> # Actual estimation of occupancy of both species
+> mod1.occind$real$psiBA [1,1]*mod1.occind$real$psiA[1,1]
+[1] 0.2895378
+\end{verbatim}
+This is consistent with the forced model
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A)=\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Estimates of occupancy.
+\begin{verbatim}
+> # We can compute the marginal estimate of occupancy of B
+> psiB <-   mod1.occind$real$psiA  * mod1.occind$real$psiBA+
++        (1-mod1.occind$real$psiA) * mod1.occind$real$psiBa
+> psiB[1,]
+         est     se  lower  upper
+unit1 0.4867 0.0546 0.3819 0.5926
+> 
+\end{verbatim}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A)=\psi(B|a), p(A), p(B), r(A), r(B|A), r(B|a)$\\
+Is there any support?
+\begin{lstlisting}
+models<-list(mod1, 
+             mod1.occind)
+results<-RPresence::createAicTable(models)
+summary(results)
+\end{lstlisting}
+\begin{verbatim}
+> summary(results)
+                                                  Model
+1 psi(SP P INT)p(SP P INT_o P SP T INT_o P INT_d),psiBA
+2       psi(SP)p(SP P INT_o P INT_d P SP T INT_o),psiBA
+  DAIC   wgt npar neg2ll warn.conv warn.VC
+1 0.00 0.986    8 735.87         0       0
+2 8.46 0.014    7 746.33         0       0
+> \end{verbatim}
+Neglible support for the independent occupancy model
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Try and fit a simpler detection model? 
+Model $\psi(A), \psi(B|A), \psi(B|a),  p(A),p(B), r(A), r(B|A)=r(B|a)$.
+\begin{lstlisting}
+mod1.detind <- occMod(model=list(psi~SP+INT,  p~SP+INT_o+SP:INT_o),
+               data=salamander.pao,
+               type="so.2sp.1")
+summary(mod1.detind)
+\end{lstlisting}
+\begin{verbatim}
+Model name=psi(SP P INT)p(SP P INT_o P SP T INT_o),psiBA
+AIC=750.624
+-2*log-likelihood=736.624
+num. par=7
+\end{verbatim}
+What are the  7 parameters?
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A), \psi(B|a),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+Estimates of detection.
+\begin{verbatim}
+> mod1.detind$real$pA[1,]
+             est     se  lower  upper
+unit1_1-1 0.5406 0.0416 0.4587 0.6204
+> 
+> # Probability of detection of species B if alone
+> mod1.detind$real$pB[1,]
+             est     se  lower  upper
+unit1_1-1 0.9092 0.0372 0.8053 0.9604
+> 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A), \psi(B|a),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+Estimates of detection.
+\begin{verbatim}
+> mod1.detind$real$rA[1,]
+             est    se  lower  upper
+unit1_1-1 0.4776 0.073 0.3401 0.6186
+> mod1.detind$real$rBA[1,]
+             est    se  lower  upper
+unit1_1-1 0.5504 0.062 0.4283 0.6666
+> mod1.detind$real$rBa[1,]
+             est    se  lower  upper
+unit1_1-1 0.5504 0.062 0.4283 0.6666
+\end{verbatim}
+The last two estimates are equal (why?)
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A), \psi(B|A), \psi(B|a),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+Support.
+\begin{verbatim}
+> summary(results)
+                                                  Model DAIC    wgt
+1         psi(SP P INT)p(SP P INT_o P SP T INT_o),psiBA 0.00 0.6472
+2 psi(SP P INT)p(SP P INT_o P SP T INT_o P INT_d),psiBA 1.24 0.3477
+3       psi(SP)p(SP P INT_o P INT_d P SP T INT_o),psiBA 9.70 0.0051
+  npar neg2ll warn.conv warn.VC
+1    7 736.62         0       0
+2    8 735.87         0       0
+3    7 746.33         0       0
+\end{verbatim}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Adding the effect of elevation.\\
+Model $\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+\begin{lstlisting}
+mod.psi.elevation <- occMod(model=list(
+      psi~Std..Elevation+SP+SP:Std..Elevation+INT+INT:Std..Elevation, 
+      p  ~SP+INT_o+SP:INT_o),
+      data=salamander.pao,
+      type="so.2sp.1")
+summary(mod.psi.elevation)
+\end{lstlisting}
+Notice we used the standardized elevation covariates for numerical stability.
+\begin{verbatim}
+Model name=psi(Std..Elevation P SP P SP T Std..Elevation P INT P INT T Std..Elevation)p(SP P INT_o P SP T INT_o),psiBA
+AIC=687.4714
+-2*log-likelihood=667.4714
+num. par=10
+\end{verbatim}
+What are the  10 parameters?
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+
+This implies:
+\begin{itemize}
+\item $logit(\psi(A)) = \beta_0^A + beta_1^A(Elevation)$
+\item $logit(\psi(B|A)) = \beta_0^{BA} + beta_1^{BA}(Elevation)$
+\item $logit(\psi(B|a)) = \beta_0^{Ba} + beta_1^{Ba}(Elevation)$
+\end{itemize}
+We need to get the beta terms and figure out which beta fits with which equation!
+\begin{verbatim}
+> mod.psi.elevation$beta$psi
+  psi.coeff
+1  0.372485  -0.686944 -0.984296  4.503822  3.142486  16.043129
+\end{verbatim}
+Argh!
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+\begin{verbatim}
+>mod.psi.elevation$dmat$psi
+      a1          a2                     a3          a4          
+psiA  "Int_psiA"  "Std..Elevation_psiA"  "SP2_psiA"  "INT2_psiA" 
+psiBA "Int_psiBA" "Std..Elevation_psiBA" "SP2_psiBA" "INT2_psiBA"
+psiBa "Int_psiBa" "Std..Elevation_psiBa" "SP2_psiBa" "INT2_psiBa"
+      a5                         a6                         
+psiA  "Std..Elevation:SP2_psiA"  "Std..Elevation:INT2_psiA" 
+psiBA "Std..Elevation:SP2_psiBA" "Std..Elevation:INT2_psiBA"
+psiBa "Std..Elevation:SP2_psiBa" "Std..Elevation:INT2_psiBa"
+\end{verbatim}
+Argh!
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+
+We compute the logit(occupancy) from the beta variables as a function of elevation:
+\begin{lstlisting}
+range(site.covar$Elevation..m.)
+predictPSI <- data.frame(Elevation..m.=seq(400,1200,10))
+predictPSI$Std..Elevation <- (predictPSI$Elevation..m. - elevation.mean)/elevation.std
+
+predictPSI$psiA.logit  <- mod.psi.elevation$beta$psi[1,] +
+        mod.psi.elevation$beta$psi[2,]*predictPSI$Std..Elevation
+predictPSI$psiBA.logit <- mod.psi.elevation$beta$psi[3,] + 
+       mod.psi.elevation$beta$psi[5,]*predictPSI$Std..Elevation
+predictPSI$psiBa.logit <- mod.psi.elevation$beta$psi[4,] + 
+       mod.psi.elevation$beta$psi[6,]*predictPSI$Std..Elevation
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+
+We convert from logit(occupancy) to p(occupancy) as a function of elevation.\\
+\begin{lstlisting}
+expit <- function (x) {1/(1+exp(-x))}
+predictPSI$psiA  <- expit(predictPSI$psiA.logit)
+predictPSI$psiBA <- expit(predictPSI$psiBA.logit)
+predictPSI$psiBa <- expit(predictPSI$psiBa.logit)
+\end{lstlisting}
+Obtain the marginal probability of occupancy:
+\begin{lstlisting}
+# We can compute the marginal estimate of occupancy of B
+predictPSI$psiB <-   predictPSI$psiA  * predictPSI$psiBA+
+                  (1-predictPSI$psiA) * predictPSI$psiBa
+predictPSI$psiAandB <- predictPSI$psiA  * predictPSI$psiBA
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+$\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+
+\includegraphics[height=0.7\textheight]{Images/salamander-msss-rpresence-species-by-elev.png}\\
+Conclusion? Species interaction may solely be a function of elevation.
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Model $\psi(A|El), \psi(B|A,El), \psi(B|a, El),  p(A),p(B), r(A), r(B|A)=r(B|a)$\\
+Support.
+\begin{verbatim}
+> summary(results)
+                                                  Model DAIC    wgt
+1         elevatio model
+2         psi(SP P INT)p(SP P INT_o P SP T INT_o),psiBA 0.00 0.6472
+3 psi(SP P INT)p(SP P INT_o P SP T INT_o P INT_d),psiBA 1.24 0.3477
+4       psi(SP)p(SP P INT_o P INT_d P SP T INT_o),psiBA 9.70 0.0051
+   DAIC wgt npar neg2ll warn.conv warn.VC
+1  0.00   1   10 667.47         0       0
+2 63.15   0    7 736.62         0       0
+3 64.40   0    8 735.87         0       0
+4 72.86   0    7 746.33         0       0
+\end{verbatim}
+Conclusion? Species interaction may solely be a function of elevation.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Study Design Issues}
+
+\begin{itemize}
+\item VERY data hungry!
+\item Similar design issues as seen previously.
+\item {\LARGE NEW} Length of Season
+\begin{itemize}
+\item Sites must be closed over season.
+\item ``Co-occurrence'' influenced by how ``season'' is defined.
+\end{itemize}
+\item Similar concerns about ``co-occurrence'' at SITE level and size of size influences this.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

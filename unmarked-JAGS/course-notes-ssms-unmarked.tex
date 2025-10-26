@@ -1,0 +1,675 @@
+
+
+%*********************************** Single Species; Multi Season Using unmarked for NSO ******************
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Example}
+\begin{center}
+{\LARGE Single-Species Multi-Season Occupancy Studies}\\
+Analysis of Northern Spotted Owl study using \unmarked
+\end{center}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - Example}
+
+Northern Spotted Owl ({\it Strix occidentalis caurina}) in California.\\
+\vspace{3mm}
+$s=55$ sites visited up to $K=8$ times per season between 1997 and 2001 ($Y=5$).\\
+\vspace{3mm}
+Detection probabilities relatively constant within years, but likely different among years.
+\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+1. Read in history data. \\
+This is a $n_{sites} \times n_{years}n_{visits}$ matrix or data.frame.\\
+All years must have the same number of visits, but just pad on the right with missing values.
+\begin{lstlisting}
+input.history <- read.csv("NSO_pg209.csv", 
+     header=FALSE, skip=2, na.strings="-")
+input.history$V1 <- NULL # drop the site number
+
+Nsites = nrow(input.history)
+Nyears = 5
+Nvisits= ncol(input.history)/Nyears
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+2. Create site level covariates (if any).\\
+These are used for initial occupancy.\\
+This is a  $n_{sites} \times n_{site.covariates}$ data.frame.\\
+\begin{lstlisting}
+site.covar <- data.frame(SiteNum=1:Nsites)
+head(site.covar)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+3. Create site - year  level covariates (if any). \\
+These are used for colonization and extinction.\\
+This is a  $n_{sites}n_{yearr} \times n_{year.site.covariates}$ data.frame.\\
+These should be in site major order as shown below.
+\begin{lstlisting}
+yearsite.covar <- data.frame(
+      SiteNum=rep(1:Nsites,  each=Nyears),
+      Year   =as.factor(rep(1:Nyears,Nsites)))
+head(yearsite.covar)
+\end{lstlisting}
+\begin{verbatim}
+  SiteNum Year
+1       1    1
+2       1    2
+3       1    3
+4       1    4
+5       1    5
+6       2    1
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+4. Create visit level covariates (if any). \\
+These are used for detection probabilities\\
+This is a  $n_{sites}n_{yearr}n_{visits} \times n_{visit.covariates}$ data.frame.\\
+These should be in site, year, visit major order as shown below.
+\begin{lstlisting}
+obs.covar <- data.frame( 
+     SiteNum = rep(1:Nsites, each=Nyears * Nvisits),
+     Year   =  as.factor(rep( rep(1:Nyears, each=Nvisits), Nsites)),
+     Visit  =  as.factor(rep(1:Nvisits, Nyears*Nsites)))
+\end{lstlisting}
+\begin{verbatim}
+> obs.covar[1:30,]
+   SiteNum Year Visit
+1        1    1     1
+2        1    1     2
+...
+8        1    1     8
+9        1    2     1
+10       1    2     2
+...
+16       1    2     8
+....
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+4. The UMF object \\
+\begin{lstlisting}
+nso.UMF <- unmarked::unmarkedMultFrame(
+      input.history,
+      siteCovs=site.covar,
+      yearlySiteCovs=yearsite.covar,
+      obsCovs = obs.covar,
+       numPrimary=Nyears)
+nso.UMF
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Map of detections.\\
+\includegraphics[height=0.8 \textheight]{Images/nso-ssms-detections.png}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Model with colonization and extinction rates parameterization.\\
+Fit the $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ model in the usual way.\\
+
+\begin{lstlisting}
+mod.psiDot.gDot.eDot.pDot <- unmarked::colext(
+     psiformula= ~1, 
+     gammaformula = ~ 1, 
+     epsilonformula = ~ 1,
+     pformula = ~ 1,
+     data=nso.UMF,
+     se=TRUE)
+summary(mod.psiDot.gDot.eDot.pDot)
+\end{lstlisting}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Helpful to draw a diagram of the process model:
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-PRESENCE-010}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+Results of model fit.
+\begin{verbatim}
+
+Call:
+unmarked::colext(psiformula = ~1, gammaformula = ~1, epsilonformula = ~1, 
+    pformula = ~1, data = nso.UMF, se = TRUE)
+
+AIC: 1363.32 
+Number of sites: 55
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.\\
+We use \function{predict} with a (new) data frame with nothing in it.
+\begin{lstlisting}
+predict(mod.psiDot.gDot.eDot.pDot, type='psi')
+
+newdata <- data.frame(dummy=1)
+predict(mod.psiDot.gDot.eDot.pDot, type='psi', newdata=newdata )
+\end{lstlisting}
+gives:
+\begin{verbatim}
+> predict(mod.psiDot.gDot.eDot.pDot, type='psi')
+   Predicted         SE     lower     upper
+1  0.6311598 0.06726424 0.4927218 0.7509165
+2  0.6311598 0.06726424 0.4927218 0.7509165
+.... 
+> newdata <- data.frame(dummy=1)
+> predict(mod.psiDot.gDot.eDot.pDot, type='psi', newdata=newdata )
+  Predicted         SE     lower     upper
+1 0.6311598 0.06726424 0.4927218 0.7509165
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.\\
+We use \function{predict} with a (new) data frame with nothing in it.
+\begin{lstlisting}
+predict(mod.psiDot.gDot.eDot.pDot, type='col', newdata=newdata )
+
+predict(mod.psiDot.gDot.eDot.pDot, type='ext', newdata=newdata )
+\end{lstlisting}
+gives:
+\begin{verbatim}
+> predict(mod.psiDot.gDot.eDot.pDot, type='psi', newdata=newdata )
+  Predicted         SE     lower     upper
+1 0.6311598 0.06726424 0.4927218 0.7509165
+
+> predict(mod.psiDot.gDot.eDot.pDot, type='col', newdata=newdata )
+  Predicted        SE     lower     upper
+1 0.1841754 0.0427179 0.1145044 0.2827042
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.\\
+We use \function{predict} with a (new) data frame with nothing in it.
+\begin{lstlisting}
+predict(mod.psiDot.gDot.eDot.pDot, type='det', newdata=newdata )
+\end{lstlisting}
+gives:
+\begin{verbatim}
+  Predicted         SE     lower     upper
+1 0.4947425 0.01858223 0.4584141 0.5311265
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of occupancy in later years\\
+There are two type of estimates 
+\begin{itemize}
+\item projected - for the population of ALL sites
+\item smoothed  for the actual sites
+\end{itemize}-
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of occupancy in later years\\
+Projected - for POPULATION of ALL sites.
+\begin{lstlisting}
+# What is the occupancy for the population of ALL potential sites
+# first index = not occupied/occupied, second index=year, last index=site
+mod.psiDot.gDot.eDot.pDot@projected[,,1]
+mod.psiDot.gDot.eDot.pDot@projected[2,,1]  
+projected(mod.psiDot.gDot.eDot.pDot)  # this gives the mean population occupancy over all sites
+\end{lstlisting}
+\begin{verbatim}
+> mod.psiDot.gDot.eDot.pDot@projected[,,1]
+          [,1]      [,2]      [,3]      [,4]      [,5]
+[1,] 0.3688402 0.3960537 0.4141528 0.4261901 0.4341959
+[2,] 0.6311598 0.6039463 0.5858472 0.5738099 0.5658041
+> mod.psiDot.gDot.eDot.pDot@projected[2,,1]  
+[1] 0.6311598 0.6039463 0.5858472 0.5738099 0.5658041
+> projected(mod.psiDot.gDot.eDot.pDot)  # this gives the mean population occupancy over all sites
+                   1         2         3         4         5
+unoccupied 0.3688402 0.3960537 0.4141528 0.4261901 0.4341959
+occupied   0.6311598 0.6039463 0.5858472 0.5738099 0.5658041
+\end{verbatim}
+No SE are provided (but see below).
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of occupancy in later years\\
+Smoothed - for sample of actual sites
+\begin{lstlisting}
+# What is the actual occupancy for these particular sites
+mod.psiDot.gDot.eDot.pDot@smoothed[2,,1:2]
+smoothed(mod.psiDot.gDot.eDot.pDot)[2,] # this gives the mean actual occupancy over all sites
+\end{lstlisting}
+\begin{verbatim}
+> mod.psiDot.gDot.eDot.pDot@smoothed[2,,1:2]
+     [,1]      [,2]
+[1,]    1 0.1069976
+[2,]    1 0.0544300
+[3,]    1 0.1538519
+[4,]    1 1.0000000
+[5,]    1 1.0000000
+> smoothed(mod.psiDot.gDot.eDot.pDot)[2,] # this gives the mean actual occupancy over all sites
+        1         2         3         4         5 
+0.6311617 0.6084676 0.5553642 0.5756990 0.5738898 
+\end{verbatim}
+No SE are provided (but see below).
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+Finding growth estimates and SE using bootstrapping.
+\begin{lstlisting}
+# Obtain standard errors for these forecasts using parametric bootstrapping
+psi.projected <- function(model, site) {
+  psi.projected <- model@projected[2,,site]
+  
+  # compute population growth
+  lambda <- exp(diff(log(psi.projected),1))
+  lambda.overall <- prod(lambda) # overall growth rate over entire set of seasons
+  
+  lambda.prime <- exp(diff(logit(psi.projected),1))
+  lambda.prime.overall <- prod(lambda.prime) # overall growth rate on logit scale over entire set of season
+  c(psi.projected=psi.projected, 
+    lambda=       lambda, 
+    lambda.overall=lambda.overall, 
+    lambda.prime  =lambda.prime, 
+    lambda.prime.overall=lambda.prime.overall )
+}
+psi.projected(mod.psiDot.gDot.eDot.pDot, site=1)
+\end{lstlisting}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+Finding growth estimates and SE using bootstrapping.
+\begin{verbatim}
+> psi.projected(mod.psiDot.gDot.eDot.pDot, site=1)
+      psi.projected1       psi.projected2       psi.projected3 
+           0.6311598            0.6039463            0.5858472 
+      psi.projected4       psi.projected5              lambda1 
+           0.5738099            0.5658041            0.9568833 
+             lambda2              lambda3              lambda4 
+           0.9700319            0.9794531            0.9860480 
+      lambda.overall        lambda.prime1        lambda.prime2 
+           0.8964514            0.8911343            0.9276400 
+       lambda.prime3        lambda.prime4 lambda.prime.overall 
+           0.9517894            0.9678671            0.7615164
+\end{verbatim}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ \\
+Bootstrap to obtain standard errors.
+\begin{lstlisting}
+mod.psiDot.gDot.eDot.pDot.boot <- parboot(mod.psiDot.gDot.eDot.pDot, statistic=psi.projected, nsim=100, site=1)
+cbind(est=mod.psiDot.gDot.eDot.pDot.boot@t0,
+      se=apply(mod.psiDot.gDot.eDot.pDot.boot@t.star, 2, sd),
+      t(apply(mod.psiDot.gDot.eDot.pDot.boot@t.star, 2, quantile, probs=c(0.025, 0.975))))
+\end{lstlisting}
+\begin{verbatim}
+                           est         se      2.5%     97.5%
+psi.projected1       0.6311598 0.07232729 0.4999588 0.7601433
+psi.projected2       0.6039463 0.05104551 0.5066507 0.6827936
+psi.projected3       0.5858472 0.04869471 0.4959554 0.6622505
+psi.projected4       0.5738099 0.05355065 0.4684403 0.6640037
+psi.projected5       0.5658041 0.05909911 0.4421961 0.6620478
+lambda1              0.9568833 0.05727312 0.8403070 1.0726278
+lambda2              0.9700319 0.04073060 0.8816002 1.0499958
+lambda3              0.9794531 0.02893533 0.9184148 1.0353759
+lambda4              0.9860480 0.02049825 0.9426764 1.0236384
+lambda.overall       0.8964514 0.13731974 0.6408903 1.1951834
+lambda.prime1        0.8911343 0.14721357 0.5887925 1.1805993
+lambda.prime2        0.9276400 0.09653488 0.7387375 1.1282191
+lambda.prime3        0.9517894 0.06552605 0.8371323 1.0917378
+lambda.prime4        0.9678671 0.04524408 0.8913269 1.0617472
+lambda.prime.overall 0.7615164 0.31913412 0.3173217 1.5493777
+\end{verbatim}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Fit  model for $p$ to allow for year effects, but equal within each year.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Model with colonization and extinction rates parameterization.\\
+Fit the $\psi(1997),  \gamma(*), \epsilon(*),  p(Year)$ model in the usual way.\\
+
+\begin{lstlisting}
+mod.psiDot.gDot.eDot.pYear <- unmarked::colext(
+  psiformula= ~1, 
+  gammaformula = ~ 1, 
+  epsilonformula = ~ 1,
+  pformula = ~ Year,
+  data=nso.UMF,
+  se=TRUE)
+\end{lstlisting}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+Results of model fit.
+\begin{verbatim}
+AIC: 1353.528 
+Number of sites: 55
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+parameter estimates.
+
+\begin{verbatim}
+> predict(mod.psiDot.gDot.eDot.pYear, type='psi', newdata=newdata )
+  Predicted         SE     lower     upper
+1 0.6247288 0.06689193 0.4876139 0.7443861
+
+> predict(mod.psiDot.gDot.eDot.pYear, type='col', newdata=newdata )
+  Predicted         SE     lower     upper
+1 0.1788409 0.04301406 0.1092631 0.2788544
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+parameter estimates.
+
+\begin{verbatim}
+> predict(mod.psiDot.gDot.eDot.pYear, type='ext', newdata=newdata )
+  Predicted         SE      lower     upper
+1 0.1423004 0.03280271 0.08922963 0.2193345
+
+
+> newdata <- data.frame(Year=as.factor(1:5))
+> predict(mod.psiDot.gDot.eDot.pYear, type='det', newdata=newdata )
+  Predicted         SE     lower     upper
+1 0.5905707 0.03942752 0.5116810 0.6650582
+2 0.5224669 0.04047178 0.4432440 0.6005754
+3 0.4074948 0.04418033 0.3245423 0.4960781
+4 0.3848536 0.04125135 0.3077810 0.4681730
+5 0.5365865 0.03916093 0.4595733 0.6118931...
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+Projected estimates of occupancy for POPULATION and SAMPLE
+
+\begin{verbatim}
+> mod.psiDot.gDot.eDot.pYear@projected[2,,1]
+[1] 0.6247288 0.6029434 0.5881543 0.5781145 0.5712989
+
+> mod.psiDot.gDot.eDot.pYear@smoothed[2,,1:2]
+     [,1]       [,2]
+[1,]    1 0.07252568
+[2,]    1 0.05016299
+[3,]    1 0.21254094
+[4,]    1 1.00000000
+[5,]    1 1.00000000
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ \\
+Growth parameters and standard errors via bootstrapping
+\begin{verbatim}
+                           est         se      2.5%     97.5%
+psi.projected1       0.6247288 0.06587862 0.4894743 0.7516673
+psi.projected2       0.6029434 0.04868917 0.5191508 0.7028920
+psi.projected3       0.5881543 0.04948117 0.4887079 0.6919842
+psi.projected4       0.5781145 0.05623694 0.4684003 0.6898269
+psi.projected5       0.5712989 0.06307565 0.4525634 0.6920681
+lambda1              0.9651283 0.05627099 0.8765583 1.0989301
+lambda2              0.9754717 0.03969023 0.9061482 1.0669744
+lambda3              0.9829301 0.02849954 0.9276229 1.0428639
+lambda4              0.9882107 0.02072323 0.9395945 1.0274226
+lambda.overall       0.9144751 0.13799503 0.7035495 1.2690556
+lambda.prime1        0.9121745 0.14214467 0.6666104 1.2398210
+lambda.prime2        0.9404430 0.09579496 0.7879826 1.1696414
+lambda.prime3        0.9595389 0.06676223 0.8497704 1.1150904
+lambda.prime4        0.9724999 0.04760985 0.8932224 1.0785049
+lambda.prime.overall 0.8005023 0.33738711 0.4114786 1.7708630
+\end{verbatim}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Fit the $\psi(1997), p(year), \epsilon(year), \gamma(year)$ model.\\
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Model with colonization and extinction rates parameterization.\\
+Fit the $\psi(1997), p(year), \epsilon(year), \gamma(year)$ model.\\
+
+\begin{lstlisting}
+mod.psiDot.gYear.eYear.pYear <- unmarked::colext(
+  psiformula= ~1, 
+  gammaformula = ~ Year, 
+  epsilonformula = ~ Year,
+  pformula = ~ Year,
+  data=nso.UMF,
+  se=TRUE)
+\end{lstlisting}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+What model would represent NO CHANGE IN OCCUPANCY in individual sites over the multiple seasons?
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+What model would represent NO CHANGE IN OCCUPANCY in individual sites  over the multiple seasons, i.e.
+convert this to an `equivalent single season model=?\\
+\vspace{3mm}
+$\gamma_y=0$ and $\epsilon_y$=0 for all years.\\
+\vspace{3mm}
+Fit the model and FIX some parameters\\
+
+\textbf{Not possible in \unmarked}.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Here is the current AIC table:
+\begin{verbatim}
+                             nPars     AIC delta  AICwt cumltvWt
+mod.psiDot.gDot.eDot.pYear       8 1353.53  0.00 0.7385     0.74
+mod.psiDot.gYear.eYear.pYear    14 1355.65  2.12 0.2560     0.99
+mod.psiDot.gDot.eDot.pDot        4 1363.32  9.79 0.0055     1.00
+\end{verbatim}
+What do you conclude?\\
+Model averaging only works for internal parameters and not derived parameters (groan), but you
+could write your own model averaging routine (double groan).
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+What model would represent RANDOM occupancy over seasons, i.e.\ no site fidelity between 
+seasons? \\
+\vspace{3mm}
+A RANDOM occupancy model says that occupancy in each season is a random process with no regard
+to sites being occupied or not occupied in previous seasons. For example, migrating birds
+return each year to select nesting sites but the process each year is independent of previous years.
+Site could be occupied for multiple years in a row, but this the result of random chance rather than
+any site fidelty. 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+A RANDOM occupancy model implies that an occupied site in season $y$ has the same
+chance of being occupied in year $y+1$ (i.e.\ $(1-\epsilon_y)$ as
+does an unoccupied site in season $y$ being occupied in year $y+1$ (i.e.\ $\gamma_y$). \\
+\vspace{3mm}
+Or $\ldots$ RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$.\\
+\vspace{3mm}
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Model: $\psi(1997), p(year), \epsilon(year), \gamma=1-\epsilon$ \\
+This is equivalent to
+Model: $\psi(year), p(year)$ where $\gamma=1-\epsilon$ is enforced internally).\\[2mm]
+
+Currently not available in the \function{colext()} but you can ``fake it'' by analyzing each year separately using a single season occupancy model.
+But then you can't easily find growth rates and their standard errors.
+See \url{https://groups.google.com/forum/#!searchin/unmarked/random$20occupancy%7Csort:date/unmarked/-TINYk51EHs/Au5pyyW0BQAJ}
+
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+What model would represent a population in equilibrium in occupancy?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+What model would represent a population in equilibrium in occupancy?
+\vspace{3mm}
+\hspace{1cm}$\psi_{y+1}=\psi_y \rightarrow \psi_{EQ}=\frac{\gamma}{\gamma+\epsilon}$
+\vspace{3mm}
+
+Not possible in \unmarked.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \unmarked}
+
+Conclusion:
+\begin{itemize}
+\item Changed in occupancy best represented by a Markov process (as expected), i.e.\ site fidelity at the species level (but not necessarily
+at the individual level).
+\item Random occupancy or no changes in occupancy have no support.
+\item Highest weight given to models in equilibrium (90\% of model weights). (not possible in \unmarked)
+\end{itemize}
+\unmarked\ mostly is adequate.
+\begin{itemize}
+\item Derived estimates don't include population growth.
+\item Random occupancy models not directly implemented.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+

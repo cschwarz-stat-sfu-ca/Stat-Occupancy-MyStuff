@@ -1,0 +1,947 @@
+
+
+
+%*********************************** Single Species; Single Season  Covariates - Rpresence ******************
+
+
+\begin{frame}
+\frametitle{Single Species; Single-Season}
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Covariates and \RPresence}
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Site-level covariates (both continuous and categorical)
+\begin{itemize}
+\item Create a data frame with site level covariates. E.g.\\
+\begin{verbatim}
+>head(site.covar)
+Site Elevation. Aspect
+ 1.     140         E
+ 2.     150         S
+ 3.     110         N
+  ....  
+\end{verbatim}
+Categorical covariates should be alpha-numeric and not simple numerical codes.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Site-level covariates.
+\begin{itemize}
+\item Specify site-level covariates when creating the *.pao object with the \textit{unitcov} argument.
+\begin{lstlisting}
+study.pao <- RPresence::createPao(input.history,
+                                 unitcov=site.covar,
+                                 title='blah blah')                   
+\end{lstlisting}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Model building. Continuous or categorical variables specified the same way.
+\begin{itemize}
+\begin{lstlisting}
+fit1 <- RPresence::occMod(model=list(psi~aspect, p~1), 
+          type="so", data=...)   
+fit2 <- RPresence::occMod(model=list(psi~elevation, p~1), 
+          type="so", data=...)                                   
+\end{lstlisting}
+\item  AIC table is constructed in the usual way:
+\begin{lstlisting}
+model.set <-RPresence::createAicTable(... list of models ....)                                 
+\end{lstlisting}
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Model averaging takes place in the usual way.
+\begin{itemize}
+\item  For each site for each model,
+the covariates for that site are used to make a prediction.
+\begin{lstlisting}
+psi.ma <- RPresence::modAvg(model.set, param="psi")
+\end{lstlisting}
+\item Append the site covariates to the predictions
+\begin{lstlisting}
+psi.ma <- cbind(psi.ma, site.covar)
+\end{lstlisting}
+\item Mske a plot
+\begin{lstlisting}
+ggplot(data=psi.ma, aes(x=..., y=estimate)+
+  geom_point()
+\end{lstlisting}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile, allowframebreaks]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Visit (Survey)-level covariates. The value of the covariate is applicable to ALL sites on this visit.\\
+Visit $\times$ Site (Sampling) covariates. The value of the covariate is specific to that site on that visit.\\[2mm]
+
+Both are entered in the same way by creating a data.frame for every combination of site and visit. \\
+{\bf This data frame must be sorted by visit and then by site within visit}, i.e. all sites for visit 1, then all sites for visit 2, etc.\\
+Add covariate values (continuous or categorical. If a site is not visited on a survey, you can set the covariate to {\it NA}\\[2mm]
+Add to the *pao object
+\begin{lstlisting}
+weta.pao <- RPresence::createPao(input.history,
+                                 unitcov=site_covar,
+                                 survcov=survey.cov,
+                                 title='weta SSSS')
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Example of survey covariates for observers
+
+\begin{verbatim}
+    visit site  Obs
+1       1    1    O1
+2       1    2    O1
+3       1    3    O1
+...
+15      1   15   O1
+16      1   16 <NA>
+17      1   17 <NA>
+18      1   18 <NA>
+19      1   19 <NA>
+20      1   20   O1
+21      1   21   O1
+22      1   22    O1
+...
+71      1   71    O3
+72      1   72    O3
+73      2    1    O3
+74      2    2    O3
+75      2    3    O3
+...
+\end{verbatim}
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Mahoenui giant weta ({\it Deinacrida mahoenui}) is endemic to New Zealand and under stress from rats and other predators.
+
+72 circular plots (3 m radius, primarily prickly gorse plants) were surveyed for weta.\\
+Each plot surveyed 3-5 times.
+
+Covariates to be considered:
+\begin{itemize}
+\item Observer. Three different observers and not every plot surveyed by each observer.
+\item Browse. Was each site browsed by goats, yes or no.
+\end{itemize}
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\[2mm]
+
+1. Capture History\\
+Get $n_{sites} \times n_{visit}$ data.frame (or matrix) of 1, 0, or NAs
+
+\begin{lstlisting}
+input.history <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="detection_histories",
+                                 na="-",
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+\end{lstlisting}
+Detection histories include many missing values. Are these MCAR?
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\[2mm]
+2. Site Covariates\\
+Get $n_{sites} \times n_{site-covariates}$ data.frame of site covariates.
+\begin{itemize}
+\item Continuous covariates occupy 1 column
+\item Categorical covariates can either be alpha-numeric code or a set of indicator variables.
+\end{itemize}
+With modern software, the former is preferred.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\[2mm]
+2. Site Covariates\\
+\begin{lstlisting}
+site_covar <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="site_covar",
+                                 na="-",
+                                 col_names=TRUE)  # notice col_names in row 1 of table. 
+
+# Create an alternate site level covariate that is a categorical variable rather 
+# than indicator variables
+site_covar$BrowCat <- site_covar$BrowseCat
+xtabs(~BrowCat, data=site_covar,exclude=NULL, na.action=na.pass)
+head(site_covar)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\[2mm]
+2. Site Covariates\\
+\begin{verbatim}
+> head(site_covar)
+  Browsed Unbrowsed BrowCat
+1    1.00      0    B      
+2    1.00      0    B      
+3    1.00      0    B      
+4    0         1.00 N      
+5    1.00      0    B      
+6    0         1.00 N 
+\end{verbatim}
+Browse covariate can be entered as two indicator variables (this has implications later on) or as 
+a categorical variable (preferred).\\
+No missing values allowed in site-level covariates.
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\[2mm]
+3. Visit Covariates\\
+Get $n_{visit-covariates}$ sets of $n_{sites} \times n_{visits}$ data.frame of visit covariates.
+\begin{itemize}
+\item Continuous covariates have values in each cell
+\item Categorical covariates can either be alpha-numeric codes or a set of indicator variables.
+\end{itemize}
+With modern software, the former is preferred.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\[2mm]
+3. Visit Covariates\\
+\begin{lstlisting}
+# Get the individual covariates. 
+obs1 <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="Obs1",
+                                 na="-",
+                                 col_names=FALSE) 
+....
+
+# Create an alternate site level covariate that is a categorical variable rather 
+# than indicator variables
+obs <- obs1*1 + obs2*2 + obs3*3
+\end{lstlisting}
+Notice how I created a single categorical covariate for observer number (preferred)
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\
+3. Visit Covariates\\
+These must be stacked into a vector of length $n_{sites} \times n_{visits}$ where 
+values for visit 1 appear first (for all sites), then for visit 2, etc
+\begin{lstlisting}
+survey.cov <- data.frame(
+    site=rep(1:nrow(input.history) , ncol(input.history)),
+    visit=rep(1:ncol(input.history), each=nrow(input.history)),
+    obs1 =as.vector(unlist(obs1)),
+    obs2 =as.vector(unlist(obs2)),
+    obs3 =as.vector(unlist(obs3)),
+    Obs  =paste("O",as.vector(unlist(Obs)),sep=""),    # notice we make a character string
+survey.cov$Obs[ grepl("NA",survey.cov$Obs)] <- NA
+head(survey.cov)
+\end{lstlisting}
+Notice how \textit{obs} was forced to be alphanumeric so \RPresence\ will not
+treat it as a continuous variable.
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\
+3. Visit Covariates\\
+These must be stacked into a vector of length $n_{sites} \times n_{visits}$ where 
+values for visit 1 appear first (for all sites), then for visit 2, etc
+\begin{verbatim}
+ > head(survey.cov)
+  site visit obs1 obs2 obs3 obs
+1    1     1    1    0    0   1
+2    2     1    1    0    0   1
+3    3     1    1    0    0   1
+4    4     1    1    0    0   1
+....
+\end{verbatim}
+Final column is a categorical covariate with values of "O1", "O2","O3" (be sure that these are alpha-number codes, 
+otherwise \RPresence\ will treat as continuous variables.:\\
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Getting the data into \RPresence.\\
+Finally, create the \textit{*.pao} object.
+\begin{lstlisting}
+weta.pao <- RPresence::createPao(input.history,
+                             unitcov=site_covar,
+                             survcov=survey.cov,
+                             title='weta SSSS')
+weta.pao
+\end{lstlisting}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Fit the $\psi(*), p(*)$ model and look at estimates.
+\begin{lstlisting}
+mod.pdot <- RPresence::occMod(
+         model=list(psi~1, p~1), 
+         type="so", data=weta.pao)
+summary(mod.pdot)
+
+# look at estimated occupancy probability. RPresence gives for EACH site in case it depends on covariates
+mod.pdot.psi <-mod.pdot$real$psi[1,]  # occupancy probability
+mod.pdot.psi
+
+# look at the estimated probability of detection. It gives an estimate for every site at very visit
+mod.pdot.p   <- mod.pdot$real$p[seq(1, by=nrow(input.history), length.out=ncol(input.history)),]
+mod.pdot.p
+
+# alternatively
+RPresence::print_one_site_estimates(mod.pdot, site = 1)
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Fit the $\psi(*), p(*)$ model and look at estimates.
+\begin{verbatim}
+AIC=265.7872
+-2*log-likelihood=261.7872        num. par=2
+> 
+> mod.pdot.psi
+            est         se lower_0.95 upper_0.95
+unit1 0.6165958 0.08854195  0.4356219   0.770157
+> 
+> mod.pdot.p
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.3493651 0.05372869  0.2525413  0.4604435
+...
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Fitting a model where occupancy varies by browse.\\
+It doesn't make sense
+to model occupancy as a function of observer - why?\\[2mm]
+
+There are several (equivalent) ways to do this.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Models where occupancy varies by browse.
+\begin{itemize}
+\item Cell-means approach.\\
+$$logit(\psi) = \alpha_1 (unbrowsed) + \alpha_2 (browsed)$$
+This requires a design matrix with initial columns of 0/1's to indicate UNbrowsed,
+and second column of 0/1's to indicate Browsed.\\
+$\alpha_1$ is interpreted as the logit (occupancy) for the unbrowsed sites and
+$\alpha_2$ is interpreted as the logit(occupancy) for the browsed sites directly.
+\end{itemize}
+Only useful for models with a single categorical covariate for a parameter.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Models where occupancy varies by browse.
+\begin{itemize}
+\item Cell-effects approach.\\
+$$logit(\psi) = \alpha_1 + \alpha_2 (browse)$$
+This requires a design matrix with an initial column of 1's (for $\alpha_1$) and
+a second column of 0/1's to indicate if browsed (for $\alpha_2$).\\
+$\alpha_1$ is interpreted as the logit(occupancy) for the (baseline) of unbrowsed and
+$\alpha_2$ is the difference in logits between unbrowsed and browsed.
+\end{itemize}
+Can be used with any number of categorical covariates. Trick is figuring out which is the
+reference class used (corresponding to the $\alpha_1$ term)
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-means approach: 
+\begin{lstlisting}
+mod.pdot.psiB.1 <- RPresence::occMod(
+     model=list(psi~-1+Browsed+Unbrowsed, p~1), 
+     type="so", data=weta.pao)
+\end{lstlisting}
+or (prefered)
+\begin{lstlisting}
+mod.pdot.psiB.4 <- RPresence::occMod(
+     model=list(psi~-1+BrowCat, p~1), 
+     type="so", data=weta.pao)
+\end{lstlisting}
+No need for you to define indicator variables with the latter model.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-means  approach: Results (same for ALL models) 
+\begin{verbatim}
+> summary(mod.pdot.psiB.1)
+AIC=264.2643
+-2*log-likelihood=258.2643
+num. par=3
+> 
+> mod.pdot.psiB.1.psi[1:5,]
+            est        se lower_0.95 upper_0.95
+unit1 0.7593708 0.1198231  0.4660490  0.9194190
+...
+unit4 0.4809982 0.1078853  0.2843322  0.6837339
+...
+\end{verbatim}
+Probability of Occupancy for Browsed areas is 0.75; that of unbrowwed areas 0.48.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-means  approach:\\
+Look at design matrix 
+\begin{lstlisting}
+# This is the logit occupancy for each browse category
+mod.pdot.psiB.1$dmat$psi
+mod.pdot.psiB.1$beta$psi
+\end{lstlisting}
+\begin{verbatim}
+> mod.pdot.psiB.1$dmat$psi
+    a1            a2             
+psi "psi.Browsed" "psi.Unbrowsed"
+> 
+> mod.pdot.psiB.1$beta$psi
+  psi.coeff
+1  1.149233
+2 -0.076044
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-means  approach:\\
+\begin{align*}
+logit(\psi_{unbrowsed}) =& \alpha_1 (0) + \alpha_2(1) = -0.076  \\
+       \psi_{unbrowsed}   =& 1/(1+exp(-(-0.076)) = 0.4810 \\
+logit(\psi_{browsed}       =& \alpha_1(1) + \alpha_2 (0) = 1.1493\\
+        \psi_{browsed}      =& 1/(1+exp(-(1.1493)) = 0.7594.    
+\end{align*}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Cell-means  approach: Estimate the odds ratio
+\begin{lstlisting}
+mod.pdot.psiB.1.oddsratio.browse <- 
+       exp( sum(c(1,-1)*mod.pdot.psiB.1$beta$psi))
+mod.pdot.psiB.1.oddsratio.browse
+\end{lstlisting}
+\begin{verbatim}
+> mod.pdot.psiB.1.oddsratio.browse
+[1] 3.405109
+\end{verbatim}
+Odds of Occupancy for Browsed areas is 3.41x that of unbrowsed areas.
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-effects approach: 
+\begin{lstlisting}
+mod.pdot.psiB.2 <- RPresence::occMod(
+      model=list(psi~Browsed, p~1), 
+      type="so", data=weta.pao)
+\end{lstlisting}
+or (prefered)
+\begin{lstlisting}
+mod.pdot.psiB.3 <- RPresence::occMod(
+      model=list(psi~BrowCat, p~1), 
+      type="so", data=weta.pao)
+\end{lstlisting}
+No need for you to define indicator variables with the latter model.
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-effects approach:\\
+Look at design matrix 
+\begin{lstlisting}
+# This is the logit occupancy for each browse category
+mod.pdot.psiB.3$dmat$psi
+mod.pdot.psiB.3$beta$psi
+\end{lstlisting}
+\begin{verbatim}
+> mod.pdot.psiB.1$dmat$psi
+    a1            a2             
+psi "psi.Browsed" "psi.Unbrowsed"
+> 
+> mod.pdot.psiB.3$dmat$psi
+    a1  a2            
+psi "1" "psi.BrowCatN"
+> mod.pdot.psiB.3$beta$psi
+  psi.coeff
+1  1.149233
+2 -1.225278
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Cell-effects approach:\\
+\begin{align*}
+logit(\psi_{unbrowsed}) =& \alpha_1 (1) + \alpha_2 (0) = -0.076  \\
+       \psi_{unbrowsed}   =& 1/(1+exp(-(-0.076)) = 0.4810 \\
+logit(\psi_{browsed}       =& \alpha_1(1) + \alpha_2 (1) = -0.076+1.23 = 1.1493\\
+        \psi_{browsed}      =& 1/(1+exp(-(1.1493)) = 0.7594.    
+\end{align*}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Cell-effects approach: Estimate the odds ratio
+\begin{lstlisting}
+mod.pdot.psiB.3.oddsratio.browse <-
+      exp( sum(c(0,-1)*mod.pdot.psiB.1$beta$psi))
+mod.pdot.psiB.3.oddsratio.browse
+\end{lstlisting}
+\begin{verbatim}
+> mod.pdot.psiB.3.oddsratio.browse
+[1] 3.405113
+\end{verbatim}
+Odds of Occupancy for Browsed areas is 3.41x that of unbrowsed areas.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Odds of Occupancy for Browsed areas is 3.41x that of unbrowsed areas.
+
+Standard errors for the log(odds ratio) can also be found (contact me) and is 0.72. \\
+Then the 95\% c.i. for the odds ratio is found as ($\exp(1.24-2\times 0.72)$, $\exp(1.24+2\times 0.72$) = (0.82, 14.6).\\
+
+Note that this covers the value of 1, so there isn't very strong evidence of a browse effect.\\[3mm]
+The $\Delta AIC$ is also within 2 units of the model with no browse effect, so the evidence for a browse effect is minimal.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Which approach is better? 
+\begin{itemize}
+\item For a single covariate, it makes no difference.
+\item For more than one covariate, use the cell effects approach where a factor with $m$ levels has $m-1$ indicator variables
+and columns in the design matrix. Otherwise you can end up with a design matrix that is not full rank.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Try fitting a model where detectability also depends on browse status of the site. i.e.\
+$\psi(browse), p(browse)$. 
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Try fitting a model where detectability also depends on browse status of the site. i.e.\
+$\psi(browse), p(browse)$. 
+\begin{lstlisting}
+mod.pB.psiB <- RPresence::occMod(
+     model=list(psi~BrowCat, p~BrowCat),
+     type="so", data=weta.pao)
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Model $\psi(browse), p(browse)$. 
+
+Estimated occupancy by browse:
+\begin{lstlisting}
+mod.pB.psiB.psi <-mod.pB.psiB$real$psi  # occupancy probability
+mod.pB.psiB.psi[1:5,]
+\end{lstlisting}
+\begin{verbatim}
+> # This is the logit occupancy for each browse category
+> mod.pB.psiB.psi[1:5,]
+            est        se lower_0.95 upper_0.95
+unit1 0.7565126 0.1276939  0.4439733  0.9236045
+...
+unit4 0.4839101 0.1190770  0.2691584  0.7047733
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Model $\psi(browse), p(browse)$. 
+
+Estimated detection by browse:
+\begin{lstlisting}
+mod.pB.psiB.p <-mod.pB.psiB$real$p  # detection probability
+mod.pB.psiB.p[1:5,]
+\end{lstlisting}
+\begin{verbatim}
+> # This is the logit occupancy for each browse category
+> mod.pB.psiB.p[1:5,]
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.3518920 0.06891346  0.2309473  0.4953761
+...
+unit4_1-1 0.3451663 0.08600807  0.2000208  0.5263392
+...
+\end{verbatim}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Try fitting a model where detectability depends on the visit 
+$\psi(browse), p(t)$.
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Model $\psi(browse), p(t)$.
+\begin{lstlisting}
+mod.pt.psiB <- RPresence::occMod(
+      model=list(psi~BrowCat, p~factor(visit)), 
+      type="so", data=weta.pao)
+
+mod.pt.psiB$real$psi[1:5,]
+mod.pt.psiB$real$p[seq(1, by=nrow(input.history), length.out=ncol(input.history)),]
+\end{lstlisting}
+Not clear why SURVEY doesn't work now (?) but we have a \textit{visit} covariate that we 
+defined earlier. Be sure to declare it as a factor so that it is not treated as a continuous covariates.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Model $\psi(browse), p(t)$.
+\begin{verbatim}
+> mod.pt.psiB$real$psi[1:5,]
+            est        se lower_0.95 upper_0.95
+unit1 0.7699149 0.1232454  0.4611357  0.9290003
+...
+unit4 0.4931709 0.1116897  0.2884113  0.7002475
+...
+> mod.pt.psiB$real$p[seq(1, by=nrow(input.history), 
+      length.out=ncol(input.history)),]
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.3520562 0.09836946 0.18920071  0.5585270
+unit1_1-2 0.3175294 0.08921332 0.17192709  0.5104317
+unit1_1-3 0.1694830 0.06707655 0.07424149  0.3417958
+unit1_1-4 0.3115815 0.08815339 0.16822898  0.5031897
+unit1_1-5 0.5917252 0.10433600 0.38334739  0.7716353
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Try fitting a model where detectability depends on the observer, but NOT on time
+$\psi(browse), p(observer)$. Hint: 3 observers need 2 NEW indicator columns. What does
+the intercept now mean?
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Model $\psi(browse), p(observer)$.
+\begin{lstlisting}
+mod.pO.psiB <- RPresence::occMod(
+      model=list(psi~BrowCat, p~obs),
+      type="so", data=weta.pao)
+\end{lstlisting}
+Needed to insert non-missing values when no visit occur.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Model $\psi(browse), p(observer)$.
+\begin{verbatim}
+> mod.pO.psiB$real$psi[1:5,]
+            est        se lower_0.95 upper_0.95
+unit1 0.7535936 0.1163803  0.4723969  0.9126370
+...
+unit4 0.4846713 0.1084314  0.2865457  0.6877352
+...> mod.pO.psiB$real$p[seq(1, by=nrow(input.history), length.out=ncol(input.history)),]
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.2235210 0.06272749  0.1241580  0.3689096
+unit1_1-2 0.4462478 0.08080860  0.2980129  0.6047011
+unit1_1-3 0.3786094 0.07998710  0.2383368  0.5426237
+unit1_1-4 0.4462478 0.08080860  0.2980129  0.6047011
+unit1_1-5 0.2235210        NaN        NaN        NaN
+\end{verbatim}
+Visit 5 at site 1 was missed, so the estimate at this time point is silly.
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+{\bf Joint effects of covariates}.\\
+Suppose that detectability depended both on occasion effects and observer effects.
+There are two types of models:
+\begin{itemize}
+\item Additive models. Observers vary among themselves, but are consistent among occasions. For example, one
+observer has a lower (and consistent) detectability in all occasions even though the detectability varies over occasions.
+Notation is $p(t~ +~ obs)$. Append columns for each covariate.
+\item Interaction models. Observers are not consistent over occasions. In some days, observer 1 is worst; on other
+days observer 2 is worst, etc. Notation is $p(t~*~obs)$. Append columns and then append multiplication of columns.
+\end{itemize}
+This is easily done in \RPresence\ without having to physically create the extra columns using standard modelling notation of 
+\R.
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Fit the model: $\psi(browse), p(observer~+~time)$. 
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Model: $\psi(browse), p(observer~+~time)$. 
+\begin{lstlisting}
+mod.pOpV.psiB <- RPresence::occMod(
+      model=list(psi~BrowCat, p~obs+factor(visit)), 
+      type="so", data=weta.pao)
+\end{lstlisting}
+Needed to insert non-missing values when no visit occur.\\
+Note use of \function{factor()} function for the visit.
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+Model: $\psi(browse), p(observer~+~time)$. 
+\begin{verbatim}
+> mod.pOpV.psiB$real$psi[1:5,]
+            est        se lower_0.95 upper_0.95
+unit1 0.7673332 0.1206151  0.4673420  0.9253559
+...
+unit4 0.5059982 0.1149003  0.2938128  0.7160446
+..
+> mod.pOpV.psiB$real$p[seq(1, by=nrow(input.history), length.out=ncol(input.history)),]
+                est         se   lower_0.95 upper_0.95
+unit1_1-1 0.2142123 0.08831391 8.882740e-02  0.4325632
+unit1_1-2 0.4050194 0.11960192 2.046700e-01  0.6429452
+unit1_1-3 0.1799850 0.08137467 6.932630e-02  0.3927389
+unit1_1-4 0.4254702 0.12515624 2.135160e-01  0.6688850
+unit1_1-5 0.6247542 6.55569910 2.622312e-24  1.0000000
+\end{verbatim}
+Visit 5 in Site 1 was missed, so estimates are silly.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Fit the following models: 
+\begin{itemize}
+\item $\psi(browse), p(observer ~ + ~time ~+~ browse)$. 
+\item $\psi(*), p(observer ~ + ~time ~+~ browse)$.
+\item $\psi(*), p(observer ~ + ~time )$.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Construct the AIC table.
+
+\begin{lstlisting}
+models<-list(mod.pdot, 
+             mod.pdot.psiB.1,
+             mod.pB.psiB, 
+             mod.pt.psiB,
+             mod.pO.psiB,
+             mod.pOpV.psiB,
+             mod.pOpVpB.psiB,
+             mod.pOpVpB.psi.,
+             mod.pOpVpB.psi.
+             )
+results<-RPresence::createAicTable(models)
+summary(results)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+What do you conclude from the AIC table?
+
+\begin{verbatim}
+> summary(results)
+                                         Model DAIC    wgt npar neg2ll warn.conv warn.VC
+1                 psi(BrowCat)p(factor(visit)) 0.00 0.2289    7 245.44      0.00       0
+2           psi(BrowCat)p(obs P factor(visit)) 0.16 0.2110   10 239.60      5.89       0
+3           psi(BrowCat)p(obs P factor(visit)) 0.16 0.2110   10 239.60      5.89       0
+4           psi(BrowCat)p(obs P factor(visit)) 0.16 0.2110   10 239.60      5.89       0
+5 psi(BrowCat)p(obs P factor(visit) P BrowCat) 2.16 0.0776   11 239.60      0.00       0
+6                           psi(BrowCat)p(obs) 4.61 0.0229    6 252.04      0.00       0
+7             psi(-1 P Browsed P Unbrowsed)p() 4.83 0.0205    3 258.26      0.00       0
+8                                     psi()p() 6.35 0.0096    2 261.79      0.00       0
+9                       psi(BrowCat)p(BrowCat) 6.82 0.0075    4 258.26      0.00       0
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \RPresence}
+
+Model averaging of the $\psi$ values.
+
+\begin{lstlisting}
+RPresence::modAvg(results, param="psi")[1:5,]
+\end{lstlisting}
+\begin{verbatim}
+            est        se lower_0.95 upper_0.95
+unit1 0.7659572 0.1224557  0.4617713  0.9258388
+unit2 0.7659572 0.1224557  0.4617713  0.9258388
+unit3 0.7659572 0.1224557  0.4617713  0.9258388
+unit4 0.5029083 0.1155986  0.2901462  0.7146223
+unit5 0.7659572 0.1224557  0.4617713  0.9258388
+...
+\end{verbatim}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

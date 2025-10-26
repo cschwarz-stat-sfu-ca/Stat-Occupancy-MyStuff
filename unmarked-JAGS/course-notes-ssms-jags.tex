@@ -1,0 +1,399 @@
+
+
+%*********************************** Single Species; Multi Season Using PRESENCE for NSO ******************
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Example}
+\begin{center}
+{\LARGE Single-Species Multi-Season Occupancy Studies}\\
+Analysis of Northern Spotted Owl study using \JAGS.
+\end{center}
+\end{frame}
+
+%----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Using \JAGS:
+\begin{itemize}
+\item NOT FOR THE FAINT OF HEART!
+\item Order of various covariate matrices IMPORTANT - see code for details
+\item Use \function{model.matrix()} to generate the design matrices.
+\begin{itemize}
+\item You need to understand the underlying parameterization and how to interpret
+\end{itemize}
+\item Huge amounts of output that you must SELECTIVELY view in an efficient manner.
+\end{itemize}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Northern Spotted Owl ({\it Strix occidentalis caurina}) in California.\\
+\vspace{3mm}
+$s=55$ sites visited up to $K=8$ times per season between 1997 and 2001 ($Y=5$).\\
+\vspace{3mm}
+Detection probabilities relatively constant within years, but likely different among years.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Read in data and create the covariate matrices. 
+\begin{itemize}
+\item History is $n_{sites} \times n_{years}n_{visits}$ matrix. Number of visits must be consistent among years, but just pad on the right.
+\item Site covariates is $n_{sites} \times n_{covariates}$ Use categorical variables when every possible rather than creating indicator variables.
+\item Site-Year covariates is $n_{sites}n_{years} \times n_{covariates}$ in Year major order, i.e.\ stack columns of yearly values. Will automatically add
+site covariates to the matrix.
+\item Visit covariates is $n_{sites}n_{years}n_{visits} \times n_{covariates}$ in Year/Visit/Site major order, i.e.\ stack columns of site covariates for each visit. Site-Year covariates automatically added.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Create your design matrices using \function{model.matrix()}
+\begin{lstlisting}
+# Create design matrix for initial occupancy covariates
+covar.psi <- cbind(Site=site.covar[,"Site"], 
+      model.matrix( ~Browse, data=site.covar))
+
+# Create design matrix for local extinction rate using yearsite covariates
+covar.epsilon <- cbind(yearsite.covar[,c("Site","Year")], 
+      model.matrix( ~as.factor(Year), data=yearsite.covar))
+
+# Create design matrix for local colonization rate using yearsite covariates
+covar.gamma <- cbind(yearsite.covar[,c("Site","Year")],
+      model.matrix( ~as.factor(Year), data=yearsite.covar))
+
+# Create design matrix for detection probabilities
+covar.p <- cbind(Site, Year, 
+      model.matrix( ~as.factor(Year), data=obs.covar)
+\end{lstlisting}
+Common error is use \textit{Year} as a continuous variable rather than a factor. Notice use of different covariate matrices.
+All covariate models operate on \function{logit()} of the parameter.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+No missing values allowed in site or site-year covariates.
+Histories (and covariate rows) with missing visit information automatically deleted.
+\begin{lstlisting}
+# Remove rows corresponding to missing values in all input data
+no.visit <- is.na(History)
+
+Site   <- Site   [ !no.visit]
+Year   <- Year   [ !no.visit]
+Visit  <- Visit  [ !no.visit]
+History<- History[ !no.visit]
+covar.p<- covar.p[ !no.visit,]
+\end{lstlisting}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.
+
+\begin{verbatim}
+                       mean         sd
+psi[1,1]          0.6323608 0.06696484
+
+# Estimates of local extinction rate for unit 1
+                       mean         sd
+epsilon[1,1]      0.1497937 0.03304443
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.
+
+\begin{verbatim}
+> # Estimate of  local colonization probability for each unit
+                       mean         sd
+gamma[1,1]        0.1833509 0.04244442
+
+# Estimates of detection for unit 1
+                  mean         sd
+p.detect[1]   0.4942578 0.01854604
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of occupancy in later years
+
+\begin{verbatim}
+                       mean         sd
+psi[1,1]          0.6323608 0.06696484
+psi[1,2]          0.6051648 0.05117052
+psi[1,3]          0.5870344 0.05117800
+psi[1,4]          0.5748694 0.05612736
+psi[1,5]          0.5666558 0.06118645
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of population growth.
+
+\begin{verbatim}
+                       mean         sd
+lambda[1,1]       0.9604660 0.05289506
+lambda[1,2]       0.9705184 0.03689389
+lambda[1,3]       0.9786515 0.02604304
+lambda[1,4]       0.9848033 0.01849410
+lambda.prime[1,1] 0.8954618 0.13505411
+lambda.prime[1,2] 0.9306257 0.08751699
+lambda.prime[1,3] 0.9531346 0.05863444
+lambda.prime[1,4] 0.9680748 0.04006228
+\end{verbatim}
+SE are trivial to find using Bayesian methods
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Fit  model for $p$ to allow for year effects, but equal within each year.\\
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Model with colonization and extinction rates parameterization.\\
+Fit the $\psi(1997),  \gamma(*), \epsilon(*),  p(Year)$ model in the usual way.\\
+
+\begin{lstlisting}
+...
+# Create design matrix for detection probabilities
+covar.p <- cbind(Site, Year, 
+      model.matrix( ~as.factor(Year), data=obs.covar))
+...
+\end{lstlisting}
+\end{frame}
+
+
+%-----------------------------------------------
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+parameter estimates.
+
+\begin{verbatim}
+> # Estimate of initial occupancy
+                       mean         sd
+psi[1,1]          0.6261110 0.06576700
+
+> # Estimate of  local colonization probability for each unit
+                       mean         sd
+gamma[1,1]        0.1779443 0.04172938
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+parameter estimates.
+
+\begin{verbatim}
+> # Estimate of  local extinction probability for each unit
+                       mean         sd
+epsilon[1,1]      0.1407420 0.03207532
+
+> # Estimate of probability of detection at each time point for each unit
+                  mean         sd
+p.detect[1]   0.5916268 0.03924411
+...
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+derived parameter estimates of occupancy in later years
+
+\begin{verbatim}
+> # Derived parameters - estimated occupancy for each unit in years 2....
+                        mean         sd
+psi[1,1]          0.6261110 0.06576700
+psi[1,2]          0.6046207 0.05023741
+psi[1,3]          0.5899712 0.04990449
+psi[1,4]          0.5799238 0.05476636
+psi[1,5]          0.5729918 0.05995964
+\end{verbatim}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+derived parameter estimates of population growth
+
+\begin{verbatim}
+                       mean         sd
+lambda[1,1]       0.9691250 0.05157563
+lambda[1,2]       0.9763284 0.03630422
+lambda[1,3]       0.9824216 0.02589554
+lambda[1,4]       0.9871826 0.01860532
+lambda.prime[1,1] 0.9175314 0.13137925
+lambda.prime[1,2] 0.9441482 0.08693480
+lambda.prime[1,3] 0.9615056 0.05926650
+lambda.prime[1,4] 0.9732389 0.04113874
+\end{verbatim}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Fit the $\psi(1997), p(year), \epsilon(year), \gamma(year)$ model.\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+What model would represent NO CHANGE IN OCCUPANCY in individual sites over the multiple seasons?
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+What model would represent NO CHANGE IN OCCUPANCY in individual sites  over the multiple seasons, i.e.
+convert this to an `equivalent single season model=?\\
+\vspace{3mm}
+$\gamma_y=0$ and $\epsilon_y$=0 for all years.
+\vspace{3mm}
+
+You would specify HIGHLY informative priors that the $\beta_{epsilon}=0$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Very complex to do model comparison and model averaging in Bayesian methods for mere mortals.\\
+See me for details.
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+What model would represent RANDOM occupancy over seasons, i.e.\ no site fidelity between 
+seasons? \\
+\vspace{3mm}
+A RANDOM occupancy model says that occupancy in each season is a random process with no regard
+to sites being occupied or not occupied in previous seasons. For example, migrating birds
+return each year to select nesting sites but the process each year is independent of previous years.
+Site could be occupied for multiple years in a row, but this the result of random chance rather than
+any site fidelty. 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+A RANDOM occupancy model implies that an occupied site in season $y$ has the same
+chance of being occupied in year $y+1$ (i.e.\ $(1-\epsilon_y)$ as
+does an unoccupied site in season $y$ being occupied in year $y+1$ (i.e.\ $\gamma_y$). \\
+\vspace{3mm}
+Or $\ldots$ RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$.\\
+\vspace{3mm}
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+A RANDOM occupancy model is fit using \textit{type=do.4}.
+Now the parameters are $\psi$ (now for each season), and $p$ with $\gamma=1-\epsilon$ enforced internally depending on
+estimates of $\psi$ for each year.\\[2mm]
+Not currently implemented in \JAGS, but see me if you are interested (not difficult).\\
+You can always fit a SSMS model like in \unmarked.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+What model would represent a population in equilibrium in occupancy?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+What model would represent a population in equilibrium in occupancy?
+\vspace{3mm}
+\hspace{1cm}$\psi_{y+1}=\psi_y \rightarrow \psi_{EQ}=\frac{\gamma}{\gamma+\epsilon}$
+\vspace{3mm}
+
+Not currently implemented in \JAGS.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \JAGS}
+
+Conclusion:
+\begin{itemize}
+\item Bayesian methods make it easy to find posterior beliefs, e.g. what is \textit{Pr(trend >0)}.
+\item Very flexible but requires discipline to implement and debug (!)
+\item Model selection and averaging not for mere mortals.
+\item Model assessment (goodness of fit) possible but not implemented here.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+

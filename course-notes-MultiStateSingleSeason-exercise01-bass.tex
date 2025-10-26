@@ -1,0 +1,66 @@
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple States; Single-Season - Exercise }
+
+
+Coosa bass collected via electrofishing from four 50-80 m sections  
+in streams at 54 sites in the Upper Coosa River basin. 
+The objective was to evaluate the effect of streamflow variability on Coosa bass reproduction. 
+States are:
+\begin{itemize}
+\item species not detected (state = 0),
+\item adult detected (state = 1), 
+\item YOY present (state = 2). 
+\end{itemize}
+There are 2 covariates stream link magnitude (standardized), 
+ and CV of stream flow during summer.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple States; Single-Season - Exercise }
+
+Models to fit:
+\begin{itemize}
+\item $\psi^1, \psi^2, p(*,*), \delta(*)$
+\item $\psi^1(L), \psi^2(L), p(*,*)(L), \delta(*)(L)$, i.e.\ as a function of length.
+\item $\psi^1(CV), \psi^2(CV), p(*,*)(CV), \delta(*)(CV)$, i.e.\ as a function of variation in flow
+\end{itemize}
+Hints:
+\begin{itemize}
+\item Does ``time'' have a meaning here?
+\item Don't forget  that a logistic regressions has an intercept and a slope.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple States; Single-Season - Exercise }
+
+PRESENCE results:\\
+\includegraphics[width=\textwidth]{Images/CooseBass-PRESENCE-001}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple States; Single-Season - Exercise }
+
+MARK results:\\
+\includegraphics[width=\textwidth]{Images/CooseBass-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple States; Single-Season - Exercise }
+
+MARK results:\\
+\includegraphics[width=\textwidth]{Images/CooseBass-MARK-002}\\
+\includegraphics[width=\textwidth]{Images/CooseBass-MARK-003}\\
+\end{frame}
+
+

@@ -1,0 +1,554 @@
+
+
+%*********************************** Single Species; Multi Season Using PRESENCE for NSO ******************
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Example}
+\begin{center}
+{\LARGE Single-Species Multi-Season Occupancy Studies}\\
+Analysis of Northern Spotted Owl study using \RPresence
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Northern Spotted Owl ({\it Strix occidentalis caurina}) in California.\\
+\vspace{3mm}
+$s=55$ sites visited up to $K=8$ times per season between 1997 and 2001 ($Y=5$).\\
+\vspace{3mm}
+Detection probabilities relatively constant within years, but likely different among years.
+\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Read in data and create \textit{*.pao} object.
+\begin{lstlisting}
+input.history <- read.csv("NSO_pg209.csv", 
+     header=FALSE, skip=2, na.strings="-")
+input.history$V1 <- NULL # drop the site number
+
+Nvisits.per.season  <- rep(8,5) # five years with 8 visits
+
+nso.pao <- RPresence::createPao(input.history,
+                                nsurveyseason=Nvisits.per.season,
+                                title='NSO SSMS')
+nso.pao
+\end{lstlisting}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Model with colonization and extinction probabilities parameterization.\\
+Fit the $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ model in the usual way.\\
+
+\begin{lstlisting}
+mod.psiDot.gDot.eDot.pDot <-
+        RPresence::occMod(
+             model=list(psi~1, gamma~1, epsilon~1, p~1), 
+             type="do.1", data=nso.pao)
+\end{lstlisting}
+The \textit{do.1} implies a dynamic occupancy model with the 1$^{st}$ parameterization
+involving colonization and extinction probabilities.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Helpful to draw a diagram of the process model:
+
+\includegraphics[width=\textwidth]{Images/NSO-ssms-PRESENCE-010}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+Results of model fit.
+\begin{verbatim}
+> summary(mod.psiDot.gDot.eDot.pDot)
+Model name=psi()gamma()epsilon()p()
+AIC=1363.3153
+-2*log-likelihood=1355.3153
+num. par=4
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.
+
+\begin{verbatim}
+# Estimates of initial occupancy for unit 1
+> mod.psiDot.gDot.eDot.pDot$real$psi[1,]
+             est         se lower_0.95 upper_0.95
+unit1_1 0.631162 0.06726531  0.4927215  0.7509202
+
+# Estimates of local extinction probability for unit 1
+> mod.psiDot.gDot.eDot.pDot$real$epsilon[ seq(1, by=nrow(input.history), length.out=length(Nvisits.per.season)-1),]
+              est         se lower_0.95 upper_0.95
+unit1_1 0.1507363 0.03322916 0.09642521  0.2279215
+unit1_2 0.1507363 0.03322916 0.09642521  0.2279215
+unit1_3 0.1507363 0.03322916 0.09642521  0.2279215
+unit1_4 0.1507363 0.03322916 0.09642521  0.2279215
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+parameter estimates.
+
+\begin{verbatim}
+> # Estimate of  local colonization probability for each unit
+> mod.psiDot.gDot.eDot.pDot$real$gamma[ seq(1, by=nrow(input.history), length.out=length(Nvisits.per.season)-1),]
+              est         se lower_0.95 upper_0.95
+unit1_1 0.1841758 0.04271845   0.114504   0.282706
+unit1_2 0.1841758 0.04271845   0.114504   0.282706
+unit1_3 0.1841758 0.04271845   0.114504   0.282706
+unit1_4 0.1841758 0.04271845   0.114504   0.282706
+
+# Estimates of detection for unit 1
+> mod.psiDot.gDot.eDot.pDot$real$p[ grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pDot$real$p)),]
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.4947399 0.01858221  0.4584116   0.531124
+unit1_1-2 0.4947399 0.01858221  0.4584116   0.531124
+...
+unit1_2-1 0.4947399 0.01858221  0.4584116   0.531124
+...
+unit1_5-1 0.4947399 0.01858221  0.4584116   0.531124
+....
+unit1_5-8 0.4947399 0.01858221  0.4584116   0.531124
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of occupancy in later years
+
+\begin{verbatim}
+> mod.psiDot.gDot.eDot.pDot$derived$psi[ grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pDot$derived$psi)),]
+              est         se lower_0.95 upper_0.95
+unit1_2 0.6039540 0.05095837  0.5011031  0.6983648
+unit1_3 0.5858583 0.05112748  0.4834709  0.6813277
+unit1_4 0.5738231 0.05661527  0.4610093  0.6794431
+unit1_5 0.5658186 0.06213786  0.4425225  0.6814739
+\end{verbatim}
+Notice that estimates of $\psi$ are in two different data structures (groan).\\
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of population growth are NOT given 
+but can be computed. (SE are harder - see me)
+\begin{lstlisting}
+site_psi <- rbind(
+  mod.psiDot.gDot.eDot.pDot$real$psi   [grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pDot$real   $psi)),],
+  mod.psiDot.gDot.eDot.pDot$derived$psi[grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pDot$derived$psi)),])
+site_psi
+
+logit <- function(x) log(x/(1-x))
+expit <- function(x) 1/(1+exp(-x))
+
+lambda <- exp(diff(log(site_psi$est),1))
+lambda
+prod(lambda) # overall growth in occupancy over entire set of seasons
+
+lambda.prime <- exp(diff(logit(site_psi$est),1))
+lambda.prime
+prod(lambda.prime) # overall growth in occupancy on logit scale over entire set of season
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(*)$ 
+derived parameter estimates of population growth are NOT given 
+but can be computed. (SE are harder - see me)
+
+\begin{verbatim}
+> lambda <- exp(diff(log(site_psi$est),1))
+> lambda
+[1] 0.9568923 0.9700380 0.9794571 0.9860506
+> prod(lambda) # overall growth in occupancy over entire set of seasons
+[1] 0.8964713
+> 
+> lambda.prime <- exp(diff(logit(site_psi$est),1))
+> lambda.prime
+[1] 0.8911547 0.9276527 0.9517973 0.9678720
+> prod(lambda.prime) # overall growth in occupancy on logit scale over entire set of season
+[1] 0.7615544
+\end{verbatim}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Fit  model for $p$ to allow for year effects, but equal within each year.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Model with colonization and extinction probabilities parameterization.\\
+Fit the $\psi(1997),  \gamma(*), \epsilon(*),  p(Year)$ model in the usual way.\\
+
+\begin{lstlisting}
+mod.psiDot.gDot.eDot.pYear <- RPresence::occMod(
+     model=list(psi~1, gamma~1, epsilon~1, p~SEASON), 
+     type="do.1", data=nso.pao)
+
+\end{lstlisting}
+The \textit{do.1} implies a dynamic occupancy model with the 1$^{st}$ parameterization
+involving colonization and extinction probabilities.\\
+Notice the use of the keyword \textit{SEASON} for seasonal effects.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+Results of model fit.
+\begin{verbatim}
+> summary(mod.psiDot.gDot.eDot.pYear)
+Model name=psi()gamma()epsilon()p(SEASON)
+AIC=1353.5226
+-2*log-likelihood=1337.5226
+num. par=8
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+parameter estimates.
+
+\begin{verbatim}
+> # Estimate of initial occupance
+> mod.psiDot.gDot.eDot.pYear$real$psi[1,]
+              est         se lower_0.95 upper_0.95
+unit1_1 0.6247322 0.06689281  0.4876152  0.7443906
+
+> # Estimate of  local colonization probability for each unit
+> mod.psiDot.gDot.eDot.pYear$real$gamma[ seq(1, by=nrow(input.history), length.out=length(Nvisits.per.season)-1),]
+              est         se lower_0.95 upper_0.95
+unit1_1 0.1788329 0.04301375  0.1092563  0.2788467
+unit1_2 0.1788329 0.04301375  0.1092563  0.2788467
+unit1_3 0.1788329 0.04301375  0.1092563  0.2788467
+unit1_4 0.1788329 0.04301375  0.1092563  0.2788467
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+parameter estimates.
+
+\begin{verbatim}
+> # Estimate of  local colonization probability for each unit
+> mod.psiDot.gDot.eDot.pYear$real$gamma[ seq(1, by=nrow(input.history), length.out=length(Nvisits.per.season)-1),]
+              est         se lower_0.95 upper_0.95
+unit1_1 0.1788329 0.04301375  0.1092563  0.2788467
+unit1_2 0.1788329 0.04301375  0.1092563  0.2788467
+unit1_3 0.1788329 0.04301375  0.1092563  0.2788467
+unit1_4 0.1788329 0.04301375  0.1092563  0.2788467
+
+> # Estimate of probability of detection at each time point for each unit
+> mod.psiDot.gDot.eDot.pYear$real$p[ grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pYear$real$p)),]
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.5905767 0.03942533  0.5116913  0.6650601
+unit1_1-2 0.5905767 0.03942533  0.5116913  0.6650601
+...
+unit1_2-1 0.5224661 0.04047210  0.4432426  0.6005752
+unit1_2-2 0.5224661 0.04047210  0.4432426  0.6005752
+...
+unit1_5-1 0.5365860 0.03916162  0.4595714  0.6118939
+unit1_5-2 0.5365860 0.03916162  0.4595714  0.6118939
+...
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+derived parameter estimates of occupancy in later years
+
+\begin{verbatim}
+> # Derived parameters - estimated occupancy for each unit in years 2....
+> mod.psiDot.gDot.eDot.pYear$derived$psi[ grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pYear$derived$psi)),]
+              est         se lower_0.95 upper_0.95
+unit1_2 0.6029468 0.05143318  0.4991699  0.6982204
+unit1_3 0.5881573 0.05153023  0.4848551  0.6842353
+unit1_4 0.5781171 0.05696025  0.4643893  0.6841224
+unit1_5 0.5713011 0.06259530  0.4467618  0.6874203
+\end{verbatim}
+Notice that estimates of $\psi$ are in two different data structures (groan).\\
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+derived parameter estimates of population growth are NOT given 
+but can be computed. (SE are harder - see me)
+\begin{lstlisting}
+site_psi <- rbind(
+  mod.psiDot.gDot.eDot.pYear$real$psi   [grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pYear$real   $psi)),],
+  mod.psiDot.gDot.eDot.pYear$derived$psi[grepl('unit1_', row.names(mod.psiDot.gDot.eDot.pYear$derived$psi)),])
+site_psi
+
+logit <- function(x) log(x/(1-x))
+expit <- function(x) 1/(1+exp(-x))
+
+lambda <- exp(diff(log(site_psi$est),1))
+lambda
+prod(lambda) # overall growth in occupancy over entire set of seasons
+
+lambda.prime <- exp(diff(logit(site_psi$est),1))
+lambda.prime
+prod(lambda.prime) # overall growth in occupancy on logit scale over entire set of season
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Model $\psi(1997),  \gamma(*), \epsilon(*),  p(YEAR)$ 
+derived parameter estimates of population growth are NOT given 
+but can be computed. (SE are harder - see me)
+
+\begin{verbatim}
+> lambda <- exp(diff(log(site_psi$est),1))
+> lambda
+[1] 0.9651285 0.9754713 0.9829294 0.9882100
+> prod(lambda) # overall growth in occupancy over entire set of seasons
+[1] 0.9144737
+> 
+> lambda.prime <- exp(diff(logit(site_psi$est),1))
+> lambda.prime
+[1] 0.9121743 0.9404416 0.9595372 0.9724981
+> prod(lambda.prime) # overall growth in occupancy on logit scale over entire set of season
+[1] 0.800498
+\end{verbatim}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Fit the $\psi(1997), p(year), \epsilon(year), \gamma(year)$ model.\\
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Model with colonization and extinction probabilities parameterization.\\
+Fit the $\psi(1997), p(year), \epsilon(year), \gamma(year)$ model.\\
+
+\begin{lstlisting}
+mod.psiDot.gYear.eYear.pYear <- RPresence::occMod(
+    model=list(psi~1, gamma~SEASON, epsilon~SEASON, p~SEASON), 
+    type="do.1", data=nso.pao)
+\end{lstlisting}
+The \textit{do.1} implies a dynamic occupancy model with the 1$^{st}$ parameterization
+involving colonization and extinction probabilities.\\
+Notice the use of the keyword \textit{SEASON} for seasonal effects.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+What model would represent NO CHANGE IN OCCUPANCY in individual sites over the multiple seasons?
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+What model would represent NO CHANGE IN OCCUPANCY in individual sites  over the multiple seasons, i.e.
+convert this to an equivalent single season model=?\\
+\vspace{3mm}
+$\gamma_y=0$ and $\epsilon_y$=0 for all years.
+\vspace{3mm}
+Fit the model and FIX some parameters
+
+\textbf{Doesn't seem to work in the current version of RPresence} (groan).
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Here is the current AIC table:
+\begin{verbatim}
+                                       Model DAIC    wgt npar  neg2ll warn.conv warn.VC
+1             psi()gamma()epsilon()p(SEASON) 0.00 0.7383    8 1337.52      0.00       0
+2 psi()gamma(SEASON)epsilon(SEASON)p(SEASON) 2.12 0.2562   14 1327.64      5.24       0
+3                   psi()gamma()epsilon()p() 9.79 0.0055    4 1355.32      0.00       0
+> 
+\end{verbatim}
+What do you conclude?\\
+Model averaging only works for internal parameters and not derived parameters (groan), but you
+could write your own model averaging routine (double groan).
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+What model would represent RANDOM occupancy over seasons, i.e.\ no site fidelity between 
+seasons? \\
+\vspace{3mm}
+A RANDOM occupancy model says that occupancy in each season is a random process with no regard
+to sites being occupied or not occupied in previous seasons. For example, migrating birds
+return each year to select nesting sites but the process each year is independent of previous years.
+Site could be occupied for multiple years in a row, but this the result of random chance rather than
+any site fidelty. 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+A RANDOM occupancy model implies that an occupied site in season $y$ has the same
+chance of being occupied in year $y+1$ (i.e.\ $(1-\epsilon_y)$ as
+does an unoccupied site in season $y$ being occupied in year $y+1$ (i.e.\ $\gamma_y$). \\
+\vspace{3mm}
+Or $\ldots$ RANDOM occupancy $\rightarrow$ $\gamma_y$ = $(1-\epsilon_y)$.\\
+\vspace{3mm}
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+A RANDOM occupancy model is fit using \textit{type=do.4}.
+Now the parameters are $\psi$ (now for each season), and $p$ with $\gamma=1-\epsilon$ enforced internally depending on
+estimates of $\psi$ for each year.\\[2mm]
+Not that this differs from the parameterization adopted by  \Presence.
+
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Model: $\psi(1997), p(year), \epsilon(year), \gamma=1-\epsilon$ \\
+This is equivalent to
+Model: $\psi(year), p(year)$ where $\gamma=1-\epsilon$ is enforced internally).\
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Fit model: $\psi(year), p(year)$ random occupancy model.
+\begin{lstlisting}
+mod.psiDot.pYear.RO <- RPresence::occMod(
+        model=list(psi~SEASON, p~SEASON), 
+        type="do.4",
+        data=nso.pao)
+\end{lstlisting}
+Doesn't work properly in this version of \RPresence. (groan)
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+Fit model: $\psi(1997), p(year), \epsilon(*), \gamma=1-\epsilon$ \\[2mm]
+This would represent a steady trend in occupancy over time (why)?
+
+Not possible in \RPresence.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+What model would represent a population in equilibrium in occupancy?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+What model would represent a population in equilibrium in occupancy?
+\vspace{3mm}
+\hspace{1cm}$\psi_{y+1}=\psi_y \rightarrow \psi_{EQ}=\frac{\gamma}{\gamma+\epsilon}$
+\vspace{3mm}
+
+Not possible in \RPresence.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Multi-Season - NSO - \RPresence}
+
+Conclusion:
+\begin{itemize}
+\item Changed in occupancy best represented by a Markov process (as expected), i.e.\ site fidelity at the species level (but not necessarily
+at the individual level).
+\item Random occupancy or no changes in occupancy have no support.
+\item Highest weight given to models in equilibrium (90\% of model weights). (not possible in \RPresence)
+\end{itemize}
+\RPresence\ needs more work!
+\begin{itemize}
+\item Derived estimates don't include population growth.
+\item Random occupancy models not flexible enough.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+

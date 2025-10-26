@@ -1,0 +1,65 @@
+% Options for lstlisting packages.
+% details on the options for the listing package
+%   at  http://r.789695.n4.nabble.com/How-to-nicely-display-R-code-with-the-LaTeX-package-listings-td4648110.html
+% also see
+%    http://tex.stackexchange.com/questions/57141/is-there-a-latex-trick-to-prevent-a-pdf-viewer-from-copying-the-line-number
+% to prevent line numbers from being copied from the pdf
+\usepackage[space=true]{accsupp}% http://ctan.org/pkg/accsupp
+\renewcommand{\thelstnumber}{% Line number printing mechanism
+  \protect\BeginAccSupp{ActualText={}}\arabic{lstnumber}\protect\EndAccSupp{}%
+}
+
+\newlength{\lstcolumnwidth}
+\settowidth{\lstcolumnwidth}{\ttfamily M}
+
+% a hack to make indented spaces not disappear
+
+\lstset{% setup listings 
+        language=R,% set programming language 
+        % see http://tex.stackexchange.com/questions/19949/how-to-make-listings-code-indentation-remain-unchanged-when-copied-from-pdf
+        % to keep extra spaces being added after certain characters etc us the columns=fixed and fontadjust=true
+        basicstyle=\small\ttfamily,% basic font style
+        basewidth=\lstcolumnwidth,
+        columns=fixed,
+        fontadjust=true, 
+        %showspaces=true,
+        keywordstyle=\bfseries,% keyword style 
+        commentstyle=\ttfamily\itshape,% comment style 
+        numbers=left,% display line numbers on the left side 
+        numberstyle=\scriptsize,% use small line numbers 
+        numbersep=10pt,% space between line numbers and code 
+        tabsize=3,% sizes of tabs 
+        showstringspaces=false,% do not replace spaces in strings by a certain character 
+        captionpos=b,% positioning of the caption below 
+        breaklines=false,% automatic line breaking 
+        escapeinside={(*}{*)},% escaping to LaTeX 
+        fancyvrb=true,% verbatim code is typset by listings 
+        extendedchars=false,% prohibit extended chars (chars of codes 128--255) 
+%        literate={"}{{\texttt{"}}}1{<-}{{$\leftarrow$}}1{<<-}{{$\twoheadleftarrow$}}1 
+ %       {~}{{$\sim$}}1{<=}{{$\le$}}1{>=}{{$\ge$}}1{!=}{{$\neq$}}1{^}{{$^\wedge$}}1,% item to replace, text, length of chars 
+         literate={"}{{\texttt{"}}}1{-}{-}1
+              %{~}{{$\sim$}}1% old - replaced by below
+              {~}{{\char126}}1
+              {<=}{{$\le$}}1
+              {>=}{{$\ge$}}1
+              {!=}{{$\neq$}}1
+              {^}{{$^\wedge$}}1
+              {\ }{{\copyablespace}}1,% item to replace, text, length of chars 
+        alsoletter={.<-},% becomes a letter 
+        alsoother={$},% becomes other 
+        otherkeywords={!=, ~, $, *, \&, \%/\%, \%*\%, \%\%, <-, <<-, /},% other keywords 
+        deletekeywords={c},% remove keywords 
+        firstnumber=auto% automatic number listings with the same name
+} 
+
+%\makeatletter
+%\def\lst@outputspace{{\ifx\lst@bkgcolor\empty\color{white}\else\lst@bkgcolor\fi\lst@visiblespace}}
+%\makeatother
+
+% http://www.monperrus.net/martin/copy-pastable-listings-in-pdf-from-latex
+\newcommand{\copyablespace}{% allow spaces to be copy and pasted
+   \BeginAccSupp{method=hex,unicode,ActualText=00A0}
+   \ %
+    \EndAccSupp{}
+}
+

@@ -1,0 +1,231 @@
+
+
+
+%*********************************** Single Species; Single Season  Missing Values and GOF ******************
+% for umarked and JAGS
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values}
+
+Missing Completely at Random:
+\begin{itemize}
+\item Bad weather 
+\item Equipment breakdown 
+\end{itemize}
+
+Modify histories in input files as follows:
+\begin{itemize}
+\item \PRESENCE: Use a ``-'' (hyphen) to represent a missing value.
+\item \MARK: Use a ``.'' (period) to represent a missing value.
+\item \RPresence: Use NA to represent a missing value
+\item \RMark: Use a ``.'' (period) to represent a missing value in the \textit{ch} variable in the data.frame.
+\item \unmarked: Use NA to represent a missing value
+\item \JAGS: Need to delete the missing values
+\end{itemize}
+Do NOT use a 0 to represent a missing value!
+
+
+\end{frame}
+
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \unmarked}
+
+Run \unmarked\ in the usual way -- refer to \R\ code.\\
+Things to watch out for: Reading in '.' or '-' from file for missing values.
+\begin{lstlisting}
+input.data <- readxl::read_excel("Blue_Ridge_pg99.xls",
+                                 sheet="SomeMissingValues",
+                                 na='-',
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+
+\end{lstlisting}
+Any covariates (e.g. Time) will be ignored for missing values
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+%-----------------------------------------------
+%-----------------------------------------------
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \unmarked}
+
+Method 1. Use a chi-square test from MacKenzie, D. I., Bailey, L. L. (2004) that compares
+observed vs. expected frequency and computes a chi-square statistic.\\
+This doesn't have a ``nice'' distribution with smallish samples, so need to do a parametric bootstrap
+goodness of fit.\\
+\vspace{3mm}
+Implemented in the \function{mb.chisq()} function in the \package{AICcmodavg} package.
+
+\begin{lstlisting}
+library(AICcmodavg)
+#  Mackenzie Bailey Goodness of fit test
+mod.pcustom.u.chi   = mb.chisq(mod.pcustom.u)
+mod.pcustom.u.chi
+
+mod.pcustom.u.boot = mb.gof.test(mod.pcustom.u, nsim = 100) # should do about 1000 sims 
+
+print(mod.pcustom.u.boot, digit.vals=4, digits.chisq=4)
+
+\end{lstlisting}
+
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \unmarked}
+
+This gives
+\begin{verbatim}
+MacKenzie and Bailey goodness-of-fit for single-season occupancy model
+
+Pearson chi-square table:
+
+      Cohort Observed Expected Chi-square
+00000      0       21    21.00       0.00
+00001      0        2     2.41       0.07
+00010      0        2     2.41       0.07
+...
+
+Chi-square statistic = 42.311 
+\end{verbatim}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \unmarked}
+
+We need to find the distribution of the gof statistic and see how extreme it is.
+\begin{verbatim}
+Number of bootstrap samples = 100
+P-value = 0.1
+
+Quantiles of bootstrapped statistics:
+  0%  25%  50%  75% 100% 
+   8   18   23   31  104 
+
+Estimate of c-hat = 1.59 
+\end{verbatim}
+Usually \chat\ below about 2 are ignored.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \unmarked}
+
+Method 2. Create your own statistics and do parametric bootstrapping.\\
+\begin{lstlisting}
+fitstats <- function(fm) {
+    observed <- getY(fm@data)
+    expected <- fitted(fm)
+    resids <- residuals(fm)
+    sse <- sum(resids^2)
+    chisq <- sum((observed - expected)^2 / expected)
+    freeTuke <- sum((sqrt(observed) - sqrt(expected))^2)
+    out <- c(SSE=sse, Chisq=chisq, freemanTukey=freeTuke)
+    return(out)
+    }
+
+mod.pcustom.u.pboot <- unmarked::parboot(mod.pcustom.u, 
+          fitstats, nsim=99, report=100
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \unmarked}
+
+This gives
+\begin{verbatim}
+> mod.pcustom.u.pboot@t0
+         SSE        Chisq freemanTukey 
+    24.85043    164.98712     35.41157 
+> head(mod.pcustom.u.pboot@t.star)
+          SSE    Chisq freemanTukey
+[1,] 29.10684 158.9999     40.62576
+[2,] 24.01709 165.9999     34.27657
+[3,] 20.06838 172.0047     29.71141
+[4,] 25.19658 163.9998     35.55930
+[5,] 27.03846 162.0001     38.14598
+[6,] 30.01709 157.0000     41.44367
+...
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Model Assessment - \unmarked}
+
+And then we compute the p-value
+\begin{verbatim}
+> # How extreme is t0 relative to the bootstrap values.
+> # Small probabilities indicate lack of fit
+> colMeans(mod.pcustom.u.pboot@t.star > 
+                   matrix(mod.pcustom.u.pboot@t0, byrow=TRUE,
++                                     ncol=length(mod.pcustom.u.pboot@t0),
++                                     nrow=nrow(mod.pcustom.u.pboot@t.star)))
+         SSE        Chisq freemanTukey 
+   0.4343434    0.5555556    0.4444444 
+\end{verbatim}
+No evidence of lack of fit.
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

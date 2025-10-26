@@ -1,0 +1,382 @@
+
+
+
+%*********************************** Single Species; Single Season Using R-PRESENCE for  ******************
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence}
+ 
+ \RPresence\ is an \R\ package that is able to fit some of the simpler models available in \Presence.\\
+ Key advantages are:
+ \begin{itemize}
+ \item Scripts so that analyzes can be reused.
+ \item No more clicking
+ \item Much easier extracting output
+ \item Available for Macintosh, Windoze, and Linux platforms.
+ \end{itemize}
+ Key disadvantages are:
+ \begin{itemize}
+ \item Not all analyses can be done in \RPresence.
+ \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence}
+
+Installation of package (not available on CRAN)
+\begin{itemize}
+\item Download package file from Patuxent software package
+\item Install from \textit{Package Archive File}
+\end{itemize}
+\vspace*{3mm}
+Open the sample program in the \textit{Salamander} directory
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Basic steps in analysis:
+\begin{itemize}
+\item Input the history file and create the \textit{*.pao} file
+\item Fit some model using the \function{occMod()} function.
+\item Model average using the \function{createAicTable} function.
+\item Extract results and plot results etc
+\end{itemize}
+Refer to sample analysis script.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Read in raw data and so some basic error checking:
+\begin{lstlisting}
+input.data <- readxl::read_excel(file.path("..","salamander.xls"),
+                                 sheet="CompleteData",
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+
+# do some basic checks on your data
+nrow(input.data)
+ncol(input.data)
+head(input.data)
+\end{lstlisting}
+Histories is a matrix ($n_{sites} \times n_{visits}$) of 1's, 0's, or NA's.
+
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Create the \textit{*.pao} file.
+\begin{lstlisting}
+salamander.pao <- createPao(input.data, 
+                  title='Salamander SSSS')
+salamander.pao
+\end{lstlisting}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Fitting a model  \textit{psi(.), p(.)}
+\begin{lstlisting}
+mod.pdot <- occMod(model=list(psi~1, p~1), 
+        type="so", 
+        data=salamander.pao)
+\end{lstlisting}
+Note that formula DO NOT HAVE AN = SIGN.\\
+\vspace*{3mm}
+This creates an object with MANY slots and extractor functions.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+Lot of interesting stuff!
+\begin{itemize}
+\item Basic statistics about your data - make sure these are correct
+\item Information about fitting the model - typically not of interest.
+\item \textit{Beta} estimates - typically not of interest
+\item Estimates of occupancy and detectability.
+\item Posterior probability of occupancy.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+The estimates for $\psi$ are given for EVERY site. In this case, there are no covariates so every site has the
+same occupancy probability.
+\begin{lstlisting}
+mod.pdot.psi <-mod.pdot$real$psi[1,]  # occupancy probability
+mod.pdot.psi
+\end{lstlisting}
+\begin{verbatim}
+            est        se lower_0.95 upper_0.95
+unit1 0.5946225 0.1225937  0.3512137  0.7989789
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+The estimates for $p$ are given for EVERY site-survey combination. In this case, all are the same over all sites and surveys.
+\begin{lstlisting}
+mod.pdot.p   <- mod.pdot$real$p[seq(1, by=nrow(input.data), length.out=ncol(input.data)),]
+mod.pdot.p
+\end{lstlisting}
+\begin{verbatim}
+> mod.pdot.p
+               est        se lower_0.95 upper_0.95
+unit1_1-1 0.258729 0.0576996  0.1621604  0.3862912
+unit1_1-2 0.258729 0.0576996  0.1621604  0.3862912
+unit1_1-3 0.258729 0.0576996  0.1621604  0.3862912
+unit1_1-4 0.258729 0.0576996  0.1621604  0.3862912
+unit1_1-5 0.258729 0.0576996  0.1621604  0.3862912
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+Finally, the posterior probability of occupancy
+
+\begin{verbatim}
+> mod.pdot$derived$psi_c
+             est        se lower_0.95 upper_0.95
+unit1  1.0000000 0.0000000 1.00000000     1.0000
+unit2  1.0000000 0.0000000 1.00000000     1.0000
+...
+unit15 0.2471562 0.1471721 0.06512707     0.6074
+unit16 0.2471562 0.1471721 0.06512707     0.6074
+...
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Fit a model where detection varies across visits. Notice the use of the reserved keyword \textit{SURVEY}
+to represent the visits.
+\begin{lstlisting}
+mod.pt <- occMod(model=list(psi~1, p~SURVEY), 
+          type="so", 
+          data=salamander.pao)
+summary(mod.pt)
+
+mod.pt$real$psi[1,]
+mod.pt$real$p[seq(1, by=nrow(input.data), length.out=ncol(input.data)),]
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Fit a model where $p_1=p_2; p_3=p_4=p_5$.\\
+You need to create a data frame which has 
+$n_{sites} \times n_{visits}$ rows. \\
+The ordering is covariates for visit 1, for all sites; then for visit 2 for all sites; etc.
+
+Create a character covariate for the two detection probabilties.
+\begin{lstlisting}
+survey.cov <- data.frame(site=rep(1:nrow(input.data),
+                              ncol(input.data)),
+                         visit=rep(1:ncol(input.data), 
+                              each=nrow(input.data)),
+                         d=rep( c("d1","d1","d2","d2","d2"),  
+                              each=nrow(input.data)))
+head(survey.cov)
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+This gives the following data.frame. Notice the name of the covariate is \textit{d}
+which will then be used in the model statement.
+
+\begin{verbatim}
+> survey.cov[c(1:4, 37:41),]
+   site visit  d
+1     1     1 d1
+2     2     1 d1
+...
+
+38   38     1 d1
+39   39     1 d1
+40    1     2 d1
+41    2     2 d1
+...
+\end{verbatim}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Fit a model where $p_1=p_2; p_3=p_4=p_5$ 
+
+\begin{lstlisting}
+mod.pcustom <- occMod(model=list(psi~1, p~d), 
+                      cov.list=list(p.cov=survey.cov), 
+                      type="so", 
+                      data=salamander.pao)
+
+mod.pcustom$real$psi[1,]
+mod.pcustom$real$p[seq(1, by=nrow(input.data), length.out=ncol(input.data)),]
+
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+Fit a model where $p_1=p_2; p_3=p_4=p_5$ 
+\begin{verbatim}
+> mod.pcustom$real$psi[1,]
+            est        se lower_0.95 upper_0.95
+unit1 0.5831459 0.1186453  0.3495736  0.7845389
+
+> mod.pcustom$real$p[seq(1, by=nrow(input.data), length.out=ncol(input.data)),]
+                est         se lower_0.95 upper_0.95
+unit1_1-1 0.1538956 0.05838078 0.07023254  0.3045734
+unit1_1-2 0.1538956 0.05838078 0.07023254  0.3045734
+unit1_1-3 0.3371048 0.07678979 0.20591460  0.4993209
+unit1_1-4 0.3371048 0.07678979 0.20591460  0.4993209
+unit1_1-5 0.3371048 0.07678979 0.20591460  0.4993209
+\end{verbatim}
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Model averaging:
+
+\begin{lstlisting}
+models<-list(mod.pdot,mod.pt,mod.pcustom)
+results<-createAicTable(models)
+summary(results)
+
+modAvg(results, param="psi")
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+Model averaged results for $\psi$. 
+\begin{verbatim}
+> summary(results)
+           Model DAIC   wgt npar neg2ll warn.conv warn.VC
+1      psi()p(d) 0.00 0.760    3 156.82         0       0
+2       psi()p() 2.94 0.175    2 161.76         0       0
+3 psi()p(SURVEY) 4.90 0.066    6 155.71         0       0
+> 
+> modAvg(results, param="psi")[1,]
+            est        se lower_0.95 upper_0.95
+unit1 0.5849351 0.1193595  0.3496677   0.786949
+\end{verbatim}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Model averaging - a more general approach
+
+Open the \textit{salamander-modelavg-general.R} file.
+\begin{itemize}
+\item Read in the data
+\item Create the history data frame
+\item Create the survey covariate data frame
+\item Create the *.pao object
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Model averaging - a more general approach
+
+Create a list of model to be fit.
+\begin{lstlisting}
+# Notice the commas between the column and the placement of the quotes
+model.list.csv <- textConnection("
+p,               psi
+~1,              ~1
+~SURVEY,        ~1
+~d,             ~1")
+
+model.list <- read.csv(model.list.csv, header=TRUE, as.is=TRUE, strip.white=TRUE)
+model.list
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Model averaging - a more general approach
+
+Fit the set of model
+\begin{lstlisting}
+model.fits <- plyr::alply(model.list, 1, function(x,detect.pao){
+  cat("\n\n***** Starting ", unlist(x), "\n")
+  fit <- RPresence::occMod(model=list(as.formula(paste("psi",x$psi)),
+                                      as.formula(paste("p"  ,x$p  ))),
+                           data=detect.pao,type="so")
+  fit
+},detect.pao=salamander.pao)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+
+Model averaging - a more general approach
+
+\begin{itemize}
+\item Notice how you can inspect the output from a particular model
+\item Model average in the usual way.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RPresence\ - Salamander}
+Summary:
+\begin{itemize}
+\item Don't put = signs in formula
+\item Creating visit covariates is a bit tricky
+\item Same output as in \PRESENCE\ and \MARK.
+\item Also able to read and write \PRESENCE\ files directly.
+\end{itemize}
+\end{frame}
+
+
+

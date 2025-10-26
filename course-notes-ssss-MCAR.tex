@@ -1,0 +1,257 @@
+
+
+
+\subsection{Introdcution}
+%*********************************** Single Species; Single Season  Missing Values and GOF ******************
+
+\begin{frame}
+\frametitle{Single Species; Single-Season - Missing data}
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Missing Data}
+\end{center}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values}
+
+Types of missing values:
+\begin{itemize}
+\item Missing Completely at Random (MCAR)
+\begin{itemize}
+\item Missingness unrelated to response or covariates
+\item No biases introduced; loss of precision; no adjustment needed
+\end{itemize}
+\item Missing at Random (MAR)
+\begin{itemize}
+\item Missingness unrelated to response, but may be related to covariates
+\item (Mostly) no biases introduced loss or precision; some reweighting may be required
+\end{itemize}
+\item Informative Missing (IM)
+\begin{itemize}
+\item Missingness related to response
+\item DIFFICULT STATISTICAL PROBLEM!!!
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values}
+
+Missing Completely at Random:
+\begin{itemize}
+\item Bad weather 
+\item Equipment breakdown 
+\end{itemize}
+
+Modify histories in input files as follows:
+\begin{itemize}
+\item \PRESENCE: Use a ``-'' (hyphen) to represent a missing value.
+\item \RPresence: Use NA to represent a missing value
+\item \MARK: Use a ``.'' (period) to represent a missing value.
+\item \RMark: Use a ``.'' (period) to represent a missing value in the \textit{ch} variable in the data.frame.
+\item \unmarked: Use NA to represent a missing value
+\item \JAGS: Need to delete the missing values
+\end{itemize}
+Do NOT use a 0 to represent a missing value!
+
+
+\end{frame}
+
+\subsection{Presence / RPresence}
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - PRESENCE}
+
+MCAR in Presence:
+
+\includegraphics[height=0.5 \textheight]{Images/BlueRidgeExample-Presence-missing-001}
+
+File $\rightarrow$ Save As   *.pao file.\\
+Clear RESULTS window (you can't compare AIC from different data sets).\\
+Run the models as needed.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - PRESENCE}
+
+View estimates file in usual fashion: 
+\includegraphics[width=0.75 \textwidth]{Images/BlueRidgeExample-Presence-missing-002}\\
+\hrule
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-Presence-missing-003}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \RPresence}
+
+Run \RPresence\ in the usual way -- refer to \R\ code.\\
+Things to watch out for: Reading in '.' or '-' from file for missing values.
+\begin{lstlisting}
+input.data <- readxl::read_excel("Blue_Ridge_pg99.xls",
+                                 sheet="SomeMissingValues",
+                                 na='-',
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+
+\end{lstlisting}
+
+\end{frame}
+
+%-----------------------------------------------
+\subsection{MARK / RMark}
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \MARK}
+
+Save as *.inp file and use text editor to change ``-'' to ``.'' (Why isn't this automatic?)
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-Presence-missing-004}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \MARK}
+
+Run MARK in the usual way -- start a new set of *.dbf and *fpt files.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-Presence-missing-005}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \RMark}
+
+Use a period (.) to indicate a missing visit. 
+
+\begin{lstlisting}
+input.history <- data.frame(freq=1,
+                            ch=apply(input.data[,1:5],1,paste, collapse=""), stringsAsFactors=FALSE)
+head(input.history)
+
+# Change any NA to . in the chapter history
+input.history$ch <- gsub("NA",".", input.history$ch, fixed=TRUE)
+head(input.history)
+\end{lstlisting}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - \RMark}
+
+Run \RMark\ in the usual way. No other changes needed. \\
+Run the sample code and look at the output.
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - MAR}
+
+Missing at Random:
+\begin{itemize}
+\item Key assumption is that $p_t$ is same for ALL sites at occasion $t$. 
+\item But it may be impossible to visit ALL sampled sites at every occasion.
+\item Visit ``odd numbered" sites on visits 1, 3, 5; visit ``even numbered'' sites on days 2, 4, 6.
+\end{itemize}
+
+No real statistical issues nor problems unless you only visit many sites only once.\\
+Enter data as missing values.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - IM}
+
+Informative missing:
+\begin{itemize}
+\item You have prior knowledge on sites and tend to visit sites that you think are occupied and not visit sites that are not 
+occupied -- bad idea as no inference can be made.
+\item You visit sites ONLY until a detection is observed (``removal design'')
+\begin{itemize}
+\item Model with $p(t)$ cannot be fit! [Parameters are not-identifiable unless you 
+are willing to assume that $p_i=p_j$ for at least one $i,j$ pair. 
+\item Use a hybrid design where some sites (e.g.\ 50\%) are still revisited even when occupancy
+has been established.
+\end{itemize}
+\end{itemize}
+This type of missing data are very difficult to deal with!
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Missing Values - Summary}
+
+
+Simplest is dealing with Missing Completely at Random:
+\begin{itemize}
+\item Bad weather 
+\item Equipment breakdown 
+\end{itemize}
+
+Modify histories in input files to account for missing observation. 
+
+Do NOT use a 0 to represent a missing value!
+
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

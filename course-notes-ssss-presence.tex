@@ -1,0 +1,372 @@
+
+
+
+%*********************************** Single Species; Single Season Using PRESENCE for  ******************
+\begin{frame}
+\frametitle{Single Species; Single-Season - Presence}
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Using Presence}
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Blue-ridge two-lined salamander ({\it Eurycea wilderae}) occurs in Great Smokey Mountains National Park. 
+39 sites surveyed every 2 weeks. At each visit, a transect was searched every 10 m by overturning rocks or cover boards.
+
+Open the {\bf salamader.xls} file in {\it OccupancySampleData} folder \\
+
+{\bf What is naive estimate of occupancy?} 
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-001}
+
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Create an Excel file with the history for this species in this season
+The values in the columns have 
+\begin{itemize}
+\item 0 - not detected
+\item 1 - detected
+\item . - not visited
+\end{itemize}
+
+\includegraphics[height= 0.3 \textheight]{Images/BlueRidgeExample-001}
+
+
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Open PRESENCE
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-002}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Start a New Project
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-003}
+
+Projects are Folders on your computer. DON'T CHANGE FILES IN THESE FOLDERS!
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Getting data into PRESENCE is a bit tricky as the work flow is not top down.
+
+Enter a title for the project.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-004}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Import the  data by clicking on \textit{Input Data Form}
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-005}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Copy/paste the data from the {\bf salamander.xls} to the data entry window.
+Note the various options to allow you to enter the site name in the first column, 
+the date in the first row, etc. 
+
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-006}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Update the number of occasions per season
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-007}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Save the history + additional information as a *.pao file.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-008}
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Save the history + additional information as a *.pao file.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-009}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+This updates the initial project screen. CHECK INPUT!
+
+\includegraphics[width=0.8 \textwidth]{Images/BlueRidgeExample-010}
+
+Press the check button to create the folder with results, the *pao (data + other information file),
+the *pa3 (model results file), and the directory.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+You are now at the RESULTS window. 
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-011}
+
+
+Explore the RESULTS Window menu items.
+Notice the types of models that can be fit.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Select the Single Season/Single Species and fit the simplest model ($\psi(*), p(*)$) (Notation will become
+clearer later).
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-012}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Open the results for this model.
+
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-013}\\
+Lot of interesting stuff!
+\begin{itemize}
+\item Basic statistics about your data - make sure these are correct
+\item Information about fitting the model - typically not of interest.
+\item \textit{Beta} estimates - typically not of interest
+\item Estimates of occupancy and detectability.
+\item Posterior probability of occupancy.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Look at output. In particular the estimates:
+
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-014}
+
+We have $\psihat=0.59~(SE~0.12)$ and $\phat=0.26~(SE~0.06)$.\\
+Naive estimate of occupancy of 0.46.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - Salamander}
+
+Probability of missing a species if present over all 5 occasions (probability of a false negative)
+is found as
+$$\widehat{P}(False~negative~ |~occupied)=(1-p)^5=(1-0.26)^5=0.22$$
+
+
+Conditional probability that a site with no animals observed is occupied is
+\begin{align*}
+\widehat{P}(occupied~|~not~detected)=&\frac{\widehat{P}(occupied~and~not~detected)}{\widehat{P}(not~detected)}\\
+  =&\frac{ \psihat(1-\phat)^5}{1-\psihat[1-(1-\phat)^5]}\\
+  =&\frac{ 0.59 (1-.26)^5}{1-0.59[1-(1-0.26)^5]} = 0.25
+\end{align*}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - PRESENCE - A new model }
+ 
+We assumed that $p$ was equal across all sampling occasions. But suppose
+that effort/ conditions varied across occasions. Need to relax the assumption
+that $p$ was equal across all occasions.
+\vspace{3mm}
+
+Standard Notation:
+\begin{itemize}
+\item Model $\psi(*), p(*)$ had equal $p$ across all ocasions.
+\item Model $\psi(*), p(t)$ has DIFFERENT $p$ for each occasion.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - $\psi(*), p(t)$ }
+ 
+Go back to PRESENCE, fit a new model:
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pt-001}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - $\psi(*), p(t)$ }
+ 
+It is added to the RESULTS window:
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pt-002}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - $\psi(*), p(t)$ }
+ 
+Look at the estimates:
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pt-003}
+
+$\psihat =0.58 (SE~0.12)$ and each occasion has a separate $\phat_i$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Custom Models }
+ 
+Refer back to estimates of $p_i$. Perhaps effort was same in first two occasions and last three occasions.
+How is a more flexible model fit?
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pcustom-001}
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Custom Models }
+ 
+This brings up DESIGN MATRIX window, one for each parameter
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pcustom-002}\\
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pcustom-003}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Custom Models }
+ 
+``Real'' parameters (rows) vs ``Beta'' parameters (cols). You want a distinct column for each separate
+parameter for the detection rates. [Try right clicking.] Get the following structure:
+
+\includegraphics[width=0.5 \textwidth]{Images/BlueRidgeExample-pcustom-004}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Custom Models }
+ 
+Then run the model with an appropriate name for the model:
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pcustom-005}
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Custom Models }
+ 
+Model is added to results table, and look at estimates
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pcustom-006}\\
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-pcustom-007}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Custom Models }
+ 
+Create and fit. a model where $p_1=p_2$, $p_3=p_4$, and $p_5$ is separate.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+\begin{center}
+ Which model is best?\\
+ \vspace{3mm}
+ ``All models are wrong, but some are useful'' (George Box)
+\end{center}
+
+AIC = Akaike Information Criteria = tradeoff between fit and complexity
+$$AIC = -2 \log{likelihood} + 2\#p$$
+where $\#p$ is the number of parameters.\\
+\vspace{3mm}
+``Best'' model in the set is one with arithmetically smallest AIC. Find 
+$$\Delta AIC_m = AIC_m - AIC_{min}$$
+Differences of 2 or 3 AIC units imply no real preference.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+ 
+Back to RESULTS window. Which model is ``best'' within model set?
+\\[3mm]
+\includegraphics[height=0.5\textheight]{Images/BlueRidgeExample-Presence-MA-001}\\
+This creates a text file in your directory with results.\\
+\vspace{2mm}
+Unfortunately, this is still very much in \textit{beta testing} mode and does not always work as advertised.
+
+\end{frame}
+

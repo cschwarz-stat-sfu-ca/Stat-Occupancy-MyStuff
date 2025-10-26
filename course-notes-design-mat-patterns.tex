@@ -1,0 +1,312 @@
+% Showing different patterns for design matrices.
+
+
+
+
+\begin{frame}
+\frametitle{Covariates and Design Matrices}
+
+Every covariate creates a design matrix that links the covariate values to the parameter.
+\begin{itemize}
+\item Intercept (typically the first column) is the baseline.
+\item Categorical covariates create columns of 1/0 with $K-1$ columns for $K$ levels.
+\item Continuous covariates create columns with the covariate value.
+\end{itemize}
+Alternate design matrices are possible. \\[2mm]
+The design matrices are typically hidden from the user when using \RPresence\ or \RMark.
+
+\end{frame}
+
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-001}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | c}
+           &\multicolumn{1}{c}{Design}  \\
+Index & \multicolumn{1}{c}{matrix} \\ \hline
+1   &  1  \\
+2   & 1  \\
+3   & 1  \\
+4 & 1 \\ 
+5 & 1 \\ 
+6 & 1 \\ \hline
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(*)$.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-002}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | cccccc}
+           &\multicolumn{6}{c}{Design}  \\
+Index & \multicolumn{6}{c}{matrix} \\ \hline
+1   &  1  & 0 & 0  &  0 & 0 & 0 \\
+2   &  0  & 1 & 0  &  0  & 0 & 0 \\
+3   &  0  & 0 & 1  &  0  & 0 & 0  \\
+4   &  0  & 0 & 0  &  1  & 0 & 0   \\ 
+5   &  0  & 0 & 0  &  0  & 1 & 0   \\ 
+6   &  0  & 0 & 0  &  0  & 0 & 1   \\ \hline
+
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(t)$.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-003}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | cc}
+           &\multicolumn{2}{c}{Design}  \\
+Index & \multicolumn{2}{c}{matrix} \\ \hline
+1   &  1  & H\\
+2   & 1   & H\\
+3   & 1  & H  \\
+4 & 1    &  H \\ 
+5 & 1    &  H \\ 
+6 & 1    &  H \\ \hline
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(H)$.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.45\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-004}
+\end{column}
+\begin{column}{0.55\textwidth}
+\begin{tabular}{c | ccccccc}
+           &\multicolumn{7}{c}{Design}  \\
+Index & \multicolumn{7}{c}{matrix} \\ \hline
+1   &  1  & 0 & 0  & 0 & 0 & 0 & H\\
+2   &  0  & 1 &  0 &  0 & 0 & 0& H \\
+3   &  0 & 0 &  1  & 0  & 0 & 0& H \\
+4   & 0  & 0  &  0 &  1 & 0 & 0& H \\ 
+5   & 0  & 0  &  0 &  0 & 1 & 0& H \\ 
+6   & 0  & 0  &  0 &  0 & 0 & 1& H \\ 
+\end{tabular}\end{column}
+\end{columns}
+Model $p(t+H)$.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-005}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | cccc cccc cccc}
+           &\multicolumn{8}{c}{Design}  \\
+Index & \multicolumn{8}{c}{matrix} \\ \hline
+1   &  1  & 0 & 0  & 0 & 0  & 0 &H & 0 & 0 & 0 & 0  & 0 \\
+2   &  0  & 1 &  0 &  0 &0 &0  & 0 &  H & 0 & 0 & 0 & 0\\
+3   &  0 & 0 &  1  & 0  & 0 & 0 &0  & 0 & H & 0 & 0 & 0\\
+4   & 0  & 0  &  0 &  1 & 0 & 0 & 0 &0  & 0 &H & 0 & 0\\ 
+5   & 0  & 0  &  0 &  0 & 1 & 0 & 0 &0  & 0 &0 & H & 0\\ 
+6   & 0  & 0  &  0 &  0 & 0 & 1& 0 &0  & 0 &0 & 0 & H0\\ 
+
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(t * H)$.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-006}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | c}
+           &\multicolumn{1}{c}{Design}  \\
+Index & \multicolumn{1}{c}{matrix} \\ \hline
+1   &  1  \\
+2   & 2  \\
+3   & 3  \\
+4 & 4 \\
+5 & 5 \\ 
+6 & 6 \\ \hline
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(Linear)$.
+
+\end{frame}
+
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$H$ = indicator of habitat type (2 levels, 0 or 1); modelling detectability over multiple surveys.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-007}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | cc}
+           &\multicolumn{2}{c}{Design}  \\
+Index & \multicolumn{2}{c}{matrix} \\ \hline
+1   &  1  & H\\
+2   & 2  & H\\
+3   & 3  & H\\
+4   & 4 & H  \\
+5   & 5 & H  \\ 
+6   & 6 & H  \\
+
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(Linear+H)$.
+
+\end{frame}
+
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$EL$ =continuous covariate (elevation); modelling detectability as elevation changes
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-008}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | cc}
+           &\multicolumn{2}{c}{Design}  \\
+Index & \multicolumn{2}{c}{matrix} \\ \hline
+1   &  1  & EL$_1$\\
+2   & 1  & EL$_2$\\
+3   & 1 & EL$_3$\\
+4   & 1 & EL$_4$  \\
+5   & 1 & EL$_5$  \\ 
+6   & 1 & EL$_6$  \\ \hline
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(Elev)$ -- Lines are co-incident.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$EL$ =continuous covariate (elevation); modelling detectability as elevation changes
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-009}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | ccccccc}
+           &\multicolumn{7}{c}{Design}  \\
+Index & \multicolumn{7}{c}{matrix} \\ \hline
+1   &  1  & 0 & 0  & 0 &0 & 0  & EL$_1$\\
+2   &  0  & 1 &  0 &  0 &0 & 0  & EL$_2$ \\
+3   &  0 & 0 &  1  & 0  & 0& 0  & EL$_3$ \\
+4   & 0  & 0  &  0 &  1 & 0& 0  & EL$_4$ \\ 
+5  & 0  & 0  &  0 &  0 & 1& 0  & EL$_5$ \\ 
+6   & 0  & 0  &  0 &  0 &0 & 1  & EL$_6$ \\ 
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(t+ELEV)$.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{Different Design Matrices}
+
+$EL$ =continuous covariate (elevation); modelling detectability as elevation changes
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/design-mat-pattern-010}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tabular}{c | cccc cccc}
+           &\multicolumn{8}{c}{Design}  \\
+Index & \multicolumn{8}{c}{matrix} \\ \hline
+1   &  1  & 0 & 0  & 0 & EL$_1$ & 0 & 0 & 0 \\
+2   &  0  & 1 &  0 &  0 &0 &  EL$_2$ & 0 & 0 \\
+3   &  0 & 0 &  1  & 0  & 0 & 0 & EL$_3$ & 0 \\
+4   & 0  & 0  &  0 &  1 & 0 & 0 & 0 &EL$_4$ \\ \hline
+\end{tabular}
+\end{column}
+\end{columns}
+Model $p(t*Elev)$.
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+

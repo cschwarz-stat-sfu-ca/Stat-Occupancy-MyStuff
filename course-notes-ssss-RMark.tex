@@ -1,0 +1,429 @@
+
+
+
+%*********************************** Single Species; Single Season Using Rmark  ******************
+
+\begin{frame}
+\frametitle{Single Species; Single-Season - \RMark}
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Using \RMark}
+\end{center}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark}
+ 
+ \RMark\ is an \R\ package that interfaces with \MARK\\
+ Key advantages are:
+ \begin{itemize}
+ \item Scripts so that analyzes can be reused.
+ \item No more clicking
+ \item Much easier extracting output
+ \end{itemize}
+ Key disadvantages are:
+ \begin{itemize}
+ \item Only available on Windoze platforms.
+ \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark}
+
+Installation of package 
+\begin{itemize}
+\item Download and Install package file from CRAN in the usual way
+\end{itemize}
+\vspace*{3mm}
+Open the sample program in the \textit{Salamander} directory
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Basic steps in analysis:
+\begin{itemize}
+\item Input the occupancy history and \textit{process} the data.
+\item Fit some model using the \function{mark} function.
+\item Extract information from returned object
+\item Model average using the \function{collect.models} function.
+\item Extract results and plot results etc
+\end{itemize}
+Refer to sample analysis scripts.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Read in raw data and so some basic error checking:
+\begin{lstlisting}
+input.data <- readxl::read_excel(file.path("..","salamander.xls"),
+                                 sheet="CompleteData",
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+\end{lstlisting}
+Histories is a matrix ($n_{sites} \times n_{visits}$) of 1's, 0's, or NA's.
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Basic data structure is a data.frame with the following elements
+\begin{itemize}
+\item \textit{ch} - capture-history - character vector where each element is a capture-history in \MARK\ format, i.e.\ "0111".\\
+Missing visits indicated by a period (.)
+\item \textit{freq} - frequency of occurrence (usually all 1's)
+\item \textit{other~variables} - site-level covariates
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Basic data structure is a data.frame with the following elements
+\begin{lstlisting}
+# Extract the history records and create a capture history
+input.history <- data.frame(freq=1,
+                            ch=apply(input.data[,1:5],1,paste, collapse=""), stringsAsFactors=FALSE)
+head(input.history)
+
+# Change any NA to . in the chapter history
+input.history$ch <- gsub("NA",".", input.history$ch, fixed=TRUE)
+\end{lstlisting}
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Process the data
+\begin{lstlisting}
+sal.data <- process.data(data=input.history,
+                          model="Occupancy")
+
+summary(sal.data)
+\end{lstlisting}
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Fitting a model  \textit{psi(.), p(.)}
+\begin{lstlisting}
+# What are the parameter names for Single Season Single Species models
+setup.parameters("Occupancy", check=TRUE)
+
+mod.fit <-  RMark::mark(sal.data,
+                        model="Occupancy",
+                        model.parameters=list(
+                          Psi   =list(formula=~1),
+                          p     =list(formula=~1)
+                        )
+                     )
+summary(mod.fit)
+\end{lstlisting}
+\vspace*{3mm}
+This creates an object with MANY sub-objects..
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+Lot of interesting stuff!
+\begin{itemize}
+\item Basic statistics about your data - make sure these are correct
+\item Information about fitting the model - typically not of interest.
+\item \textit{Beta} estimates - typically not of interest
+\item \textit{real} estimates - usually of primary interest
+\item Estimates of occupancy and detectability.
+\item Posterior probability of occupancy.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+The estimates for $\psi$ can be found in several ways:
+\begin{lstlisting}
+mod.fit$results$real# on the regular 0-1 scale for each site
+
+get.real(mod.fit, "Psi", se=TRUE)
+\end{lstlisting}
+\begin{verbatim}
+             all.diff.index par.index  estimate        se       lcl
+Psi g1 a0 t1              6         2 0.5946226 0.1225985 0.3512006
+
+                   ucl fixed    note group age time Age Time
+Psi g1 a0 t1 0.7989882                   1   0    1   0    0
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+The estimates for $p$ found in a similar fashion
+\begin{lstlisting}
+get.real(mod.fit, "p", se=TRUE)
+\end{lstlisting}
+\begin{verbatim}
+           all.diff.index par.index  estimate        se       lcl
+p g1 a0 t1              1         1 0.2587291 0.0577019 0.1621557
+p g1 a1 t2              2         1 0.2587291 0.0577019 0.1621557
+p g1 a2 t3              3         1 0.2587291 0.0577019 0.1621557
+p g1 a3 t4              4         1 0.2587291 0.0577019 0.1621557
+p g1 a4 t5              5         1 0.2587291 0.0577019 0.1621557
+
+                  ucl fixed    note group age time Age Time
+p g1 a0 t1 0.3862995                   1   0    1   0    0
+p g1 a1 t2 0.3862995                   1   1    2   1    1
+p g1 a2 t3 0.3862995                   1   2    3   2    2
+p g1 a3 t4 0.3862995                   1   3    4   3    3
+p g1 a4 t5 0.3862995                   1   4    5   4    4
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+The posterior probability of occupancy is NOT available but can be computed by hand if needed - contact me.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Fit a model where detection varies across visits. 
+
+Replace $p\sim1$ by $p\sim time$. 
+
+Note \textit{time} and \textit{Time} are reserved keywords.
+\begin{itemize}
+\item $time$ implies a separate capture probability for each visit
+\item $Time$ implies a linear change in capture-probability over visits
+\end{itemize}
+
+Fit the new model and look at resutls
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Fit a model where $p_1=p_2; p_3=p_4=p_5$.\\
+
+This is a SURVEY-LEVEL covariate and so you need to modify the \textit{ddl} and pass
+the revised \textit{ddl} to \RMark. [Refer to discussion of covariates later in the course.]
+
+\begin{lstlisting}
+sal.ddl <- make.design.data(sal.data)
+sal.ddl
+
+sal.ddl$p$Effort <- factor(c("d1","d1","d2","d2","d2"))
+sal.ddl
+\end{lstlisting}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+Fit a model where $p_1=p_2; p_3=p_4=p_5$.\\
+
+This gives the following \textit{ddl} for $p$\\
+\begin{verbatim}
+  par.index model.index group age time Age Time Effort
+1         1           1     1   0    1   0    0     d1
+2         2           2     1   1    2   1    1     d1
+3         3           3     1   2    3   2    2     d2
+4         4           4     1   3    4   3    3     d2
+5         5           5     1   4    5   4    4     d2
+\end{verbatim}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+Fit a model where $p_1=p_2; p_3=p_4=p_5$ 
+
+Add the revised \textit{ddl} to the fit
+\begin{lstlisting}
+mod.fit3 <-  RMark::mark(sal.data, ddl=sal.ddl,
+                         model="Occupancy",
+                         model.parameters=list(
+                           Psi   =list(formula=~1),
+                           p     =list(formula=~Effort)
+                         )
+)\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+Fit a model where $p_1=p_2; p_3=p_4=p_5$ 
+\begin{verbatim}
+           all.diff.index par.index  estimate        se       lcl
+p g1 a0 t1              1         1 0.1538956 0.0583875 0.0702248
+p g1 a1 t2              2         1 0.1538956 0.0583875 0.0702248
+p g1 a2 t3              3         2 0.3371047 0.0767915 0.2059100
+p g1 a3 t4              4         2 0.3371047 0.0767915 0.2059100
+p g1 a4 t5              5         2 0.3371047 0.0767915 0.2059100
+                  ucl fixed    note group age time Age Time
+p g1 a0 t1 0.3045984                   1   0    1   0    0
+p g1 a1 t2 0.3045984                   1   1    2   1    1
+p g1 a2 t3 0.4993277                   1   2    3   2    2
+p g1 a3 t4 0.4993277                   1   3    4   3    3
+p g1 a4 t5 0.4993277                   1   4    5   4    4
+\end{verbatim}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Model averaging:
+
+\begin{lstlisting}
+model.set <- RMark::collect.models( type="Occupancy")
+model.set
+\end{lstlisting}
+\begin{verbatim}
+              model npar     AICc DeltaAICc    weight Deviance
+3 p(~Effort)Psi(~1)    3 163.5033  0.000000 0.7651935 26.11443
+1      p(~1)Psi(~1)    2 166.0919  2.588649 0.2097265 31.05546
+2   p(~time)Psi(~1)    6 170.3394  6.836116 0.0250800 25.01126
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+Model averaged results for $\psi$. 
+\begin{lstlisting}
+Psi.ma <- RMark::model.average(model.set, param="Psi")
+Psi.ma
+\end{lstlisting}
+\begin{verbatim}
+             par.index  estimate        se fixed    note group age time
+Psi g1 a0 t1         6 0.5854709 0.1195573                   1   0    1
+             Age Time
+Psi g1 a0 t1   0    0
+\end{verbatim}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+\textbf{Model averaging - a more general approach.}
+
+Open the \textit{salamander-modelavg-general.R} file.
+\begin{itemize}
+\item Read in the data
+\item Create the history data frame
+\item Modify the \textit{ddl} for when need survey level covariates
+\item Process the data
+\item Read in the models to be fit
+\item Fit the model set
+\item Model average 
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Model averaging - a more general approach
+
+Create a list of model to be fit. CAUTION - check the parameter names  first
+\begin{lstlisting}
+setup.parameters("Occupancy", check=TRUE)
+
+# Get the list of models
+model.list.csv <- textConnection("
+p,            Psi
+ ~1,         ~1
+ ~time,      ~1
+ ~Effort,    ~1")
+
+model.list <- read.csv(model.list.csv, header=TRUE, as.is=TRUE, strip.white=TRUE)
+model.list$model.number <- 1:nrow(model.list)
+model.listmodel.list <- read.csv(model.list.csv, header=TRUE, as.is=TRUE, strip.white=TRUE)
+model.list
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Model averaging - a more general approach
+
+Fit the set of model
+\begin{lstlisting}
+model.fits <- plyr::dlply(model.list, "model.number", function(x,input.data, input.ddl){
+  cat("\n\n***** Starting ", unlist(x), "\n")
+
+    fit <- RMark::mark(input.data, ddl=input.ddl,
+                     model="Occupancy",
+                     model.parameters=list(
+                       Psi   =list(formula=as.formula(eval(x$Psi))),
+                       p     =list(formula=as.formula(eval(x$p)))
+                     )
+                     #,brief=TRUE,output=FALSE, delete=TRUE
+                     #,invisible=TRUE,output=TRUE  # set for debugging
+  )
+  mnumber <- paste("m...",formatC(x$model.number, width = 3, format = "d", flag = "0"),sep="")
+  assign( mnumber, fit, envir=.GlobalEnv)
+  #browser()
+  fit  
+},input.data=sal.data, input.ddl=sal.ddl)
+ \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+
+Model averaging - a more general approach
+
+\begin{itemize}
+\item Notice how you can inspect the output from a particular model
+\item Collect models and Model average in the usual way.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \RMark\ - Salamander}
+Summary:
+\begin{itemize}
+\item Creating visit covariates is a bit tricky and is done using the \textit{ddl}
+\item Same result as other packages
+\item Able to rexport to \MARK\ the final set of file (useful for GOF and other features)
+\end{itemize}
+\end{frame}
+
+
+

@@ -1,0 +1,263 @@
+
+
+
+%*********************************** Single Species; Single Season  - THeory ******************
+\begin{frame}
+\frametitle{Single Species; Single-Season - Sampling Protocol}
+\begin{center}
+{\LARGE Single-Species Single-Season \\ Occupancy Studies}\\[3mm]
+{\Large Theory}
+\end{center}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Single-Species Single-Season - Sampling Protocl}
+Sampling Protocol:
+\begin{itemize}
+\item Landscape divided (artificially or naturally) into $S$ patches or cells or SITES.
+
+\item Select $s << S$ sites at random (all sites have equal probability of selection)
+\begin{itemize}
+\item Randomization makes sample representative.
+\item Sample size controls precision.
+\item Stratification (see later in course) may be useful
+\end{itemize}
+
+\item Visit each site $K$ times (unequal visits covered later)
+
+\item Record detection or not detection of species in site $i$ in each visit $k$.
+\begin{itemize}
+\item Visual aural, fecal, browse, signs, etc
+\end{itemize}
+
+\item Create a {\bf Detection/Encounter History} for each surveyed site (e.g.\ 0110).
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Assumptions }
+ 
+\begin{enumerate}
+\item Occupancy state of sites is constant during all single-season surveys  (closure).
+\item Probability of occupancy ($\psi$) is equal across all sites (homogeneity).
+\item Probability of detection ($p$) given occupancy is equal across all sites (homogeneity).
+\item Detection of species in each survey of a site is independent of those on other surveys
+\item Detection histories at each location are independent
+\item No false positives.
+ \end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Theory }
+ 
+Important terms:
+\begin{itemize}
+\item {\bf Population}: Complete set of sites for which inference is wanted
+\item {\bf Sample}: Sites actually measured
+\item {\bf Parameter}: Occupancy over entire population ($\psi$) - always unknown
+\item {\bf Estimate}: Values obtained from the sample data ($\psihat$).
+\end{itemize}
+
+The RRR's of statistics:
+\begin{itemize}
+\item {\bf Randomization}: Makes a sample representative.
+\item {\bf Replication}: Control precision (the SE)
+\item {\bf Stratification}: Account for one form of heterogeneity in population.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Theory }
+ 
+Every SAMPLE will give a DIFFERENT estimate! 
+\\[3mm]
+A measure of how much the estimate could vary if a new sample is taken is 
+the STANDARD ERROR (SE).
+\\[3mm]
+A usual convention is to report a 95\% CONFIDENCE INTERVAL which is a plausible 
+range for the POPULATION parameter given the collected data. A c.i. does NOT make statement about
+individual values (i.e. the occupancy of a particular site).
+
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Theory - MLE }
+ 
+
+LIKELIHOOD connects the data (detect/not detect) with the parameters of the model ($\psi$ and $p$). 
+Need to construct a probability expression for each history in the sample. There are two cases:
+
+\begin{itemize}
+\item {\bf At least one detection}. Consider the history (10100). Then
+$$P(10100) = \psi \times p(1-p)p(1-p)(1-p)$$
+\item {\bf No detections}. Either occupied and not seen or not occupied:
+$$P(00000) = \psi (1-p)^5  + (1-\psi)$$
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Theory - MLE }
+ 
+Likelihood function:
+$$L=P(h_1) \times P(h_2) \times \ldots \times P(h_s)=L(data, parameters)$$
+
+\vspace{3mm}
+Find the values of the parameter (the MLEs) that MAXIMIZE the overall probability of the data.
+In simple cases this can be done by hand, but usually is done numerically.
+
+\vspace{3mm}
+The SE can also be obtained from derivatives of the (log)-likelihood function 
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Theory - MLE }
+ 
+Properties of MLEs
+\begin{itemize}
+\item Extracts ALL of the information from the data
+\item Give the smallest possible SE
+\item Are unbiased (in large samples)
+\item Enable CI to be constructed as $Estimate \pm 2 SE$.
+\end{itemize}
+
+However, in small samples, MLEs are not guaranteed to be optimal.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - A new model }
+ 
+We assumed that $p$ was equal across all sampling occasions. But suppose
+that effort/ conditions varied across occasions. Need to relax the assumption
+that $p$ was equal across all occasions.
+\vspace{3mm}
+
+Standard Notation:
+\begin{itemize}
+\item Model $\psi(*), p(*)$ had equal $p$ across all ocasions.
+\item Model $\psi(*), p(t)$ has DIFFERENT $p$ for each occasion.
+\end{itemize}
+
+\vspace{3mm}
+Write out P(history) for history 10100  00001 and 00000.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+\begin{center}
+ Which model is best?\\
+ \vspace{3mm}
+ ``All models are wrong, but some are useful'' (George Box)
+\end{center}
+
+AIC = Akaike Information Criteria = tradeoff between fit and complexity
+$$AIC = -2 \log{likelihood} + 2\#p$$
+where $\#p$ is the number of parameters.\\
+\vspace{3mm}
+``Best'' model in the set is one with arithmetically smallest AIC. Find 
+$$\Delta AIC_m = AIC_m - AIC_{min}$$
+Differences of 2 or 3 AIC units imply no real preference.
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/books-burnham-001}
+\end{column}
+\begin{column}{0.5\textwidth}
+Burnham, K.P. and Anderson, D.R. (2002).\\
+Model selection and Multi-Model Inference: A practical information-theoretic
+approach.\\
+\bigskip
+Complete but dense. The first few chapters are very readable.
+\end{column}
+\end{columns}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/books-anderson-001}
+\end{column}
+\begin{column}{0.5\textwidth}
+Anderson, D.R. (2008).\\
+Model based inference in the life sciences: A primer on evidence.\\
+\bigskip
+Very readable explanation of the AIC paradigm.
+\end{column}
+\end{columns}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+Model averaging - compute a model weight
+$$ w_m = \frac{\exp(-\frac{\Delta AIC_m}{2})}{\Sigma \exp(-\frac{\Delta AIC_i}{2})}$$
+Interpret as the weight of evidence in favor of model $m$ relative to OTHER MODELS in the model set.
+
+\vspace{3mm}
+Add up weights for models with a common feature, e.g.\ habitat variable (see later in notes).
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - AIC }
+ 
+Model averaging - average estimates
+$$\psihat_{average} = \sum w_m \psihat_m$$
+This accounts for both WITHIN and AMONG model uncertainty.
+
+\vspace{3mm}
+Also able to obtain SE that are adjusted for model averaging (weighted average of the 
+individual standard errors and a penalty if the estimates are not consistent among models).
+\end{frame}
+
+

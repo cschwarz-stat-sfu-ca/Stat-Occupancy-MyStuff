@@ -1,0 +1,57 @@
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - Summary and Cautions}
+Creating data frames for covariates
+\begin{itemize}
+\item Covariates for $\psi$ are straightforward.
+\item Covariates for $p$ are tricky:
+\begin{itemize}
+\item Different order among the packages. Documentation is weak on this point.
+\item For all packages except \JAGS, you can leave missed visits in the data.frame
+\end{itemize}
+\end{itemize}
+Try not to have too many covariates with smallish datasets.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - Summary and Cautions}
+Specifying models.
+\begin{itemize}
+\item \Presence\ and \MARK\ require you create your own design matrices.
+\item \RPresence, \RMark, \unmarked\ have a simple model syntax using categorical variables
+\item \JAGS\ used \function{model.matrix()} function to help you.
+\end{itemize}
+May be difficult to understand what the $\beta$ parameters mean.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - Final Remarks}
+
+Time-varying covariates must be available at all measured sites at all times regardless of detection. Do NOT use covariates
+that depend on a detection, e.g.\ type of tree that birds was detected in because no detection implies no covariate.
+
+\vspace{3mm}
+Numerical difficulties arise if covariate values are too large and too dispersed.
+\begin{itemize}
+\item Subtract a large constant. e.g.\ use year-2000 as covariate.
+\item Divide by a large constant, e.g.\ use ha rather than m$^2$.
+\item Shrink the range, e.g.\ standardize by subtracting mean and dividing by std deviation
+\end{itemize}
+These actions do NOT affect AIC etc, but can make final interpretation a bit tricky as you 
+need to unstandardized the final estimates.
+
+\end{frame}
+
+
+
+
+
+
+
+

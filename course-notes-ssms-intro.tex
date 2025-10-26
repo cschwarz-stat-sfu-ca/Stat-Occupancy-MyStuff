@@ -1,0 +1,160 @@
+
+
+
+%*********************************** Single Species; Multi Season - Intro  ******************
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Sampling Protocol}
+\begin{center}
+{\LARGE Single-Species Multi-Season Occupancy Studies}
+\end{center}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[allowframebreaks]
+\frametitle{Single Species; Multi-Season - Sampling Protocol}
+
+Sampling Protocol:
+\begin{itemize}
+\item Landscape divided (artificially or naturally) into $S$ patches or cells or SITES.
+
+\item Select $s << S$ sites at random (all sites have equal probability of selection).
+\item Visit each site $K_y$ times in each of $Y$ (years) seasons.
+\item Record detection or not detection of species in site $i$ in year $y$ in  visit $k$.
+
+\item Create a {\bf Detection/Encounter History} for each visited site \\e.g.\ 011 00 0110. [No blanks between season when input into programs.]
+\end{itemize}
+
+\includegraphics[width=\textwidth]{Images/ssms-protocol-001}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Dynamics}
+
+
+\begin{itemize}
+\item Occupancy not change WITHIN a season. Initial occupancy $\psi_1$.
+\item Occupancy allowed to change ACROSS seasons.
+\begin{itemize}
+\item Colonization probability $\gamma_y$ between seasons $y$ and season $y+1$.
+\item Local extinction $\epsilon_y$ between season $y$ and season $y+1$.
+\end{itemize}
+\item No false positives; detection $p_{syk} < 1$.
+\end{itemize}
+
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+
+\end{frame}
+
+
+%----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Assumptions}
+
+\begin{enumerate}
+\item Occupancy state of sites is constant during all single-season surveys  (closure).
+\item {\bf Initial} Probability of occupancy ($\psi$) is equal across all sites (homogeneity).
+\item Probability of detection ($p$) given occupancy is equal across all sites (homogeneity).
+\item Detection of species in each survey of a site is independent of those on other surveys
+\item Detection histories at each site are independent
+\item No false positives.
+\item {\bf First-order Markov process}
+\begin{itemize}
+\item Extinction/colonization depends on state in season $y$ and not previous seasons (no memory).
+\item Sites now occupied, tend to remain occupied in next season and vice-versa.
+\end{itemize}
+ \end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - History Probabilities}
+
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+
+History 11 01 10\\
+\hspace{1cm} $\psi_1 p_{11} p_{12} (1-\epsilon_1)(1-p_{21}) p_{22} (1-\epsilon_2) p_{31} (1-p_{32})$
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - History Probabilities}
+
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+
+History 00 10 00\\
+$\left[{\psi_1 (1-p_{11})(1-p_{12})(1-\epsilon_1) + (1-\psi_1)\gamma_1}\right] \times  p_{21} (1-p_{22})  \times
+\left[{(1-\epsilon_2)(1-p_{31}) (1-p_{32}) + \epsilon_2}\right]$
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - History Probabilities}
+
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+
+History 00 10 00\\
+$\left[{\psi_1 (1-p_{11})(1-p_{12})(1-\epsilon_1) + (1-\psi_1)\gamma_1}\right] \times $\\
+$ p_{21} (1-p_{22})  \times$\\
+$\left[{(1-\epsilon_2)(1-p_{31}) (1-p_{32}) + \epsilon_2}\right]$
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - History Probabilities}
+
+\includegraphics[width=\textwidth]{Images/ssms-parameters-001}
+
+History 00 00 00\\
+You don't want to write this out without using matrices!
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Covariate Effects}
+
+Covariates can be used to model:
+\begin{itemize}
+\item Initial occupancy probabilities, e.g.\ habitat effects
+\item Detection probabilities at global (e.g.\ weather) or site specific (e.g.\ habitat) or site*temporal (e.g.\ observer)
+\item Extinction/colonization at global (e.g.\ weather between seasons), site specific (e.g.\ habitat, patch area 
+\end{itemize}
+
+Models fitted and compared using Maximum Likelihood and AIC as before.\\
+
+Start simple and work to more complex models.\\
+Don't forget model assessment (goodness-of-fit).
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-Season - Derived Parameters}
+
+Seasonal-occupancy probabilities:\\
+\hspace{1cm} $\psi_{y+1}=\psi_y (1-\epsilon_y) + (1-\psi_y) \gamma_y$
+\vspace{3mm}
+
+Occupancy change:\\
+\hspace{1cm}$\lambda_y = \frac{\psi_{y+1}}{\psi_y}$\\
+Unsatisfactory as occupancy cannot increase indefinitely and so $\lambda$ tends towards 1.
+\vspace{3mm}
+
+Odds ratio of Occupancy change:\\
+\hspace{1cm}$\lambda_y^{'} = \frac{ \frac{\psi_{y+1}}{1-\psi_{y+1}}}{\frac{\psi_y}{1-\psi_y}}$\\
+Odds can increase indefinitely (as occupancy gets closer to 1) and will be linear on $logit({\psi})$ scale.
+
+\end{frame}
+
+
+

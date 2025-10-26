@@ -1,0 +1,309 @@
+
+
+
+%*********************************** Single Species; Single Season Using R-PRESENCE for  ******************
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked}
+ 
+ \unmarked\ is an \R\ package that is able to fit some of the simpler occupancy models\\
+ Key advantages are:
+ \begin{itemize}
+ \item Scripts so that analyzes can be reused.
+ \item No more clicking
+ \item Much easier extracting output
+ \item Available for Macintosh, Windoze, and Linux platforms.
+ \end{itemize}
+ Key disadvantages are:
+ \begin{itemize}
+ \item Not all analyses can be done in \unmarked.
+ \item Uses S4 class system making it difficult to read documentation
+ \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked}
+
+Installation of package (available on CRAN)
+\begin{itemize}
+\item Download package file from CRAN 
+\end{itemize}
+\vspace*{3mm}
+Open the sample program in the \textit{Salamander} directory
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Basic steps in analysis:
+\begin{itemize}
+\item Input the history file and create the \textit{UMF} object
+\item Fit some model using the \function{occu()} function.
+\item Model average using the \function{modSel} function.
+\item Extract results and plot results etc
+\end{itemize}
+Refer to sample analysis script.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Read in raw data and so some basic error checking:
+\begin{lstlisting}
+input.data <- readxl::read_excel(file.path("..","salamander.xls"),
+                                 sheet="CompleteData",
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+
+# do some basic checks on your data
+nrow(input.data)
+ncol(input.data)
+head(input.data)
+\end{lstlisting}
+Histories is a matrix ($n_{sites} \times n_{visits}$) of 1's, 0's, or NA's.
+
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Create the \textit{UMF} file.\\
+You need to create the covariates that will be used in the model fitting, including
+simple covariates for time dependence (!). This is a pain.\\
+\vspace{3mm}
+The visit covariates are a data frame that has $n_{sites} \times n_{visits}$ and a separate
+column for each covariate for each site-visit combination.\\
+\vspace{3mm}
+This has a DIFFERENT ordering than \RPresence! In \unmarked, the covariate values for
+vist$_1$ to visit$_J$ are given for site$_1$; and then for site$_2$, etc.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Create the visit covariates for
+\begin{itemize}
+\item Time specific effects, i.e. effects for $v_1, v_2, v_3, v_4, v_5$.
+\item First two visits have same effect; as do last 3 visit.
+\end{itemize}
+
+\begin{lstlisting}
+obs.covar <- data.frame( Site=rep(1:nrow(input.data), 
+                                 each=ncol(input.data)),
+                      Visit=rep(1:ncol(input.data),
+                                 nrow(input.data)),
+                      Time =rep(c("T1","T2","T3","T4","T5"), 
+                                 nrow(input.data)),
+                      D =rep(c("D1","D1","D2","D2","D2"), 
+                                nrow(input.data)))
+obs.covar[1:7,]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+This gives:
+\begin{verbatim}
+> obs.covar[1:10,]
+   Site Visit Time  D
+1     1     1   T1 D1
+2     1     2   T2 D1
+3     1     3   T3 D2
+4     1     4   T4 D2
+5     1     5   T5 D2
+6     2     1   T1 D1
+7     2     2   T2 D1
+8     2     3   T3 D2
+9     2     4   T4 D2
+10    2     5   T5 D2
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+Now put together into an unmarked data frame:
+\begin{lstlisting}
+salamander.UMF <- unmarked::unmarkedFrameOccu(
+                     y = input.data,
+                     obsCovs=obs.covar) 
+summary(salamander.UMF)
+plot(salamander.UMF)
+\end{lstlisting}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Fitting a model  \textit{psi(.), p(.)}.\\
+Double formula is for detection than occupancy.
+\begin{lstlisting}
+mod.pdot.u <- unmarked::occu(~1 ~1 ,
+              data=salamander.UMF, 
+              se=TRUE)
+\end{lstlisting}
+Note that formula DO NOT HAVE AN = SIGN.\\
+\vspace*{3mm}
+This creates a complex object with MANY slots and extractor function
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+Lot of interesting stuff!
+\begin{itemize}
+\item Basic statistics about your data - make sure these are correct
+\item Information about fitting the model - typically not of interest.
+\item \textit{Beta} estimates - typically not of interest
+\item Estimates of occupancy and detectability.
+\item Posterior probability of occupancy.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Estimates for $p$ and $psi$ are best obtained using the \function{predict()} as this
+automatically converts to the 0-1 scale and provides standard errors.
+
+The estimates for $\psi$ are computed for each row in the \textit{newdata} data frame. 
+In this case, there are no covariates so we set up a dummy data frame
+\begin{lstlisting}
+newdata <- data.frame(factor=1:1)
+predict(mod.pdot.u, type='state', newdata=newdata)
+\end{lstlisting}
+\begin{verbatim}
+> predict(mod.pdot.u, type='state', newdata=newdata)
+  Predicted        SE     lower     upper
+1 0.5946225 0.1225986 0.3512047 0.7989852
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+Ditto for estimates of $p$.
+\begin{lstlisting}
+predict(mod.pdot.u, type='det', newdata=newdata)
+\end{lstlisting}
+\begin{verbatim}
+> predict(mod.pdot.u, type='det', newdata=newdata)
+  Predicted         SE     lower     upper
+1  0.258729 0.05770192 0.1621571 0.3862968
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+Finally, the posterior probability of occupancy
+
+\begin{lstlisting}
+bup(ranef(mod.pdot.u))
+\end{lstlisting}
+
+\begin{verbatim}
+> bup(ranef(mod.pdot.u))
+ [1] 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000 1.0000000
+[14] 1.0000000 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563
+[27] 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 0.2471563 1.0000000 1.0000000 1.0000000 1.0000000
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Fit a model where detection varies across visits. \\
+We set up the visit covariate dataframe earlier. Notice the use of the user-defined variable \textit{Time}
+to represent the visits.
+\begin{lstlisting}
+mod.pt.u <- unmarked::occu(~Time ~1 , 
+          data=salamander.UMF, 
+          se=TRUE)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Fit a model where $p_1=p_2; p_3=p_4=p_5$.\\
+We created a data frame for the $D$ covariate earlier.
+
+\begin{lstlisting}
+mod.pcustom.u <- unmarked::occu(~D ~1 ,
+           data=salamander.UMF, 
+           se=TRUE)
+\end{lstlisting}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+
+Model averaging:
+
+\begin{lstlisting}
+models.u <-unmarked::fitList(
+          mod.pdot.u, 
+          mod.pt.u, 
+          mod.pcustom.u)
+aic.table.u <- unmarked::modSel(models.u)
+aic.table.u
+\end{lstlisting}
+\begin{verbatim}
+> aic.table.u
+              nPars    AIC delta AICwt cumltvWt
+mod.pcustom.u     3 162.82  0.00 0.760     0.76
+mod.pdot.u        2 165.76  2.94 0.175     0.93
+mod.pt.u          6 167.71  4.90 0.066     1.00
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+Model averaged results for $\psi$. 
+\begin{lstlisting}
+predict(models.u, type="state")[1,]
+\end{lstlisting}
+\begin{verbatim}
+> predict(models.u, type="state")[1,]
+  Predicted       SE     lower     upper
+1 0.5849543 0.119358 0.3498164 0.7868192
+\end{verbatim}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \unmarked\ - Salamander}
+Summary:
+\begin{itemize}
+\item Don't put = signs in formula. 
+\item Formula order is DETECTION then OCCUPANCY.
+\item Creating visit covariates is a bit tricky
+\item Same output as in \PRESENCE\ and \MARK.
+\end{itemize}
+\end{frame}
+
+
+

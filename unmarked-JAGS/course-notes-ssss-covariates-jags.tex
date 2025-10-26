@@ -1,0 +1,537 @@
+
+
+
+%*********************************** Single Species; Single Season  Covariates - unmarked ******************
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+\begin{itemize}
+\item In theory, any model can also be fit using \JAGS, but you must code them ``manually'' yourself.
+\end{itemize}
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Mahoenui giant weta ({\it Deinacrida mahoenui}) is endemic to New Zealand and under stress from rats and other predators.
+
+72 circular plots (3 m radius, primarily prickly gorse plants) were surveyed for weta.\\
+Each plot surveyed 3-5 times.
+
+Covariates to be considered:
+\begin{itemize}
+\item Observer. Three different observers and not every plot surveyed by each observer.
+\item Browse. Was each site browsed by goats, yes or no.
+\end{itemize}
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\[2mm]
+
+1. Capture History\\
+Get $n_{sites} \times n_{visit}$ data.frame (or matrix) of 1, 0, or NAs
+
+\begin{lstlisting}
+input.history <- readxl::read_excel(
+     "Weta_pg116.xls",
+      sheet="detection_histories",
+      na="-",
+      col_names=FALSE)  # notice no column names in row 1 of data file. 
+\end{lstlisting}
+Detection histories include many missing values. Are these MCAR?
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\[2mm]
+2. Site Covariates\\
+Get $n_{sites} \times n_{site-covariates}$ data.frame of site covariates.
+\begin{itemize}
+\item Continuous covariates occupy 1 column
+\item Categorical covariates can either be alpha-numeric code or a set of indicator variables.
+\end{itemize}
+With modern software, the former is preferred.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\[2mm]
+2. Site Covariates\\
+\begin{lstlisting}
+site_covar <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="site_covar",
+                                 na="-",
+                                 col_names=TRUE)  # notice col_names in row 1 of table. 
+
+# Create an alternate site level covariate that is a categorical variable rather 
+# than indicator variables
+site_covar$BrowCat <- 
+   paste(c("","B")[1+unlist(site_covar[,1])],
+         c("","N")[1+unlist(site_covar[,2])], sep="")
+xtabs(~BrowCat, data=site_covar,exclude=NULL, na.action=na.pass)
+colSums(site_covar[,1:2])
+
+head(site_covar)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\[2mm]
+2. Site Covariates\\
+\begin{verbatim}
+> head(site_covar)
+  Browsed Unbrowsed BrowCat
+1    1      0 B      
+2    1      0 B      
+3    1      0 B      
+4    0      1 N      
+5    1      0 B      
+6    0      1 N 
+\end{verbatim}
+Browse covariate entered as two indicator variables (this has implications later on) or as 
+a categorical variable.\\
+\textbf{No missing values allowed in site-level covariates.}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\[2mm]
+3. Visit Covariates\\
+Get $n_{visit-covariates}$ sets of $n_{sites} \times n_{visits}$ data.frame of visit covariates.
+\begin{itemize}
+\item Continuous covariates have values in each cell
+\item Categorical covariates can either be alpha-numeric codes or a set of indicator variables.
+\end{itemize}
+With modern software, the former is preferred.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\[2mm]
+3. Visit Covariates\\
+\begin{lstlisting}
+# Get the individual covariates. 
+obs1 <- readxl::read_excel("Weta_pg116.xls",
+                                 sheet="Obs1",
+                                 na="-",
+                                 col_names=FALSE) 
+....
+
+# Create an alternate site level covariate that is a categorical variable rather 
+# than indicator variables
+obs <- obs1*1 + obs2*2 + obs3*3
+\end{lstlisting}
+Notice how I created a single categorical covariate for observer number (preferred)
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\
+3. Visit Covariates\\
+These must be stacked into a vector of length $n_{sites} \times n_{visits}$ where 
+values for site 1 appear first (for all visit), then for site 2, etc.
+\textbf{The actual order actually doesn't matter that much in \JAGS}.\\
+Be sure to add the site-level covariates to the visit covariates.
+\begin{lstlisting}
+survey.cov <- data.frame(
+               History=as.vector(unlist(input.history)),
+               Site   =rep(1:nrow(input.history) , ncol(input.history)),
+               Visit  =rep(1:ncol(input.history), each=nrow(input.history)),
+               obs1   =as.vector(unlist(obs1)),
+                ....
+               Obs    =as.character(as.vector(unlist(obs))),
+               site_covar,
+               stringsAsFactors=FALSE)
+head(survey.cov)
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\
+3. Visit Covariates\\
+\begin{verbatim}
+> head(survey.cov)
+  History Site Visit obs1 obs2 obs3 Obs Browsed Unbrowsed BrowCat
+1       0    1     1    1    0    0   1       1         0       B
+2       0    2     1    1    0    0   1       1         0       B
+3       0    3     1    1    0    0   1       1         0       B
+4       0    4     1    1    0    0   1       0         1       N
+5       0    5     1    1    0    0   1       1         0       B
+6       0    6     1    1    0    0   1       0         1       N....
+\end{verbatim}
+\textbf{Notice that History is stored with the survey covariates.}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Getting the data into \JAGS.\\
+3. Visit Covariates\\
+You must remove all missing visits (i.e. not done).\\
+Check that no missing visit covariates for remaining visits.
+\begin{lstlisting}
+survey.cov <- na.omit(survey.cov) 
+\end{lstlisting}
+No missing values allowed for covariates in observation process.
+\end{frame}
+
+
+%------------------------
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+You need to create the design matrix for the $\psi$ and $p$ ``manually''
+using the \function{model.matrix()} function or \R.\\[3mm]
+
+Example, creating the design matrix for a $p(t)$ model.
+\begin{lstlisting}
+# In this case, for time effects only
+covar.p <- model.matrix( ~as.factor(Visit), 
+                    data=survey.cov)
+covar.p[1:10,]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Example, creating the design matrix for a $p(t)$ model.
+\begin{verbatim}
+> covar.p <- model.matrix( ~as.factor(Visit), data=survey.cov)
+> cbind(Site, Visit, History, covar.p)[c(1:10, (1:10)+Nsites),]
+    Site Visit History (Intercept) as.factor(Visit)2 as.factor(Visit)3 as.factor(Visit)4 as.factor(Visit)5
+1      1     1       0           1                 0                 0                 0                 0
+2      2     1       0           1                 0                 0                 0                 0
+...
+9      9     1       0           1                 0                 0                 0                 0
+10    10     1       1           1                 0                 0                 0                 0
+92    20     2       0           1                 1                 0                 0                 0
+98    26     2       0           1                 1                 0                 0                 0
+...
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+You need to create the design matrix for the $\psi$ and $p$ ``manually''
+using the \function{model.matrix()} function or \R.\\[3mm]
+
+Example, creating the design matrix for a $psi(Browse)$ model.
+\begin{lstlisting}
+covar.psi <- model.matrix( ~as.factor(BrowCat),
+           data=site_covar)
+covar.psi[c(1:10),]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Example, creating the design matrix for a $psi(Browse)$ model.
+\begin{verbatim}
+> cbind(site_covar, covar.psi)[1:10,]
+   Browsed Unbrowsed BrowCat (Int) as.factor(BrowCat)N
+1        1         0       B           1              0
+2        1         0       B           1              0
+3        1         0       B           1              0
+4        0         1       N           1              1
+5        1         0       B           1              0
+...
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+You need to create the design matrix for predictions of $\psi$ ``manually''.
+Here, I just obtained the unique elements of the design matrix.
+
+\begin{verbatim}
+> pred.covar.psi <- unique(covar.psi)
+> pred.covar.psi
+  (Intercept) as.factor(BrowCat)N
+1           1                   0
+4           1                   1
+\end{verbatim}
+Need to figure out what each row estimates?
+\end{frame}
+
+
+%-----------------------------------------------
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Create the data list for \JAGS.
+\begin{lstlisting}
+data.list <- list("Nsites","Nvisits","Nsites.visits",
+                  "History", "Site", "Visit",
+                  "Ncovar.p","covar.p",
+                  "Ncovar.psi", "covar.psi",
+                  "Npred.psi", "pred.covar.psi") # or
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Create the initial values for \JAGS.
+\begin{lstlisting}
+init.list <- list(
+      list(z=init.z, beta.p=rep(0, Ncovar.p), beta.psi=rep(0, Ncovar.psi) ),
+      list(z=init.z, beta.p=rep(0, Ncovar.p), beta.psi=rep(0, Ncovar.psi) ),
+      list(z=init.z, beta.p=rep(0, Ncovar.p), beta.psi=rep(0, Ncovar.psi) )
+      )  # end of list of lists of initial values
+\end{lstlisting}
+There is a separate set of  $\beta$ terms for $\psi$ and $p$.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Create the monitoring list for \JAGS.
+\begin{lstlisting}
+monitor.list <- c("z",
+                  "beta.p","p.detect",
+                  "beta.psi", "psi",
+                  "occ.sites", "prob.psi.greater.50",
+                  "pred.psi") # parameters to monitor
+\end{lstlisting}
+There is a separate set of  $\beta$ terms for $\psi$ and $p$.
+\end{frame}
+
+%---------------------------------------------
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Relevant code fragments from  \JAGS.\\
+State portion.
+\begin{lstlisting}
+   # estimate the occupancy probabilities
+   for(i in 1:Nsites){
+      logit(psi[i]) = inprod(beta.psi[1:Ncovar.psi], 
+                             covar.psi[i, 1:Ncovar.psi])
+   }
+
+   # set up the state model, i.e. is the site actually occupied or not
+   for(i in 1:Nsites){
+      z[i] ~  dbern(psi[i])
+   }
+\end{lstlisting}
+Similar to simple models with nocovariates except we use the model matrix to estimate the $\psi$.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Relevant code fragments from  \JAGS.\\
+Observation process
+\begin{lstlisting}
+   # the observation model.
+   for(j in 1:Nsites.visits){
+      logit(p.detect[j]) <- inprod(beta.p[1:Ncovar.p], 
+                                   covar.p[j, 1:Ncovar.p])
+      p.z[j] <- z[Site[j]]*p.detect[j]
+      History[j] ~ dbern(p.z[j])
+   }
+\end{lstlisting}
+Similar to simple models with nocovariates except we use the model matrix to estimate the $p$.
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Relevant code fragments from  \JAGS.\\
+Derived variables.
+\begin{lstlisting}
+   # derived variables
+   # number of occupied sites
+   occ.sites <- sum(z[1:Nsites])
+ 
+   # predicted psi values for values of covariates
+   for(i in 1:Npred.psi){
+      logit(pred.psi[i]) = inprod(beta.psi[1:Ncovar.psi], 
+                                  pred.covar.psi[i, 1:Ncovar.psi])
+   }
+
+   # belief that psi is above some value
+   prob.psi.greater.50 <- ifelse( pred.psi > 0.5, 1, 0)
+\end{lstlisting}
+You could also estimate specific values of $p$ in a similar way
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+Run \JAGS\ in the usual way
+\begin{lstlisting}
+results <- R2jags::jags( 
+      data      =data.list,   # list of data variables
+      inits     =init.list,   # list/function for initial values
+      parameters=monitor.list,# list of parameters to monitor
+      model.file="model.txt",  # file with bugs model
+      n.chains=3,
+      n.iter  =5000,          # total iterations INCLUDING burn in
+      n.burnin=2000,          # number of burning iterations
+      n.thin=2,               # how much to thin
+      DIC=TRUE,               # is DIC to be computed?
+      working.dir=getwd()    # store results in current working directory
+      )
+\end{lstlisting}
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Selected output from \JAGS.\\
+Beta coefficients
+\begin{verbatim}
+> results$BUGSoutput$summary[,c("mean", "sd")]
+                              mean          sd
+beta.p[1]               -0.8771668  0.43429329
+beta.p[2]               -0.1563713  0.52607463
+beta.p[3]               -0.9883317  0.59402437
+beta.p[4]               -0.1423077  0.53232519
+beta.p[5]                0.9859274  0.52514302
+
+beta.psi[1]              7.5989301  5.55585448
+beta.psi[2]             -7.2591188  5.37612311
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Selected output from \JAGS.\\
+Estimates of actual $p$ and $psi$ for observations and sites.
+\begin{verbatim}
+> results$BUGSoutput$summary[,c("mean", "sd")]
+                              mean          sd
+p.detect[1]              0.3011515  0.08965039
+......
+p.detect[54]             0.2699550  0.08024488
+...
+psi[1]                   0.9303305  0.11455006
+psi[2]                   0.9303305  0.11455006
+...
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Selected output from \JAGS.\\
+Estimates of predicted $\psi$
+\begin{verbatim}
+> results$BUGSoutput$summary[,c("mean", "sd")]
+                              mean          sd
+pred.psi[1]              0.9303305  0.11455006
+pred.psi[2]              0.5621752  0.13933476
+prob.psi.greater.50[1]   0.9980000  0.04468158
+prob.psi.greater.50[2]   0.6448889  0.47860016
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Selected output from \JAGS.\\
+Posterior probability of occupancy for each site
+\begin{verbatim}
+> results$BUGSoutput$summary[,c("mean", "sd")]
+                              mean          sd
+z[1]                     0.8382222  0.36828775
+z[2]                     0.8375556  0.36889902
+z[3]                     1.0000000  0.00000000
+z[4]                     0.3124444  0.46354144
+z[5]                     0.8362222  0.37011493
+...
+\end{verbatim}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Selected output from \JAGS.\\
+Posterior density of predicted $\psi$
+\includegraphics[height=0.8 \textheight]{Images/Weta-covariates-jags-psi-posterior.png}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \JAGS}
+
+Summary:
+\begin{itemize}
+\item In theory, any model can be fit, but tedious and you are responsible for creating design matrices.
+\item Able to get posterior beliefs about $\psi$ (e.g.\ belief that above a threshold; estimate of actual occupancy of selected sites) easily.
+\item Model selection can be based on DIC, but there are theoretical difficultiies.
+\item Model averaging VERY COMPLEX and likely not feasible for mere mortals.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

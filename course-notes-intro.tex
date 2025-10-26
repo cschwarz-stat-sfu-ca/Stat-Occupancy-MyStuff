@@ -1,0 +1,324 @@
+
+
+%\begin{frame}
+%\frametitle{Outline}
+%\tableofcontents
+%\end{frame}
+\section{Introduction}
+\subsection{Books on Occupancy Modelling}
+
+\begin{frame}
+\frametitle{Books on Occupancy Modeling}
+
+\begin{center}
+\includegraphics[height = 0.80 \textheight]{Images/books-mackenzie-2ed}
+\end{center}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Books on Occupancy Modeling}
+
+\begin{center}
+\includegraphics[height = 0.80 \textheight]{Images/books-KeryRoyle.jpg}
+\end{center}
+
+\end{frame}
+
+% Introductory material cribbed from http://www.montana.edu/rotella/502/Occupancy.pdf
+
+\subsection{Basic ideas of occupancy analysis}
+\begin{frame}
+\frametitle{What is Occupancy Modeling}
+
+Occupancy: Proportion of area/ patches/ sample units that are occupied by a species of interest.
+
+\begin{itemize}
+\item Studies of distribution and range, e.g.\ spotted owl or bull trout
+\item Is patch occupancy related to patch characteristics (e.g.\ habitat variables)?
+\item Spread of invasive species.
+\item Disease dynamics.
+\item Pattern of species richness in space and time
+\item Species assemblages -- which species tend to co-occur or anti-occur?
+\end{itemize}
+
+Key problem: False negatives, i.e.\ a survey may not detect an animal present on patch because animal
+is low density, cryptic, observer error, etc.
+ {\bf Detection probability $< 1$!}
+
+Naive estimates lead to underestimates of occupancy, species numbers, etc.
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Basic idea of occupancy studies}
+
+Landscape is divided into patches or cells (not necessary that they be equal size), some of which
+are occupied by species of interest.
+
+\includegraphics[width=\textwidth]{Images/occupancy-idea-001}
+
+$\psi = 0.40$ (TRUTH = proportion of sites occupied in population)
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Basic idea of occupancy studies}
+
+Suppose we sample 20 cells (at random) with a detection probability $< 1$ with a single visit/cell.
+
+\includegraphics[width=\textwidth]{Images/occupancy-idea-002}\\
+Notice the false negatives, e.g.\ in row 10 and column 8.
+
+$\psi = 0.40$ (TRUTH = proportion of sites occupied in population)
+$\psihat_{naive}=\frac{7}{20} = 0.35$ UNDERESTIMATES true occupancy because of false negatives.
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Basic idea of occupancy studies}
+
+Suppose we sample 20 cells (at random) with detection probability $< 1$ with 3 visits/cell.
+
+\includegraphics[width=\textwidth]{Images/occupancy-idea-003}
+
+$\psi = 0.40$ (TRUTH = proportion of sites occupied in population)
+Empty cells are always 0; Occupied cells with history such as 101 provide information about the detection rate
+because cell was occupied but not detected on second visit.
+
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{When to use Occupancy Modeling}
+
+\begin{itemize}
+\item Interest at SPECIES level and not individual level.
+\item Discrete patches (SITES) where species are relatively immobile (e.g.\ ponds and frogs; 
+forest stands and invasive plants).
+\item Detection rates $< 1$ but not too small (i.e.\ around $0.3$ and higher).
+\item Occupancy between $0.2$ and $0.8$.
+\end{itemize}
+
+
+\end{frame}
+
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{When to NOT use Occupancy Modeling}
+
+Very rare or elusive species. See
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.80\textwidth]{Images/books-thompson-rare-001}
+\end{column}
+\begin{column}{0.5\textwidth}
+Thompson, W. (2004).\\
+Sampling Rare or Elusive Species: Concepts, Designs, 
+and Techniques for Estimating Population Parameters.\\
+\end{column}
+\end{columns}
+Problem is that most of encounter histories will be 000000 and so very difficult to estimate
+detection rate and extra false-negatives.
+
+\end{frame}
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{When to NOT use Occupancy Modeling}
+
+Interested in population parameters such as abundance, survival, movement, etc.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/books-williams-2002-001}
+\end{column}
+\begin{column}{0.5\textwidth}
+Williams, B.K, Nichols, J.D. and Conroy, M.J. (2002).\\
+Analysis and Management of Animal Populations.\\
+\end{column}
+\end{columns}
+Capture-recapture and related methods.
+\end{frame}
+
+
+
+%------------------------------------------------------------------
+\begin{frame}
+\frametitle{When to NOT use Occupancy Modeling}
+
+Resource selection.
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=0.95\textwidth]{Images/books-manly-resource-001}
+\end{column}
+\begin{column}{0.5\textwidth}
+Manly, B.F., McDonald, L., Thomas, D. L., McDonald,T.L. and Erickson, W.P. (2002).\\
+Resource Selection by Animals: Statistical Design and Analysis for Field Studies.\\
+\end{column}
+\end{columns}
+Occupancy models have no measure of availability.
+\end{frame}
+
+
+
+
+\subsection{Types of Occupancy Studies}
+\begin{frame}
+\frametitle{Types of occupancy studies}
+
+Single species; single season
+\begin{itemize}
+\item Sampling protocol: 
+\begin{itemize}
+\item Multiple visits to random sample of sites; 
+\item Record OBSERVED detections/non-detections.
+\end{itemize}
+
+\item Estimate 
+\begin{itemize}
+\item Proportion of sites that are occupied ($\psi$) 
+\item Detection probability $p$ on each visit.
+\item Variation in parameters as functions of covariates such as patch size, habitat, time, management actions, etc.
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Types of occupancy studies}
+
+Single species; multiple seasons
+\begin{itemize}
+\item Sampling protocol: 
+\begin{itemize}
+\item Multiple visits to random sample of sites; 
+\item Record OBSERVED detection/non-detections; 
+\item Repeat over multiple seasons
+\end{itemize}
+
+\item Estimate 
+\begin{itemize}
+\item Proportion of sites that are occupied ($\psi$) 
+\item Detection probability $p$ on each visit.
+\item Local extinction and colonization probabilities
+\item Variation in parameters as functions of covariates such as patch size, habitat, time, management actions, etc.
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Types of occupancy studies}
+
+Multiple species; single and multiple seasons
+\begin{itemize}
+\item Sampling protocol: 
+\begin{itemize}
+\item Multiple visits to random sample of sites; 
+\item Record OBSERVED detection/non-detection of EACH species 
+\item Single or multiple seasons
+\end{itemize}
+
+\item Estimate 
+\begin{itemize}
+\item Proportion of sites that are occupied ($\psi$) for each species
+\item Dynamics - local colonization and extinction probabilities by species and relative to other species
+\item Detection probability $p$ on each visit.
+\item Variation in parameters as functions of covariates such as patch size, habitat, time, management actions, etc.
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+%--------------------------------------------------------------
+\begin{frame}
+\frametitle{Types of occupancy studies}
+
+Multiple state; single and multiple seasons
+\begin{itemize}
+\item Sampling protocol: 
+\begin{itemize}
+\item Multiple visits to random sample of sites; 
+\item Record OBSERVED state of species (e.g.\ not detected, detected adults, detected breeders) 
+\item Single or multiple seasons
+\end{itemize}
+
+\item Estimate 
+\begin{itemize}
+\item Proportion of sites that are occupied ($\psi$).
+\item What fraction of occupied sites are in each STATE (e.g.\ breeders and non-breeders).
+\item Detection probability $p$ for each visit.
+\item Local extinction and colonization probabilities.
+\item Variation in parameters as functions of covariates such as patch size, habitat, time, management actions, etc.
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+%--------------------------------------------------------------
+\begin{frame}
+\frametitle{Types of occupancy studies}
+
+Multiple scale; single and multiple seasons
+\begin{itemize}
+\item Sampling protocol: 
+\begin{itemize}
+\item Multiple visits to random sample of sites; 
+\item Record OBSERVED detection/non-detection using different methods (e.g.\ visual or aural) 
+or at different scales (small quadrats or larger landscape).
+\item Single or multiple seasons
+\end{itemize}
+
+\item Estimate 
+\begin{itemize}
+\item Proportion of sites that are occupied ($\psi$).
+\item Detection probability $p$ by methods/scale.
+\item Local extinction and colonization probabilities.
+\item Variation in parameters as functions of covariates such as patch size, habitat, time, management actions, etc.
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\subsection{Software}
+%--------------------------------------------------------------
+\begin{frame}
+\frametitle{Software for Occupancy Modeling }
+
+\begin{itemize}
+\item PRESENCE
+\item GENPRES (planning studies)
+\item MARK
+\item \R\ package \RPresence\
+\item \R\ package \RMark\
+\item \R\ package \unmarked\ (not recommended)
+\item Bayesian modelling using \JAGS\ for complex problems.
+\end{itemize}
+
+\includegraphics[width=0.50 \textwidth]{Images/program-PRESENCE}
+\includegraphics[width=0.50 \textwidth]{Images/program-MARK}
+
+\end{frame}
+
+
+

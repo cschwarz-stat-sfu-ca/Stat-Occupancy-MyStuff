@@ -1,0 +1,252 @@
+
+
+
+%*********************************** Single Species; Single Season Using R-PRESENCE for  ******************
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS}
+ 
+ \JAGS\ is an program to do Bayesian inference using MCMC.\\
+ It is usually called using the \package{R2Jags} package from \R.
+
+Why go Bayesian?
+ \begin{itemize}
+\item Allows for more complex models than likelihood based methods
+\item Natural way to model random effect such as spatial autocorrelation
+\item Natural way to answer questions such a ``What is belief (probability) that occupancy is declining over time''
+ \end{itemize}
+ Key disadvantages are:
+ \begin{itemize}
+ \item NOT FOR THE FAINT HEARTED!
+ \item Goodness-of-fit is difficult to do.
+ \item Model selection is not well developed.
+ \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS}
+
+Installation of \JAGS\ and \package{R2Jags} package.
+\begin{itemize}
+\item Search and download \JAGS\ from web.
+\item Download package file from CRAN 
+\end{itemize}
+\vspace*{3mm}
+Open the sample program in the \textit{Salamander} directory
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+
+Basic steps in analysis:
+\begin{itemize}
+\item Define the \JAGS\ program.
+\item Input the history file and create the required data vectors.
+\item Call \JAGS\ using the \function{jags()} function.
+\item Extract information from the MCMC output.
+\end{itemize}
+Refer to sample analysis script.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+
+Read in raw data and so some basic error checking:
+\begin{lstlisting}
+input.data <- readxl::read_excel(file.path("..","salamander.xls"),
+                                 sheet="CompleteData",
+                                 col_names=FALSE)  # notice no column names in row 1 of data file. 
+
+# do some basic checks on your data
+nrow(input.data)
+ncol(input.data)
+head(input.data)
+\end{lstlisting}
+Histories is a matrix ($n_{sites} \times n_{visits}$) of 1's, 0's, or NA's.
+
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+
+Create the following data vectors:
+\begin{itemize}
+\item History - a $n_{sites} \times n_{visits}$ vector of 1's and 0's for each site-visit. Drop all site-visits not done.
+\item Site - vector that matches \textit{History} that identifies the site number.
+\item Visit - vector that matches \textit{History} that identifies the visit.
+\end{itemize}
+\begin{lstlisting}
+History <- as.vector(unlist(input.data))  # stacks the columns
+Site    <- rep(1:nrow(input.data), ncol(input.data))
+Visit   <- rep(1:ncol(input.data), each=nrow(input.data))
+cbind(Site, Visit, History)[1:10,]
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+This gives:
+\begin{verbatim}
+> cbind(Site, Visit, History)[1:10,]
+      Site Visit History
+ [1,]    1     1       0
+ [2,]    2     1       0
+ [3,]    3     1       0
+ [4,]    4     1       1
+ [5,]    5     1       0
+ [6,]    6     1       0
+ [7,]    7     1       0
+ [8,]    8     1       0
+ [9,]    9     1       0
+[10,]   10     1       1
+\end{verbatim}
+\end{frame}
+
+%-----------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+\JAGS\ program uses a latent (hidden) STATE variables $z[i]$ that is 1 or 0 if the site $i$ is occupied or not.\\
+\vspace{3mm}
+If at least one detection is made, then $z[i]$ is known to be 1.\\
+If no detections are made, the actual value of $z[i]$ is unknown.\\
+\vspace{3mm}
+The state (occupied or not) follows a Bernoulli distribution depending on the occupancy probability $\psi$
+\begin{lstlisting}
+   for(i in 1:Nsites){
+      z[i] ~  dbern(psi)
+   }
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+\JAGS\ program models the observed data (detect or not) depending on the (latent) state space\\
+\vspace{3mm}
+If $z[i]=0$, then $Pr(detect) = 0$\\
+If $z[i]=1$, then $Pr(detect) = p$\\
+\vspace{3mm}
+History[j] ~ Bernoulii( z[i] * p) for each visit.
+\begin{lstlisting}
+   for(i in 1:Nsites.visits){
+      p.detect[i] <- z[Site[i]]*p
+      History[i] ~ dbern(p.detect[i])
+   }
+\end{lstlisting}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+Add prior distirbuiton:
+\begin{lstlisting}
+   psi ~ dbeta(1,1)
+   p   ~ dbeta(1,1)
+\end{lstlisting}
+\vspace{3mm}
+Define derived variables:
+\begin{lstlisting}
+    # number of occupied sites
+   occ.sites <- sum(z[1:Nsites])
+ 
+   # belief that psi is above some value
+   prob.psi.greater.50 <- ifelse( psi > 0.5, 1, 0)
+\end{lstlisting}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+Define the data, initialize the system, and which parameters should be monitored?
+\begin{lstlisting}
+ data.list <- list("Nsites","Nvisits","Nsites.visits",
+                  "History", "Site", "Visit") # or
+....
+# Next create the list of parameters to monitor.
+# The deviance is automatically monitored.
+
+monitor.list <- c("z","p", "psi", "occ.sites", "prob.psi.greater.50") # parameters to monitor
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+Call to \JAGS\
+\begin{lstlisting}
+results <- R2jags::jags( 
+      data      =data.list,   # list of data variables
+      inits     =init.list,   # list/function for initial values
+      parameters=monitor.list,# list of parameters to monitor
+      model.file="model.txt",  # file with bugs model
+      n.chains=3,
+      n.iter  =5000,          # total iterations INCLUDING burn in
+      n.burnin=2000,          # number of burning iterations
+      n.thin=2,               # how much to thin
+      DIC=TRUE,               # is DIC to be computed?
+      working.dir=getwd()    # store results in current working directory
+      )
+\end{lstlisting}
+Whew!
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+MCMC output is long and complex! It will drive you crazy!
+
+\begin{verbatim}
+> results$BUGSoutput$summary[,c("mean", "sd")]
+                           mean          sd
+occ.sites            23.9548889  3.93020466
+p                     0.2605346  0.05551244
+prob.psi.greater.50   0.8124444  0.39040023
+psi                   0.6075471  0.12102044
+z[1]                  1.0000000  0.00000000
+z[2]                  1.0000000  0.00000000
+....
+z[15]                 0.2693333  0.44366274
+z[16]                 0.2864444  0.45214982
+\end{verbatim}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+MCMC output is long and complex! It will drive you crazy!\\
+Posterior distribution of $\psi$.
+
+\includegraphics[height= 0.8 \textheight]{Images/BlueRidgeExample-psi-posterior-p-dot-psi-dot.png}\\
+What is $Pr(\psi > 0.50)$?
+
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - \JAGS\ - Salamander}
+Summary:
+\begin{itemize}
+\item Yikes!
+\item Don't bother for simple cases, except for easy way to find posterior beliefs.
+\end{itemize}
+If you are keen, I'll go over more complex models with you in \JAGS.
+\end{frame}
+
+
+

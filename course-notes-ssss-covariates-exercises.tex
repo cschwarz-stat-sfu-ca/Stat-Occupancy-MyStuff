@@ -1,0 +1,83 @@
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - EXERCISE}
+
+Occupancy of American Toads. Extracted from
+\begin{quote}
+Darryl I. MacKenzie, et al. 2002.\\
+ Estimating site occupancy rates when detection probabilities are less than one. \\
+ Ecology 83:2248-2255.\\
+ doi:10.1890/0012-9658(2002)083[2248:ESORWD]2.0.CO;2]
+\end{quote}
+
+29 sites with 82 sampling occasions in 2000.\\
+Volunteers visited sites and recorded presence/absence of toads by calls.\\
+Habitat (type of pond, permanent or ephemeral) and temperature at visit recorded.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - EXERCISE}
+
+29 sites with 82 sampling occasions in 2000.\\
+Volunteers visited sites and recorded presence/absence of toads by calls.\\
+Lots of missing data!
+
+\includegraphics[width=\textwidth]{Images/AmerToad-001}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - EXERCISE}
+
+Because of the spareness of the data, fit the following models:
+\begin{itemize}
+\item $\psi(Habitat), p(Temperature)$
+\item $\psi(*), p(Temperature)$
+\item $\psi(Habitat), p(*)$
+\item $\psi(*), p(*)$
+\end{itemize}
+
+CAUTION: How many columns do you need for each covariate (why?)
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - EXERCISE}
+
+Final Results:
+\includegraphics[width=\textwidth]{Images/AmerToad-002}
+
+What is total model weight for habitat effects? Temperature effects?\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - EXERCISE}
+
+Brook trout: 77 streams, 3 segments/stream.\\ 
+Collected via electrofishing three 50 m sections of streams
+   at  sites in the Upper Chattachochee River basin.\\
+\vspace{3mm}
+Covariates.
+\begin{itemize}
+\item elevation, 
+\item cross sectional area each occasion 
+\end{itemize}
+What effect (if any) of elevation on occupancy?\\
+Do $p(t)$ (or equivalent) models make sense in this setting?
+\end{frame}
+
+
+
+
+
+

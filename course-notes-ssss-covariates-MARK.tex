@@ -1,0 +1,227 @@
+
+
+
+%*********************************** Single Species; Single Season  Covariates ******************
+% Using \MARK
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+\begin{center}
+{\LARGE Single-Species Single-Season Occupancy Studies}\\[3mm]
+{\Large Covariates and \MARK}
+\end{center}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Using \MARK software is similar except design matrix is for ALL parameters ($\psi$ and $p$)\\
+You will need to construct the *.inp file with the following format:\\
+\hspace{4mm}  hhhhh  1  br  o1-1 o1-2 o1-3 o1-4 o1-5  o2-1 o2-2 o2-3 o2-4 o2-5  ;\\
+where
+\begin{itemize}
+\item hhhhh is the detection history; Use ``.'' if missing data.
+\item 1 indicates a count of 1 site with this detection history;
+\item br is 1/0 if browsed or not-browsed;
+\item o1-1 $\ldots$ o1-5 is 1/0 if observer 1 took a reading at site at time $i$; Use 0.0 if missing data in history (ignored);
+\item 02-1 $\ldots$ o2-5 is 1/0 if observer 2 took a reading at site at time $i$; Use 0.0 if missing data in history (ignored);
+\item ``;'' terminates the input line.
+\end{itemize}
+Look at the {\it weta.inp} file in the {\it OccupancySampleData} folder.
+
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Start \MARK; Select Occupancy Modeling; Select the data file; Specify 
+the number of covariates (11 in this case) and name them:
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Start \MARK; Select Occupancy Modeling; Select the data file; Specify 
+the number of covariates (11 in this case) and name them:
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-002}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Model $\psi(*),p(*)$ using a DESIGN matrix.\\
+Set PIMS to separate numbers for each parameter (default).\\
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-003}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Select DESIGN $\rightarrow$ Identity Matrix:
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-004}\\
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-005}\\
+First 5 rows model $p$; last row models $\psi$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+For model $\psi(*),p(*)$ change DESIGN matrix to the following (why?):
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-006}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Select RUN; specify model name; add to results table in usual way; look at
+estimates;
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-007}\\
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-008}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+For model $\psi(browse),p(*)$ change DESIGN matrix to the following (why?):
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-009}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+For model $\psi(browse),p(browse)$ change DESIGN matrix to the following (why?):
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-010}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+For model $\psi(browse),p(t)$ change DESIGN matrix to the following (why?):
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-011}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+For model $\psi(browse),p(observer)$ change DESIGN matrix to the following (why?):
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-012}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+For model $\psi(browse),p(t~+~observer)$ change DESIGN matrix to the following (why?):
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-013}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Fit $\psi(browse),p(t~+~observer~+~browser)$ :
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Model $\psi(*),p(t~+~observer~+~browser)$ DESIGN matrix is (why?) :
+
+\includegraphics[width=0.5 \textwidth]{Images/weta-covariates-MARK-014}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates - \MARK}
+
+Results window similar to PRESENCE. AIC is corrected for small sample sizes.
+Perform model averaging, etc.
+
+\includegraphics[width=\textwidth]{Images/weta-covariates-MARK-015}\\
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,717 @@
+
+
+
+%*********************************** Single Species; Single Season  Planning and Study Design *****************
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+\begin{center}
+{\LARGE Planning and Study Design}
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Starting principles:
+\begin{itemize}
+\item Randomization - makes your sample representative of population
+\item Replication - controls precision
+\item Stratification - controls for noise, e.g.\ via covariates
+\end{itemize}
+
+No amount of statistical wizardry can rescue a badly executed survey.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Starting principles:
+\begin{itemize}
+\item Must have some sites visited more than once to estimate detection probability 
+\item Objectives (can) change study design:
+\begin{itemize}
+\item Objective: Estimate overall occupancy proportion. Design: Select sites completely at random from 
+relevant population. No control on number of sites in habitat types, so comparison of occupancy rates
+between habitat types may have poor power because of small number in one habitat type
+\item Objective: Compare occupancy rates between habitats. Design: Stratify by habitat type, select equal
+number of sites from each habitat type. If you want overall occupancy, you must weight habitat occupancy by
+proportion of entire population of sites in each habitat type.
+\end{itemize}
+\item Occupancy $\ne$ Resource Selection.
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Defining a ``site'':
+\begin{itemize}
+\item What is spatial scale were presence/absence is meaningful?
+\begin{itemize}
+\item E.g.\ Remnant forest stands and rare species. Is information at stand level sufficient or do you 
+need information on what fraction of stand is occupied?
+\item E.g.\ Large vs. small home ranges.
+\end{itemize}
+\item ``Larger'' sites have higher probabilities of occupancy than ``smaller'' sites ({\it ceteris paribus}).
+\begin{itemize}
+\item Rule of thumb: occupancy should be 0.2 $\rightarrow$ 0.8 over your sites.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile, allowframebreaks]
+\frametitle{Single Species; Single-Season - Planning}
+
+Site selection
+\begin{itemize}
+\item Randomize, randomize, randomize !
+\begin{itemize}
+\item ONLY time non-random sampling acceptable is a census.
+\end{itemize}
+\item Methods of this class assume Simple Random Sample
+\begin{itemize}
+\item Each site has EQUAL probability of selection
+\item Each site selected independently of other sites
+\end{itemize}
+\item More complex designs possible, but beyond scope of this course (and current software)
+\begin{itemize}
+\item Sites are forest stands of different areas and selection is proportion to size of stand (pps).
+\item Sites are selected adaptively in waves, i.e.\ sites near where occupancy found are selected with higher probability.
+\item Sites are selected using cluster and multi-state designs, e.g.\ random select stands, measure all trees in stand.
+\end{itemize}
+\item AVOID selecting sites based on ``prior'' knowledge of occupancy UNLESS you are only interested in 
+changes in occupancy of these sites. E.g.\ Selecting previously occupied stands and measuring change in occupancy over time in 
+multi-season models.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Defining a ``Season''.
+\begin{itemize}
+\item Critical assumption of closure, i.e.\ occupancy of site does not change over season.
+\begin{itemize}
+\item Random movement is analyzable but interpretation of ``occupancy'' must be modified.
+\item Immigration/emigration lead to estimates of occupancy with no direct interpretation.
+\end{itemize}
+\item Length of season depends on stability of population, i.e.\ slowly moving animals can be survey over longer
+``seasons'' with closure among sites.
+\item ``Larger'' sites can have longer ``Seasons'' as closure more likely to be satisfied for slowly moving animals, but
+local deaths may be problematic.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile, allowframebreaks]
+\frametitle{Single Species; Single-Season - Planning}
+
+Conducting repeat surveys.
+\begin{itemize}
+\item Many options available:
+\begin{itemize}
+\item Visit site multiple times with a single survey per visit.
+\item Visit site one with multiple INDEPENDENT surveys (e.g.\ different observers, different transects, different quadrats to look for fecal pellets)
+\end{itemize}
+\item Key is that repeat surveys need to be INDEPENDENT
+\begin{itemize}
+\item CAUTION: Detect an animals den on first visit; second visit keys on den location.
+\begin{itemize}
+\item Use different observer on each visit who does not know location of den.
+\item Use ``removal'' method (see later) where surveys stop after occupancy established.
+\item Define ``already detected'' covariate in modelling
+\end{itemize}
+\item CAUTION: Multiple simultaneous surveys with very low density (e.g.\ one nest per site and several transects are run) 
+are PROBLEMATIC because 
+if one survey detects the nest, the other survey MUST (by definition) not detect the nest.
+\end{itemize}
+\item How will you align different surveys if models with $p(t)$ are used (e.g.\ think of the American Toad exercise).
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Conducting repeat surveys (continued).
+\begin{itemize}
+\item Avoid confounding observer/ site/ temporal effects.
+
+\includegraphics[width=\textwidth]{Images/planning-001}\\
+Design B is better. [From MacKenzie et al (2006)]
+\item Rotate observers among sites and surveys to avoid consistent observer effects.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Allocation of effort: Number of sites vs.\ Number of surveys.\\
+MacKenzie and Royle (2005). J. Applied Ecology,  42, 1105-1114.\\
+doi: 10.1111/j.1365-2664.2005.01098.x \\
+\vspace{3mm}
+Need to know:
+\begin{itemize}
+\item Level of acceptable precision for occupancy estimate
+\begin{itemize}
+\item Preliminary survey:  SE of 25\% of $\widehat{\psi}$, i.e.\ if $\widehat{\psi}=0.80$ then $se\approx 0.20$.
+\item Management work: SE of 10\% of $\widehat{\psi}$, i.e.\ if $\widehat{\psi}=0.80$ then $se \approx 0.08$.
+\item Scientific work: SE of 5\% of $\widehat{\psi}$, i.e.\ if $\widehat{\psi}=0.80$, then $se \approx 0.04$.
+\end{itemize}
+\item Initial guess of probability of occupancy and detection. (Past surveys; other similar work).
+\item Resources available (e.g.\ what is your budget).
+\end{itemize} 
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+MINIMUM number of sites needed:\\
+\vspace{5mm}
+Assume detectability = 100\% in each site.\\
+$$SE(\psihat)_{100\% detectability} = \sqrt{\frac{\psi(1-\psi)}{s}}$$
+where $s$ is the number of sites. E.g.\ if $\psi \approx 0.8$ and have $s=100$, then
+$$SE(\psihat)_{100\% detectability} = \sqrt{\frac{0.8(0.2)}{100}}=0.04$$
+which is acceptable for scientific work.\\
+BUT DETECTABILITY $< 100\%$ so this is a LOWER bound on actual SE.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Standard design with $s$ surveyed sites and $K$ surveys per site. Total number of surveys $TS=s\times K$.
+
+$$SE(\psihat)=\sqrt{\frac{\psi}{s}\left[{ (1-\psi)+\frac{1-p*}{p*-Kp(1-p)^{K-1}}}\right]}$$
+where $p*=1-(1-p)^K$ is the probability of detecting species at least once in $K$ surveys if the site is occupied.
+
+\vspace{3mm}
+See the spreadsheet that comes with notes.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+For example, what precision for $\psihat$ would be obtained when $\psi\approx 0.8$,
+$p\approx 0.4$, $s=85$ and $k=6$?
+
+\includegraphics[width=\textwidth]{Images/planning-003}\\
+
+Notice that $p*=.95$ so that very few sites will be false negatives.
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Optimal number of surveys/site (ignoring costs) for standard design:
+\includegraphics[width=\textwidth]{Images/planning-002}\\
+For very low detectability, need to take many surveys in each site!
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Suppose you have enough budget for 500 surveys and $\psi=0.8$ and $p=0.4$?\\
+\vspace{3mm}
+Use $K=6$ (from table) which implies $s=500/6=85$ and spreadsheet gives:
+
+\includegraphics[width=\textwidth]{Images/planning-004}\\
+
+Is this precise enough?
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Typically costs of finding a new site ($c_{new}$) are $>>$ cost of each survey in a site ($c_{survey}$). 
+Total cost of $s$ sites and $K$ surveys per site is then 
+$$ C = s\times c_{new} + sK\times c_{survey}$$
+You can use the same workbook to find the optimal choice using solver subject to constraints.
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Suppose $\psi \approx 0.8$, $p \approx 0.4$, $c_{new}=10$ (hours) and $c_{survey}=1$ (hour). The 
+budget allowable is 2000 (hours). What is the optimal tradeoff?
+
+Enter basics in start of spreadsheet with a preliminary allocation of sites and surveys/site based on
+previous tables and allowable budget:
+
+\includegraphics[width=\textwidth]{Images/planning-005}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Suppose $\psi \approx 0.8$, $p \approx 0.4$, $c_{new}=10$ (hours) and $c_{survey}=1$ (hour). The 
+budget allowable is 2000 (hours). What is the optimal tradeoff?
+
+Select the solver:
+
+\includegraphics[width=\textwidth]{Images/planning-006}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Suppose $\psi \approx 0.8$, $p \approx 0.4$, $c_{new}=10$ (hours) and $c_{survey}=1$ (hour). The 
+budget allowable is 2000 (hours). What is the optimal tradeoff?
+
+Complete solver dialogue box:
+
+\includegraphics[width=\textwidth]{Images/planning-007}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Suppose $\psi \approx 0.8$, $p \approx 0.4$, $c_{new}=10$ (hours) and $c_{survey}=1$ (hour). The 
+budget allowable is 2000 (hours). What is the optimal tradeoff?
+
+Save solutions
+
+\includegraphics[width=\textwidth]{Images/planning-008}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Some general principles:
+\begin{itemize}
+\item Low detectability on each survey $\rightarrow$ LOTS of surveys/site!
+\item Low occupancy or high occupancy require fewer sites than intermediate levels of occupancy (easy to estimate 0 or 100\%).
+\item Low occupancy implies fewer surveys/site; higher occupancy implies more surveys/site.
+\item Cheap surveys imply more surveys and fewer sites.
+\item NUMBER of SITES is the PRIMARY factor in success.
+\end{itemize}
+Aim to get $p(detection | present)$ to be 0.80 or higher (see next few slides for details).
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Alternative designs: Survey some sites intensively, some sites {\bf only once}.\\
+\vspace{5mm}
+Idea is that sites with many surveys estimate $p$ and after a point, additional information is not useful
+and better to survey more sites.
+\vspace{5mm}
+NOT RECOMMENDED - See MacKenzie et al (2006).
+\begin{itemize}
+\item Unless $p > .8$ no benefit.
+\item Typically $c_{new} >> c_{survey}$ which negates taking more sites measured only once.
+\item May be of use when some sites are remote and dangerous to access.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+Alternative designs: ``Removal'' method.\\
+\vspace{5mm}
+Idea is to stop surveying sites after occupancy is (positively) confirmed.
+\vspace{5mm}
+Can be more efficient that standard design
+\begin{itemize}
+\item Once species confirmed present, can you shift resources to more sites?
+\item Are you prepared to survey some sites longer than under standard design (uncertainty in planning)?
+\item Do repeat surveys use knowledge of occupancy (e.g.\ den) to revisit in next survey (not independent).
+\item CAUTION: Must assume that $p_i=p_j$ for at least one pair of $(i,j)$ to fit a $p(t)$ model.
+\item Hybrid designs where some sites are surveyed completely, and some sites are surveyed until occupancy confirmed.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+
+Optimal number of (max) surveys/site for removal method.
+
+\includegraphics[width=\textwidth]{Images/planning-009}\\
+Compare to previous table (slide 14).
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+
+Efficiency of optimal ``removal'' design to standard design with equal total effort.
+
+\includegraphics[width=\textwidth]{Images/planning-010}\\
+No real gain/loss unless occupancy high.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning}
+
+General remarks:
+\begin{itemize}
+\item Increasing number sites at cost of number of surveys may not be optimal.
+E.g.\ compare SE(\psihat) when $\psi=0.4$, $p=0.3$ with $(s=200, K=2)$ vs.\ $(s=80, K=5)$.
+\item Try and reduce probability of false negative when the site is occupied 
+to  $0.05 \rightarrow 0.15$, i.e.\ choose $K$ such that
+$0.05 < (1-p)^K<0.15$.
+\item Optimal  $\ne$ robust, i.e.\ violations of assumptions (e.g.\ heterogeneity) can cause major problems.
+The Standard Design is more robust than Removal Design to violations of assumptions. If heterogeneity is problem, recommend 
+that $K \ge 3$.
+\item Rare species $\rightarrow$ More sites and fewer surveys.
+\item To investigate hybrid designs/ robustness, simulation approach needed.
+\item RUN A PILOT STUDY!
+
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+{\LARGE GENPRES: A planning tool for occupancy studies}\\
+This tool allows you simulate effects of violations of assumptions, hybrid designs, or study size on 
+the precision and bias of the estimates.\\
+\vspace{3mm}
+Useful for single season/multiple season; single species/ two species; etc.\\
+Can do a bootstrap goodness-of-fit test from an analysis.\\
+But $\ldots$ sometimes you need to combine GENPRES and PRESENCE/MARK (see multi-season models).
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+Launch GENPRES; make sure Single Species; Single Site model is selected:
+
+\includegraphics[width=\textwidth]{Images/planning-GENPRES-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+What are the precision and bias if I do $s=100$ sites and $K=3$ with $\psi\approx 0.6$, and $p\approx 0.5$?
+
+Enter these values in the tabbed window:
+
+\includegraphics[width=\textwidth]{Images/planning-GENPRES-002}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+What are the precision and bias if I do $s=100$ sites and $K=3$ with $\psi\approx 0.6$, and $p\approx 0.5$?
+
+\vspace{3mm}
+Two methods for studying design:
+\begin{itemize}
+\item Generate EXPECTED counts for each detection history. Analyze EXPECTED counts as data. [Faster and usually sufficient, see
+Devineau et al (2005)], but in some cases too difficult to do (heterogeneity among animals etc).
+\item Generate multiple sets of simulated data, analyze each set of simulated data, look at mean/std of estimates.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+What are the precision and bias if I do $s=100$ sites and $K=3$ with $\psi\approx 0.6$, and $p\approx 0.5$?
+
+\vspace{3mm}
+Select the model with which the data will be analyzed:\\
+
+\includegraphics[width=\textwidth]{Images/planning-GENPRES-003}\\
+
+\vspace{3mm}
+Press the {\it Expected Value} button
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+What are the precision and bias if I do $s=100$ sites and $K=3$ with $\psi\approx 0.6$, and $p\approx 0.5$?
+
+\includegraphics[width=\textwidth]{Images/planning-GENPRES-004}\\
+Estimates look to be unbiased with expected SE given. Compare to Excel Workbook results.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+What are the precision and bias if I do $s=100$ sites and $K=3$ but hidden heterogeneity in detectability (e.g.\
+due to size, breeding status, coloration, etc). We now create two (or more) groups with different parameters in the approximate
+ratio in the population.\\
+Group 1: $\psi\approx 0.6$, and $p\approx 0.5$ in 50 sites\\
+Group 2: $\psi\approx 0.6$, and $p\approx 0.2$ in 50 sites\\
+\vspace{5mm}
+Add a group and enter the individual group parameters.
+
+\includegraphics[width=0.5 \textwidth]{Images/planning-GENPRES-005}
+\includegraphics[width=0.5 \textwidth]{Images/planning-GENPRES-006}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - GENPRES}
+
+Group 1: $\psi\approx 0.6$, and $p\approx 0.5$ in 50 sites\\
+Group 2: $\psi\approx 0.6$, and $p\approx 0.2$ in 50 sites\\
+\vspace{5mm}
+
+\includegraphics[width=\textwidth]{Images/planning-GENPRES-007}\\
+Are the estimates meaningful?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE I}
+
+Total budget is \$500,000. Cost per new site is \$2,000. Cost per survey is \$400.\\
+$\psi \approx .4$, $p \approx .3$.\\
+\vspace{5mm}
+Plan a standard design. What is forecasted precision on \psihat?
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+What is the impact of going to a hybrid design, i.e.\ compare
+\vspace{3mm}
+\begin{tabular}{|ccccccccc|}\hline
+\multicolumn{9}{c}{Standard design, 24 sites, 192 surveys} \\ \hline
+  & \multicolumn{8}{c}{Survey} \\\hline
+\# sites & 1   &  2  &  3  &  4 & 5  &  6  &  7  &  8   \\ \hline
+24 &           x    & x   & x   & x   & x  &  x  &  x  &   x  \\ \hline
+\end{tabular}
+\vspace{3mm}
+
+\begin{tabular}{|ccccccccc|}\hline
+\multicolumn{9}{c}{Panel design, 36 sites, 144 surveys} \\ \hline
+  & \multicolumn{8}{c}{Survey} \\ \hline
+\# sites & 1   &  2  &  3  &  4 & 5 & 6 & 7 & 8   \\ \hline
+12 &         x     &  x   & x   &  x  &x  & x & x & x    \\
+6 &           x      &  x  & -    & -    & -  & -  & -  & -    \\
+6 &           -      &  -   & x    &x    & -  & -  & -  & -    \\
+6 &           -      &  -   &-     & -    & x  & x  & -  & -    \\
+6 &           -      &  -   &-     & -    & -  & -  & x  & x    \\ \hline
+\end{tabular}\\
+$\psi \approx .4$, $p \approx .3$. Compare results of $p(*)$ and $p(t)$ models.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+\begin{tabular}{|ccccccccc|}\hline
+\multicolumn{9}{c}{Standard design, 24 sites, 192 surveys} \\ \hline
+  & \multicolumn{8}{c}{Survey} \\\hline
+\# sites & 1   &  2  &  3  &  4 & 5  &  6  &  7  &  8   \\ \hline
+24 &           x    & x   & x   & x   & x  &  x  &  x  &   x  \\ \hline
+\end{tabular}
+\vspace{3mm}
+
+Launch GENPRES, select generating model, and complete:
+ 
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+Select which model to analyze data with (you can specify more than one but
+it becomes messy quickly), and save all of the output (able to reproduce everything).
+Don't forget to save your simulation settings using File $\rightarrow$ Save.
+ 
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-002}\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-003}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+Scroll through the output labelled {\it mark.out} (you likely want to rename the file) and find
+the expected values and the ``estimates''.
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-004}\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-005}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+What is effect of going to $\psi(), p(t)$ model?\\
+
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-006}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+\begin{tabular}{|ccccccccc|}\hline
+\multicolumn{9}{c}{Panel design, 36 sites, 144 surveys} \\ \hline
+  & \multicolumn{8}{c}{Survey} \\ \hline
+\# sites & 1   &  2  &  3  &  4 & 5 & 6 & 7 & 8   \\ \hline
+12 &         x     &  x   & x   &  x  &x  & x & x & x    \\
+6 &           x      &  x  & -    & -    & -  & -  & -  & -    \\
+6 &           -      &  -   & x    &x    & -  & -  & -  & -    \\
+6 &           -      &  -   &-     & -    & x  & x  & -  & -    \\
+6 &           -      &  -   &-     & -    & -  & -  & x  & x    \\ \hline
+\end{tabular}\\
+
+Setup 5 groups with $p_s=0$ if a site not surveyed.\\
+Don't forget to change the number of sites visited.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-007}\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-008}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+Look at expected values to check that doing what you expect:\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-009}\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-010}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+What is impact of Hybrid Design with $p(*)$ model?\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-011}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+What is impact of Hybrid Design with $p(t)$ model?\\
+\includegraphics[width=\textwidth]{Images/planning-ssss-hybrid-012}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Planning - EXERCISE II}
+
+How many sites would you need to match expected precision from standard design?
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

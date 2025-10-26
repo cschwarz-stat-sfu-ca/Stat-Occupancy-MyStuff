@@ -1,0 +1,851 @@
+
+
+
+%*********************************** Multiple Species; Single Season - complete   ******************
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season}
+\begin{center}
+{\LARGE Multiple-Species Single-Season Occupancy Studies}
+\end{center}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season}
+Objectives:
+\begin{itemize}
+\item Does occupancy of site by 1 species depend on presence/absence of other species?
+\item Does colonization and local extinction depend on presence/absence of other species
+\item Does detection of 1 species depend on presence/absence/detection of other species?
+\item Estimated \# species on sites - species richness.
+\item Community similarity among sites.
+\item Species turn over rates.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Sampling Protocol}
+
+Sampling Protocol:
+\begin{itemize}
+\item Landscape divided (artificially or naturally) into $S$ patches or cells or SITES.
+
+\item Select $s << S$ sites at random (all sites have equal probability of selection).
+\item Visit each site $K_y$ times in each of $Y$ (years) seasons.
+\item Record detection or not detection of {\bf two species} in site $i$ in year $y$ in  visit $k$. [Most software
+can only deal with 2 species.]
+
+\item PRESENCE: Create a {\bf Detection/Encounter History} for each {\bf SPECIES} in each visited site \\e.g.\ 011 00
+0110. [No blanks between season when input into programs.]. For $s$ sites, you will have $2s$ detection/encounter histories.
+\item MARK: Create a detection/encounter history using 2 `digits' for each survey, with the first digit being ./0/1 not searched/ not detected/ detected for
+species A, and the second digits similarly for species B.
+\end{itemize}
+
+\end{frame}
+
+\newcommand\vstrut{\rule{0pt}{2.6ex}}
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{3mm}
+\begin{itemize}
+\item If two species occupancy are INDEPENDENT, then $\psi^{AB}=\psi^A\psi^B$ and table simplifies.
+\item If two species ``like''/``dislike'' each other, then $\psi^{AB} >/< \psi^A \psi^B$.
+\item Look at margins of tables.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-001}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0}{0.3 \times 0.5}=0$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-002}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.1, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.1}{0.3 \times 0.5}=0.67$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-003}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.2, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.2}{0.3 \times 0.5}=1.33$.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-004}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.3, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.3}{0.3 \times 0.5}=2.0$.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+Occupancy:\\
+{\it Species Interaction Factor }
+$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$\\
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.\\
+\includegraphics[width=0.8 \textwidth]{Images/multi-species-pattern-005}\\
+$\psi^A=0.5, \psi^B=0.3, \psi^{AB}=0.15, SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}=\frac{0.15}{0.3 \times 0.5}=1.0$.
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Dynamics}
+
+
+Detection:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+$r_s^{AB}$ = prob of detecting BOTH species when both are present.\\
+$r_s^{Ab}$ = prob of detecting A, but not B when both species are present.\\
+$r_s^{aB}$ = prob of not detecting A. detecting B, when both species are present.\\
+$r_s^{ab} = 1-r_s^{AB}-r_s^{Ab}-r_s^{aB}$ = prob of detecting neither species when both are present.
+
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Assumptions}
+
+\begin{enumerate}
+\item Occupancy state of sites is constant during all single-season surveys  FOR EACH SPECIES (closure).
+\item Probability of occupancy ($\psi$) is equal across all sites (homogeneity).
+\item Probability of detection ($p$) given occupancy is equal across all sites (homogeneity).
+\item Detection of species in each survey of a site is independent of those on other surveys
+\item Detection histories at each location are independent
+\item No false positives.
+ \end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+History$^A$= 110; History$^B$ = 000\\
+\hspace{1cm} $\psi^{AB} r_1^{Ab} r_2^{Ab} r_3^{ab} + (\psi^A -\psi^{AB})p_1^A p_2^A (1-p_3^A)$
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+History$^A$= 011; History$^B$ = 010\\
+\hspace{1cm} $\psi^{AB} (1-r_1^{AB}-r_1^{Ab}-r_1^{aB})  r_2^{AB} r_3^{AB} $
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+
+
+History$^A$= 000; History$^B$ =101\\
+$\psi^{AB} r_1^{AB} (1-r_2^{AB}-r_2^{Ab}-r_2^{aB}) r_3^{AB} + (\psi^B-\psi^{AB})p_1^B(1-p_2^B)p_3^B$
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - History Probabilities}
+{\bf Occupancy}:\\
+\begin{tabular}{llll}\hline
+          &          & \multicolumn{2}{c}{Species B} \\
+          &           & Present     &  Absent  \\ \hline
+\vstrut Species A & Present &   $\psi^{AB}$ & $\psi^A - \psi^{AB}$ \\
+                 & Absent  &   $\psi^B-\psi^{AB}$ & $1-\psi^A-\psi^B + \psi^{AB}$ \\ \hline
+\end{tabular}\\
+\vspace{1mm}
+{\bf Detection}:\\
+\begin{tabular}{llll}\hline
+               &               & \multicolumn{2}{c}{Species B} \\
+                &              & Present                     &  Absent  \\ \hline
+\vstrut Species A & Present &   $r_s^{AB}, r_s^{Ab}, r_s^{aB}$            & $p_s^A$ \\
+                 & Absent  &   $p_s^B$                & 0             \\ \hline
+\end{tabular}\\
+\vspace{2mm}
+
+
+History$^A$= 000; History$^B$ =000\\
+You don't want to write this out without using matrices!
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization}
+
+{\bf Problem}: Previous parameterization in $\psi$ leads to numerical difficulties when 
+maximizing the likelihood.\\
+\vspace{3mm}
+{\bf Alternate parameterization} starts by defining a {\it Species Interaction Factor (SIF)}
+$$ SIF^{\psi}=\phi = \frac{\psi^{AB}}{\psi^A \psi^B}$$
+$SIF <1 \rightarrow$ co-occur less frequently than if independent \\
+$SIF >1 \rightarrow$ co-occur more frequently than if independent.
+\vspace{3mm}
+$$\psi^{AB} = \psi^A \psi^B SIF$$
+Note that:
+$$max(\psi^A + \psi^B -1,0 \le \psi^{AB} \le min(\psi^A, \psi^B)$$ 
+which leads to restrictions of $SIF$\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Alternate Parameterization}
+
+{\bf Problem}: Previous parameterization in $p$ leads to numerical difficulties.\\ 
+\vspace{3mm}
+{\bf Alternate parameterization} starts by defining a {\it Species Interaction Factor ($SIF^r$)}
+$$ r^{AB} = r^{A} r^{B} SIF^{r}$$
+where $r^A$ = marginal prob of detection of Species A regardless of detection of Species B given that both are present.\\
+$SIF^r = \delta$ in some papers.\\
+$SIF <1 \rightarrow$ detected less frequently than if independent .\\
+$SIF >1 \rightarrow$ detected more frequently than if independent.\\
+\vspace{3mm}
+There are similar restrictions on the range of the $SIF^r$.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Biological Hypotheses}
+
+\begin{enumerate}
+\item Level of co-occurance of species:
+\begin{itemize}
+\item H: $SIF^\psi$=1. E.g.\ do spotted owls and barred owls use sites independently? 
+\end{itemize}
+\item Detection of species when both are present.
+\begin{itemize}
+\item H: $SIF^r$=1.  E.g.\ does detection of a predator affect detection of a prey (given that both occupy site)?
+\end{itemize}
+\item Detection of species if other is present/absent?
+\begin{itemize}
+\item H: $r^A = p^A$? H:$r^B = p^B$? E.g.\ Does detection of a spotted owl depend if barred owl occupies site?
+\end{itemize} 
+\end{enumerate}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+Co-occurence of Jordan's salamander ({\it Plethodon jordani}) (PJ) and members of {\it Plethodon glutinosus} (PG)
+in Great Smokey Mountains National Park (MacKenzie et al. 2004).\\
+\vspace{3mm}
+$s=88$ sites; $K=5$\\
+\vspace{3mm}
+Open the dataset in OccupancySampleData. Paste data into Presence.\\
+You need to STACK the two species, i.e. ``number of sites is set to $2\times 88=176$.\\
+Enter the covariate (elevation) twice and standardize it.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Select the single-season two-species model:\\
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-001}\\
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-002}\\
+$\phi=SIF^\psi, \delta=SIF^r$
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the $\psi(S), \phi(.), p(S), r(s), \delta(.)$ - what does this mean?\\
+\includegraphics[width=0.5 \textwidth]{Images/salamander-msss-presence-003}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the $\psi(S), \phi(.), p(S), r(s), \delta(.)$ - what does this mean?\\
+Notice the structure in the Design Matrix below:
+\includegraphics[width=0.7 \textwidth]{Images/salamander-msss-presence-004}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the $\psi(S), \phi(.), p(S), r(s), \delta(.)$ Estimates of Occupancy\\
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-005}\\
+Conclusion? Avoidance (why?)
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the $\psi(S), \phi(.), p(S), r(s), \delta(.)$ Estimates of Detection of PG/PJ when other species absent\\
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-006}\\
+Conclusion? Different detection if the only species present.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the $\psi(S), \phi(.), p(S), r(s), \delta(.)$ Estimates of Detection of PG/PJ when other species present\\
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-007}\\
+Conclusion? Appear to have similar detection given both are present at a site.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the $\psi(S), \phi(.), p(S), r(s), \delta(.)$ Estimates of Detection SIF\\
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-008}\\
+Conclusion?  As before as $\delta \approx 1$.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit 
+\begin{itemize}
+\item $\psi(S), \phi(.),  p(S), r(A)=r(B), \delta(.)$.
+\item $\psi(S), \phi=1, p(S), r(A)=r(B), \delta(.)$. 
+\item $\psi(S), \phi(.), p(S), r(A)=r(B), \delta=1$. 
+\end{itemize}
+Fix the parameter in the Run box and delete relevant column from design matrix.
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-009}\\
+\vspace{3mm}
+Overall conclusion? [Ignores effect of elevation.]
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit 
+\begin{itemize}
+\item $\psi(S), \phi(.),  p(S), r(A)=r(B), \delta(.)$.
+\item $\psi(S), \phi=1, p(S), r(A)=r(B), \delta(.)$. 
+\item $\psi(S), \phi(.), p(S), r(A)=r(B), \delta=1$. 
+\end{itemize}
+Fix the parameter in the Run box and delete relevant column from design matrix.
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-presence-009}\\
+\vspace{3mm}
+Overall conclusion? [Ignores effect of elevation but see MacKenzie et al. 2006.]
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+\begin{center}
+{\Large Using MARK \\ yet another (but more natural IMHO) parameterization}
+\end{center}
+Format for data entry is different than PRESENCE:\\
+$$h_1^A h_1^B h_2^A h_2^B h_3^A h_3^B h_4^A h_4^B \ldots$$
+where the detection of each species occurs in two-digit pairs.\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Launch MARK, import the data in the usual way. Choose the second parameterization.
+Don't forget to enter the 3 covariate and their names.
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+MARK parameterization - Occupancy dynamics.\\
+\begin{itemize}
+\item $\psi^A$ occupancy of species A.
+\item $\psi^{B|A}$ occupancy of species B IF species A is present.
+\item $\psi^{B|a}$ occupancy of species B IF species A is absent.
+\end{itemize}
+If occupancy is independent ($SIF^{\psi}=1$), then $\psi^{B|A}=\psi^{B|a}$.\\
+\vspace{3mm}
+Advantage of this parameterization is that all three parameters are free to vary between 0 and 1 without
+any odd restrictions.\\
+\vspace{3mm}
+$\psi^B=\psi^{B|A}\psi^A + \psi^{B|a}(1-\psi^A)$, $\psi^{A~and~B}=\psi^{B|A}\psi^A$\\
+\vspace{3mm}
+A $SIF^{\psi}$ can be derived.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+MARK parameterization - Detection Dynamics - Species alone.\\
+\begin{itemize}
+\item $p^{A}$ detection of species A if alone in the site.
+\item $p^{B}$ detection of species B if alone in the site.
+\end{itemize}
+These parameters have no information about joint species dynamics.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+MARK parameterization - Detection Dynamics - Both species present.\\
+\begin{itemize}
+\item $r^{A}$  detection of species A if both species on site.
+\item $r^{B|A}$ detection of species B if species A detected when both species on site.
+\item $r^{B|a}$ detection of species B if species A not detected when both species on site.
+\end{itemize}
+If detection of species is independent ($SIF^r=1$) then $r^{B|A}=r^{B|a}$.\\
+\vspace{3mm}
+Advantage of this parameterization is that all three parameters are free to vary between 0 and 1 without
+any odd restrictions.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the full model $\psi(A, B|A,B|a), p(A,B), r(A, B|A, B|a)$ - Occupancy\\
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-002}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the full model $\psi(A, B|A,B|a), p(A,B), r(A, B|A, B|a)$ - Detection when only one species present\\
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-003}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit the full model $\psi(A, B|A,B|a), p(A,B), r(A, B|A, B|a)$ - Detection when both species present\\
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-004}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+$\psi(A, B|A,B|a), p(A,B), r(A, B|A, B|a)$ - Results - Occupancy
+
+\includegraphics[width=0.9 \textwidth]{Images/salamander-msss-MARK-005}\\
+\includegraphics[width=0.9 \textwidth]{Images/salamander-msss-MARK-006}\\
+$SIF^{\psi} = \frac{\psi^{A~and~B}}{ \psi^A \psi^B}=\frac{0.18} {0.57 \times 0.48}$
+Conclusions? \\
+Avoidance (look at PsiBA vs.\ PsiBa)
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+$\psi(A, B|A,B|a), p(A,B), r(A, B|A, B|a)$ - Results - Detection
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-005}\\
+Conclusions? 
+\begin{itemize}
+\item No interference in detection of A when other species present. Compare pA vs.\ rA.
+\item Interference in detection of B when other species present. Compare pB vs.\ ( rBA and rBa).
+\item No influence in detection of B by detection of A when both species present. Compare rBA vs.\ rBa.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Fit 
+\begin{itemize}
+\item $\psi(A, B|A, B|a),  p(A, B), r(A, B|A=B|a)$.
+\item $\psi(A, B|A=B|a),  p(A, B), r(A, B|A=B|a)$. 
+\item $\psi(A, B|A, B|a),  p(A, B), r(A=B|A=B|b)$. 
+\end{itemize}
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-007}\\
+\vspace{3mm}
+Overall conclusion? [Ignores effect of elevation but see MacKenzie et al. 2006.]
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Add the (standardized) elevation covariate to the $\psi, p, r$ terms using the design matrix.
+[Try first the $\psi$ terms and then the other terms], 
+[No need to check the standardized covariate term in the Run box]
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-008}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-009}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Adding (standardized) elevation covariate results.\\
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-010}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Adding (standardized) elevation covariate results - what is happening?
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-011}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+Adding (standardized) elevation covariate results - what is happening?\\
+Export the regression functions (on the logit scale)
+\includegraphics[width=\textwidth]{Images/salamander-msss-MARK-012}\\
+Generate a plot of the occupancy as a function of elevation (see original spreadsheet)
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Example}
+
+\includegraphics[width=0.7 \textwidth]{Images/salamander-msss-MARK-013}\\
+Conclusion? Species interaction may solely be a function of elevation.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Study Design Issues}
+
+\begin{itemize}
+\item VERY data hungry!
+\item Similar design issues as seen previously.
+\item {\LARGE NEW} Length of Season
+\begin{itemize}
+\item Sites must be closed over season.
+\item ``Co-occurrence'' influenced by how ``season'' is defined.
+\end{itemize}
+\item Similar concerns about ``co-occurrence'' at SITE level and size of size influences this.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Spotted owl vs. barred owl. Based on:
+\begin{quote}
+Bailey, L.L,  Reid, J.A., Forsman, E.D., Nichols, J.D. 2009.\\
+Modeling co-occurrence of northern spotted and barred owls: Accounting for detection probability differences.\\
+Biological Conservation, 142, 2983--2989
+\end{quote}
+$s=151$ sites, surveyed $K=10$ times, and recorded detection/not detection of spotted and barred owls.
+Use one covariate = Nite = if survey was done at night.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+PRESENCE models (interpret)
+\begin{itemize}
+\item $\psi(S), \phi, p(S), r(S), \delta$
+\item $\psi(S), \phi=1, p(S), r(S), \delta$
+\item $\psi(S), \phi=1, p(S), r(S), \delta=1$
+\item $\psi(S), \phi, p(S \times Nite), r(S \times Nite), \delta$
+\item $\psi(S), \phi=1, p(S \times Nite), r(S \times Nite), \delta$
+\item $\psi(S), \phi=1, p(S \times Nite), r(S \times Nite), \delta=1$
+\end{itemize}
+Hints:
+\begin{itemize}
+\item Why isn't $Nite$ used as covariate for $\psi$?
+\item Remember to stack the spotted owl and barred owl data and to stack the covariate TWICE.
+\item The initial design matrix for detection has only 1 column of 1's and needs to be changed.
+\item Don't forget to delete columns in the design matrix when setting $\phi=1$ or $\delta=1$.
+\item $S \times Nite$ means TWO logistic regressions, each having an intercept and a slope.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+PRESENCE results:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-PRESENCE-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of PRESENCE Design matrix to make $p^A$ same over all surveys:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-002}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of PRESENCE Design matrix to model $p^A \times Nite $ \\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-003}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+MARK models (interpret)
+\begin{itemize}
+\item $\psi(A, B|A, B|a),  p(A,B), r(A, B|A, B|a)$
+\item $\psi(A, B|A=B|a),  p(A,B), r(A, B|A, B|a)$
+\item $\psi(A, B|A=B|a), p(A,B), r(A, B|A=B|a)$
+\item $\psi(A, B|A, B|a),  p(A,B \times N), r(A, B|A, B|a \times N)$
+\item $\psi(A, B|A=B|a), p(A,B \times N), r(A, B|A, B|a \times N)$
+\item $\psi(A, B|A=B|a), p(A,B \times N), r(A, B|A=B|a \times N)$
+\end{itemize}
+Hints:
+\begin{itemize}
+\item Why isn't $Nite$ used as covariate for $\psi$?
+\item Use the second parameterization.
+\item Use the DESIGN matrix (rather than PIMS) to enforce equal rates across surveys as it is easier to modify when including Nite covariate. (see next slides).
+\item Don't forget to use all 10 (temporal) covariates rather the same (temporal) covariate for all 10 surveys.
+
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+MARK results:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-001}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of MARK Design matrix to make $p^A$ same over all surveys:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-002}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of MARK Design matrix to model $p^A \times Nite $ \\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-003}\\
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

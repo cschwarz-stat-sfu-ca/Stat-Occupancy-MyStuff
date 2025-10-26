@@ -1,0 +1,310 @@
+
+
+
+%*********************************** Single Species; Single Season  Using  MARK ******************
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK vs PRESENCE}
+
+MARK is an alternative program to PRESENCE. 
+
+\vspace{3mm}
+Choice between MARK and PRESENCE:
+\begin{itemize}
+\item About 70\% of models are common across both platforms.
+\item Each program has some specialized models (e.g. PRESENCE has spatial and mixture models)
+\item MARK handles model selection ``better''
+\end{itemize}
+
+Cautions about switching between platforms:
+\begin{itemize}
+\item Similar (but not the same) data structures.
+\item Model specified differently.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Input file format}
+
+MARK input file format:
+\begin{itemize}
+\item *.inp file name but a simple text file
+\item each line take format\\
+ \hspace{2cm} hhhhh  count ;  /* This is a comment */  \\
+ where h is 0 or 1; count is typically 1; add comments anywhere. 
+ \item Example\\
+ \hspace{2cm} 10100 1; /* site 27 */\\
+ \hspace{2cm} 11100 1; /* site 33 */\\
+ \hspace{2cm} 00000 1; /* site 45 */\\
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+Converting from PRESENCE data.\\
+Open PRESENCE and find old project or open new project
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-001}
+
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+View the data
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-002}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Save the data as a MARK *.inp file
+
+\includegraphics[width=0.5 \textwidth]{Images/BlueRidgeExample-MARK-003}
+\includegraphics[width=0.5 \textwidth]{Images/BlueRidgeExample-MARK-004}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+View the MARK *.inp file
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-005}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Launch MARK and select NEW project.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-006}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Select class of models (Occupancy models)
+
+\includegraphics[height=0.75 \textheight]{Images/BlueRidgeExample-MARK-007}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Select type of Occupancy Model
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-008}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Complete the initial screen. CAUTION - you cannot correct errors after you finish this screen.
+MARK creates specialized files (*.FPT, *.DBF) - DO NOT CHANGE.
+
+\includegraphics[height=0.75 \textheight]{Images/BlueRidgeExample-MARK-009}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Now you are ready to specify model - hurray! \\
+
+MARK used a different (but similar) paradigm to PRESENCE.\\
+Open the PIM menu:
+
+\includegraphics[width=1.00 \textwidth]{Images/BlueRidgeExample-MARK-010}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Specify entries in PIM to make parameters equal. For example the
+$\psi(*), p(*)$ model has entries below. The actual values are NOT important. 
+
+
+CAUTION: Do NOT share PIM entries across parameters.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-011}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+RUN the model
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-012}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Specify a sensible model name. Use the standard naming conventions.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-013}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Look at  RESULTS Window. Similar to PRESENCE but AIC has a second order correction factor
+applied so slightly different from PRESENCE AIC.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-014}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Look at  REAL estimates. Same as PRESENCE (not surprising)
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-015}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Fit the model where $p$ varies over sampling occasions.
+
+Fit the model where $p(1)=p(2)$ and $p(3)=p(4)=p(5)$.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+PIM for model where $p$ varies over sampling occasions.\\
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-016}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+PIM for model where $p(1)=p(2)$ and $p(3)=p(4)=p(5)$.\\
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-017}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+RESULTS window for 3 models. Think of relative support for these 3 models
+and the implications of the results.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-018}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Model average the \psihat.
+
+\includegraphics[width=0.5 \textwidth]{Images/BlueRidgeExample-MARK-019}\\
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-020}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - MARK - Salamander}
+
+Results of model averaging for $\psi$.
+
+\includegraphics[width=\textwidth]{Images/BlueRidgeExample-MARK-021}
+
+Because estimates are so similar across models, the model averaged estimate
+is not that different and the model averaged se (unconditional SE in output) is only slightly larger
+than individual se.
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

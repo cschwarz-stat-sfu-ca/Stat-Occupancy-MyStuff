@@ -1,0 +1,607 @@
+
+
+
+%*********************************** Single Species; Multi Season  Planning and Study Design *****************
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season }
+
+\begin{center}
+{\LARGE Robustness, Planning,  and Study Design}
+\end{center}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Robustness}
+
+Key Assumptions that lead to bias if violated.
+\begin{itemize}
+\item Homogeneity in ALL parameters (occupancy, colonization, extinction, catchability) across sites.
+\begin{itemize}
+\item Heterogeneity leads to bias in occupancy (usually negative). Try covariates and similar models as seen in Single-Season case.
+\end{itemize}
+\item Occupancy status constant in a site within a season.
+\begin{itemize}
+\item Random movement WITHIN seasons ok, but interpretation of occupancy must be modified to reflect
+both occupancy and movement.
+\item Immigration OR Emigration (not both) leads to biases, but can be handled by pooling (K-1/1, 1/K-1) surveys within a season
+into two ``surveys'' and allowing $p$ to vary among these 2 pooled-surveys. Estimate the probability of occupancy at end/beginning. Colonization/extinction
+bias is small. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Allocation of effort: Number of sites vs.\ Number of surveys.\\
+MacKenzie and Royle (2005). J. Applied Ecology,  42, 1105-1114.\\
+doi: 10.1111/j.1365-2664.2005.01098.x \\
+\vspace{3mm}
+Starting principles:
+\begin{itemize}
+\item Randomization - makes your sample representative of population
+\item Replication - controls precision
+\item Stratification - controls for noise, e.g.\ via covariates
+\end{itemize}
+
+No amount of statistical wizardry can rescue a badly executed survey.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Results similar to those for single season models with similar tradeoffs between
+number of sites and surveys/site.\\
+\vspace{3mm}
+Use GENPRES to do simulation validation of experiment!
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Defining a ``site'':
+\begin{itemize}
+\item What is spatial scale were presence/absence is meaningful?
+\begin{itemize}
+\item E.g.\ Remnant forest stands and rare species. Is information at stand level sufficient or do you 
+need information on what fraction of stand is occupied?
+\item E.g.\ Large vs. small home ranges.
+\end{itemize}
+\item ``Larger'' sites have higher probabilities of occupancy than ``smaller'' sites ({\it ceteris paribus}).
+\begin{itemize}
+\item Rule of thumb: occupancy should be 0.2 $\rightarrow$ 0.8 over your sites.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Site selection
+\begin{itemize}
+\item Randomize, randomize, randomize !
+\begin{itemize}
+\item ONLY time non-random sampling acceptable is a census.
+\end{itemize}
+\item Methods of this class assume Simple Random Sample
+\begin{itemize}
+\item Each site has EQUAL probability of selection
+\item Each site selected independently of other sites
+\end{itemize}
+\item More complex designs possible, buy beyond scope of this course (and current software)
+\begin{itemize}
+\item Sites are forest stands of different areas and selection is proportion to size of stand (pps).
+\item Sites are selected adaptively in waves, i.e.\ sites near where occupancy found are selected with higher probability.
+\item Sites are selected using cluster and multi-state designs, e.g.\ random select stands, measure all trees in stand.
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+{\LARGE NEW} More on Site Selection
+
+\begin{itemize}
+\item AVOID selecting sites based on ``prior'' knowledge of occupancy UNLESS you are only interested in 
+changes in occupancy of these sites. E.g.\ Selecting previously occupied stands and measuring change in occupancy over time in 
+multi-season models.
+\item ``Regression-to-the-mean'' if sites are selected based on historical occupancy
+rather than a random sample. Extinction probabilities may be ok, but other vital parameterss may be biased.
+\item Some stratification may be needed, i.e.\ historical sites = one stratum, new sites = second stratum).
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Defining a ``Season''.
+\begin{itemize}
+\item Critical assumption of closure, i.e.\ occupancy of site does not change over season.
+\begin{itemize}
+\item Random movement is analyzable but interpretation of ``occupancy'' must be modified.
+\item Immigration/emigration lead to estimates of occupancy with no direct interpretation.
+\end{itemize}
+\item Length of season depends on stability of population, i.e.\ slowly moving animals can be survey over longer
+``seasons'' with closure among sites.
+\item ``Larger'' sites can have longer ``Seasons'' as closure more likely to be satisfied for slowly moving animals, but
+local deaths may be problematic.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+{\LARGE NEW} Time between Seasons 
+\begin{itemize}
+\item Often this is not under control of experimenter, e.g.\ single breeding season/year.
+\item Key consideration is what scale does extinction and colonization take place?
+\begin{itemize}
+\item Extinction and colonization probabilities are NET, i.e.\ not possible to separate ``temporary'' extinction and colonization 
+between seasons (i.e. the ``Rescue'' hypothesis).
+\item Careful not to extrapolate to longer/shorter time intervals because probabilities may not be homogeneous over time.
+\end{itemize}
+\item Use same time intervals between seasons.
+\begin{itemize}
+\item Not biologically sensible to calibrate NET colonization /extinction to a per-unit-time basis.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+{\LARGE NEW} Same or different sites across seasons? 
+\begin{itemize}
+\item Can adjust for some missing sites in seasons by missing values.
+\item Panel designs possible (e.g.\ 20 sites measured in each of 5 years, vs.\
+10 sites measured in all years and additional 10 sites measured in year 1, new 10 sites in year 2, etc.
+\item MacKenzie (2005) found:
+\begin{itemize}
+\item Panel and Fixed sites both equally efficient in detecting trends.
+\item Main consideration is number of SITES.
+\item Important than proper sampling be done in panel designs.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+{\LARGE NEW} More sites vs.\ more seasons? 
+Is it better to measure 200 sites for 5 years; or 100 sites for 10 years?\\
+
+
+CV of trend estimates (0.2/year on logit scale) with 10/100/200 sites in 2, 4, 8 seasons ($K=3, p=0.5$).\\
+\includegraphics[width=0.4 \textwidth, angle=90]{Images/planning-ssms-002}\\
+Mackenzie et al (2005).
+
+\begin{itemize}
+\item Longer is ``better''.
+\item Short time frames require LARGE sample sizes to detect trend.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%-----------------------------------------------
+\begin{frame}[allowframebreaks]
+\frametitle{Single Species; Multi-season - Planning}
+
+Conducting repeat surveys.
+\begin{itemize}
+\item Many options available:
+\begin{itemize}
+\item Visit site multiple times with a single survey per visit.
+\item Visit site one with multiple INDEPENDENT surveys (e.g.\ different observers, different transects, different quadrats to look for fecal pellets)
+\end{itemize}
+\item Key is that repeat surveys need to be INDEPENDENT
+\begin{itemize}
+\item CAUTION: Detect an animals den on first visit; second visit keys on den location.
+\begin{itemize}
+\item Use different observer on each visit who does not know location of den.
+\item Use ``removal'' method (see later) where surveys stop after occupancy established.
+\item Define ``already detected'' covariate in modelling
+\end{itemize}
+\item CAUTION: Multiple simultaneous surveys with very low density (e.g.\ one nest per site and several transects are run) 
+are PROBLEMATIC because 
+if one survey detects the nest, the other survey MUST (by definition) not detect the nest.
+\end{itemize}
+\item How will you align different surveys if models with $p(t)$ are used (e.g.\ think of the American Toad exercise).
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Conducting repeat surveys (continued).
+\begin{itemize}
+\item Avoid confounding observer/ site/ temporal effects.
+
+\includegraphics[width=\textwidth]{Images/planning-001}\\
+Design B is better. [From MacKenzie et al (2006)]
+\item Rotate observers among sites and surveys to avoid consistent observer effects.
+\end{itemize}
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Optimal number of surveys/site (ignoring costs) for standard design still applicable to
+multi-season designs.
+\includegraphics[width=\textwidth]{Images/planning-002}\\
+For very low detectability, need to take many surveys in each site!
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+What drives sample size?
+\vspace{3mm}
+
+Level of acceptable precision for occupancy estimate
+\begin{itemize}
+\item Preliminary survey:  SE of 25\% of $\widehat{\psi}$, i.e.\ if $\widehat{\psi}=0.80$ then $se\approx 0.20$.
+\item Management work: SE of 10\% of $\widehat{\psi}$, i.e.\ if $\widehat{\psi}=0.80$ then $se \approx 0.08$.
+\item Scientific work: SE of 5\% of $\widehat{\psi}$, i.e.\ if $\widehat{\psi}=0.80$, then $se \approx 0.04$.
+
+\end{itemize}
+
+\vspace{3mm}
+Initial guess of probability of occupancy and detection. (Past surveys; other similar work).
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Which is better?\\
+\vspace{3mm}
+\begin{tabular}{|ccccc|}\hline
+\multicolumn{5}{c}{Standard design, 24 sites, 192 surveys} \\ \hline
+  & \multicolumn{4}{c}{Season} \\\hline
+\# sites & 1   &  2  &  3  &  4   \\ \hline
+24 &         xx  & xx & xx & xx  \\ \hline
+\end{tabular}
+\vspace{3mm}
+
+or\\
+\vspace{3mm}
+\begin{tabular}{|ccccc|}\hline
+\multicolumn{5}{c}{Panel design, 48 sites, 240 surveys} \\ \hline
+  & \multicolumn{4}{c}{Season} \\ \hline
+\# sites & 1   &  2  &  3  &  4   \\ \hline
+12 &         xx  & xx & xx & xx   \\
+36 &         xx  &  -- & -   & xx   \\ \hline
+\end{tabular}
+$\psi_1=.60, \epsilon=0.25, \gamma=0.20, K=2, p_{s1}=.25, p_{s2}=.75$\\
+$\psi$ declines from 0.60 to 0.40 (how is this computed?).
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Launch GENPRES; make sure Single Species; Multi-Season model is selected:
+
+\includegraphics[height=0.8 \textheight]{Images/planning-ssms-GENPRES-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Set up first design:\\
+\begin{tabular}{|ccccc|}\hline
+\multicolumn{5}{c}{Standard design, 24 sites, 192 surveys} \\ \hline
+  & \multicolumn{4}{c}{Season} \\\hline
+\# sites & 1   &  2  &  3  &  4   \\ \hline
+24 &         xx  & xx & xx & xx  \\ \hline
+\end{tabular}
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-GENPRES-002}\\
+Why are some entries 0?\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Save the Design:\\
+\includegraphics[width=0.25 \textwidth]{Images/planning-ssms-hybrid-001}\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-002}\\
+\end{frame}
+
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+There is no $\psi(TimeTrend)$ model in GENPRES, so we need to save
+the expected counts and analyze the ``data'' in PRESENCE ourself.
+\vspace{3mm}
+Select what parts of output to see $\ldots$\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-003}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+$\ldots$ run any of the multi-season model, IGNORE THE RESULTS, $\ldots$
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-004}\\
+
+\vspace{3mm}
+$\ldots$  find the generated *.PAO and *.INP files
+which contain the expected counts $\ldots$
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-005}\\
+$\ldots$ and rename these `data' files.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Analyze the expected counts like real data using MARK/PRESENCE.
+You will want the $\psi, \epsilon, p$ or $\psi, \gamma, p$ parameters in order 
+to model a time trend in $\psi$.\\
+\vspace{3mm}
+Start a new project in MARK, select the appropriate models, read in the expected counts,
+in the usual fashion.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Set up the PIM  matrices $\ldots$.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-006}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Set up the PIM  matrices $\ldots$.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-007}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+$\ldots$ and DESIGN matrices.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-008}\\
+Why this format?
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Run the model and look at estimates.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-009}\\
+Estimates of $\psi$ a bit biased but bias acceptable. Recall that trend is on the logit scale.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Run the model and look at estimates.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-010}\\
+Estimates of $\gamma$ a bit biased but bias acceptable. 
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Run the model and look at estimates of TREND (the first 2 beta values) (why?)
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-011}\\
+Failed to detect a trend.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Repeat for Hybrid Design.\\
+\vspace{3mm}
+\begin{tabular}{|ccccc|}\hline
+\multicolumn{5}{c}{Panel design, 48 sites, 240 surveys} \\ \hline
+  & \multicolumn{4}{c}{Season} \\ \hline
+\# sites & 1   &  2  &  3  &  4   \\ \hline
+12 &         xx  & xx & xx & xx   \\
+36 &         xx   & - -  & - -   & xx   \\ \hline
+\end{tabular}
+$\psi_1=.60, \epsilon=0.25, \gamma=0.20, K=2, p_{s1}=.25, p_{s2}=.75$\\
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-012}\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-013}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Repeat for Hybrid Design.\\
+\vspace{3mm}
+\begin{tabular}{|ccccc|}\hline
+\multicolumn{5}{c}{Panel design, 48 sites, 240 surveys} \\ \hline
+  & \multicolumn{4}{c}{Season} \\ \hline
+\# sites & 1   &  2  &  3  &  4   \\ \hline
+12 &         xx  & xx & xx & xx   \\
+36 &         xx   & - -  & - -   & xx   \\ \hline
+\end{tabular}
+$\psi_1=.60, \epsilon=0.25, \gamma=0.20, K=2, p_{s1}=.25, p_{s2}=.75$\\
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-013}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Set up a new MARK project and refit the same model as the standard design.
+
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Run the model and look at estimates.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-014}\\
+Estimates of $\psi$ a bit biased but bias acceptable. Recall that trend is on the logit scale.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Run the model and look at estimates.
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-015}\\
+Estimates of $\gamma$ a bit biased but bias acceptable. 
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Run the model and look at estimates of TREND (the first 2 beta values) (why?)
+
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-016}\\
+Failed to detect a trend.
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Design effect.\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-009}\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-014}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Design effect.\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-010}\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-015}\\
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning}
+
+Design effect.\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-011}\\
+\includegraphics[width=\textwidth]{Images/planning-ssms-hybrid-016}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Multi-season - Planning - EXERCISE}
+
+\begin{itemize}
+\item What sample size would I need to detect a trend with both designs?
+\item Is there another design that might be considered?
+\end{itemize}
+Hints:
+\begin{itemize}
+\item SE are roughly proportion to $\frac{1}{\sqrt{n}}$, i.e.\ to halve a SE you need 4x the sample size.
+\item Data cloning, i.e.\ replicate an existing dataset multiple times?
+\item MARK does NOT allow you to ``drop'' new data into an existing analysis (groan), but a clever
+use of groups where groups share parameters can ``mimic'' changing sample sizes. 
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+

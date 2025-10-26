@@ -1,0 +1,123 @@
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Spotted owl vs. barred owl. Based on:
+\begin{quote}
+Bailey, L.L,  Reid, J.A., Forsman, E.D., Nichols, J.D. 2009.\\
+Modeling co-occurrence of northern spotted and barred owls: Accounting for detection probability differences.\\
+Biological Conservation, 142, 2983--2989
+\end{quote}
+$s=151$ sites, surveyed $K=10$ times, and recorded detection/not detection of spotted and barred owls.
+Use one covariate = Nite = if survey was done at night.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+PRESENCE models (interpret)
+\begin{itemize}
+\item $\psi(S), \phi, p(S), r(S), \delta$
+\item $\psi(S), \phi=1, p(S), r(S), \delta$
+\item $\psi(S), \phi=1, p(S), r(S), \delta=1$
+\item $\psi(S), \phi, p(S \times Nite), r(S \times Nite), \delta$
+\item $\psi(S), \phi=1, p(S \times Nite), r(S \times Nite), \delta$
+\item $\psi(S), \phi=1, p(S \times Nite), r(S \times Nite), \delta=1$
+\end{itemize}
+Hints:
+\begin{itemize}
+\item Why isn't $Nite$ used as covariate for $\psi$?
+\item Remember to stack the spotted owl and barred owl data and to stack the covariate TWICE.
+\item The initial design matrix for detection has only 1 column of 1's and needs to be changed.
+\item Don't forget to delete columns in the design matrix when setting $\phi=1$ or $\delta=1$.
+\item $S \times Nite$ means TWO logistic regressions, each having an intercept and a slope.
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+PRESENCE results:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-PRESENCE-001}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of PRESENCE Design matrix to make $p^A$ same over all surveys:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-002}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of PRESENCE Design matrix to model $p^A \times Nite $ \\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-003}\\
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+MARK models (interpret)
+\begin{itemize}
+\item $\psi(A, B|A, B|a),  p(A,B), r(A, B|A, B|a)$
+\item $\psi(A, B|A=B|a),  p(A,B), r(A, B|A, B|a)$
+\item $\psi(A, B|A=B|a), p(A,B), r(A, B|A=B|a)$
+\item $\psi(A, B|A, B|a),  p(A,B \times N), r(A, B|A, B|a \times N)$
+\item $\psi(A, B|A=B|a), p(A,B \times N), r(A, B|A, B|a \times N)$
+\item $\psi(A, B|A=B|a), p(A,B \times N), r(A, B|A=B|a \times N)$
+\end{itemize}
+Hints:
+\begin{itemize}
+\item Why isn't $Nite$ used as covariate for $\psi$?
+\item Use the second parameterization.
+\item Use the DESIGN matrix (rather than PIMS) to enforce equal rates across surveys as it is easier to modify when including Nite covariate. (see next slides).
+\item Don't forget to use all 10 (temporal) covariates rather the same (temporal) covariate for all 10 surveys.
+
+\end{itemize}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+MARK results:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-001}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of MARK Design matrix to make $p^A$ same over all surveys:\\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-002}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Multiple Species; Single-Season - Exercise }
+
+Part of MARK Design matrix to model $p^A \times Nite $ \\
+\includegraphics[width=\textwidth]{Images/sp-ba-owl-msss-MARK-003}\\
+
+\end{frame}
+

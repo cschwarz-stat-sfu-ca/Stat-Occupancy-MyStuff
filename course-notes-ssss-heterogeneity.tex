@@ -1,0 +1,186 @@
+
+
+
+%*********************************** Single Species; Single Season  : Dealing with Heterogeneity ****************
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Heterogeneity}
+
+\begin{center}
+{\LARGE Dealing with (Hidden) Heterogeneity in Detection Probabilities}
+\end{center}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Heterogeneity}
+
+Causes of heterogeneity in detection probabilities
+\begin{itemize}
+\item Different habitats, but use habitat then as covariate.
+\item Different effort, but use models with $p_t$ or covariates.
+\item (Hidden) different abundance in sites. Sites with higher abundance had higher chance of detecting an ``occupation'' than sites with lower abundance. 
+Abundance is generally unknown (latent).
+\item (Hidden) differences among individuals (behaviour, size, home ranges). These cannot be measured
+\item (Hidden) differences among sites.
+\end{itemize} 
+Pure Heterogeneity generally causes a negative bias in estimates of occupancy.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Heterogeneity}
+
+Individual/Site  (hidden) heterogeneity - approaches:
+\begin{itemize}
+\item Mixture approach -- 2 or more (hidden) groups of animals/sites with different detection rates. Consequences, more histories than expected of the form 0000 or 1111.
+\item Distribution of detectability approach -- animal/site detection rates modeled by distribution. Consequences, more histories than expected of the form 0000 or 1111.
+\end{itemize} 
+In both cases, the group members is NOT known (latent).
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Heterogeneity - \MARK}
+
+Finite Mixture Approach - Bull Frog Example\\
+\vspace{3mm}
+500 ponds were visited at 4 occasions and the observer spent 30 minutes listening for call.
+
+\vspace{3mm}
+Open MARK, and import the {\it bullfrog.inp} data in the usual fashion.\\
+Fit the $\psi(*), p(*)$ model.\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-001}
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Finite Mixture Models - \MARK}
+
+$\psi(*), p(*)$ model results
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-002}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-003}\\
+But the Bootstrap GOF gives evidence of a poor fit (goodness-of-fit p-value $< 0.01$).\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Finite Mixture Models - \MARK}
+Change the data type to a Finite-Mixture Model (usually 2 groups is sufficient):
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-004}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-005}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-006}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Finite Mixture Models - \MARK}
+There is a mixing proportion ($\pi$) (why only 1 value?) and
+detection has two rows corresponding to the two (latent) groups.
+
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-007}\\
+Run this model $\psi(*), p(\text{*~-~2~groups})$.\\ 
+May need to try different initial values if \psihat\ wanders off to 1 or 0.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Finite Mixture Models - \MARK}
+Model $\psi(*), p(\text{*~-~2~groups})$
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-008}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-009}\\
+Deviance is much improved (unfortunately Bootstrap GOF not yet available).
+$\Delta AIC$ is large relative to other model.\\
+Careful not to OVER INTERPRET the results -- groups is just a DEVICE to account
+for heterogeneity -- they often have no physical interpretation.\\
+\psihat\ not really affected much so why bother??
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Royle-Nichols models}
+
+Suppose that there are $N_i$ individuals in a site, then the probability of a detection is
+$$p(N_i, r) = 1-(1-r)^{N_i}$$
+where $r$ is the individual detection probability. Note that $N_i$ is not observed, but if you 
+are willing to assume that $N_i$ comes from some distribution (e.g.\ Poisson with parameter $\lambda$ 
+(average density/site), you can ``integrate'' over the hidden $N_i$.\\
+Now $\psi = 1-e^{-\lambda}$. Notice that $\psi$ is a DERIVED parameter and does NOT appear in the model 
+directly.\\
+\vspace{5mm}
+CAUTION: This class of models is VERY sensitive to assumptions about the distribution of the $N_i$.
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Royle-Nichols models}
+
+Change data type\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-010}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-011}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Royle-Nichols models}
+
+Royle-Nichols Poisson model: PIM is very simple! Notice that 
+there is NO PIM for $\psi$ as it is a derived parameter.
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-012}\\
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Royle-Nichols models}
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-013}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-014}\\
+\includegraphics[width=\textwidth]{Images/bullfrog-MARK-015}\\
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}
+\frametitle{Single Species; Single-Season - Heterogeneity Summary}
+Summary about heterogeneity in catchability:
+\begin{itemize}
+\item Usually leads to underestimation of $\psi$.
+\item Largest effects when $p \approx 0$ !
+\item Mixture-models require substantial data to work well.
+\item Better to design studies to minimize heterogeneity.
+\item Measure relevant covariates.
+\item If detectability related to abundance and abundance varies considerably, occupancy 
+modeling not my first choice as estimates are (highly) sensitive to assumptions and minor changes
+in the data.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

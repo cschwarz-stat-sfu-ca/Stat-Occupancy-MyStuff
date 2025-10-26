@@ -1,0 +1,175 @@
+
+
+
+%*********************************** Single Species; Single Season  Covariates ******************
+
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates}
+
+\begin{center}
+{\Large Covariates}
+\end{center}
+
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates}
+
+Covariates can be used for:
+\begin{itemize}
+\item Compare occupancy probabilities among habitat types. For example, is the occupancy in spruce sites different
+than the occupancy in lodgepole pine units.
+\item Reduce heterogeneity. For example, detectability may differ between spruce sites and lodgepole sites.
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile, allowframebreaks]
+\frametitle{Single Species; Single-Season - Covariates}
+
+
+Classes of covariates:
+\begin{itemize}
+
+\item Site covariates that don't change over a season.
+For example, habitat type or the area would be measured on each site. 
+No missing values allowed for site-level
+covariates (why?)
+
+\item Visit (survey) covariates (typically external to the study) that affect all sites simultaneously on a particular visit. For example, rain on a visit may reduce 
+detectability even though effort is same at all visits. No missing values allowed for external
+covariates (why?).
+
+\item Sampling (visit $\times$ site) covariate measured at each visit at each site. 
+For example, the observer who worked that site at this visit 
+Missing values allowed ONLY if a site is not surveyed on a visit. If a site
+is measured on a visit, the sampling covariates must be available.
+\end{itemize}
+The covariates operate on the column (external/visit covariates), rows (site covariates), or cell (sampling
+covariates) in the detection matrix.
+\end{frame}
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates}
+
+Two types of covariates:
+\begin{itemize}
+\item Continuous, e.g.\ occupancy is a function of stem density.\\
+Use the value directly as the covariate.
+\item Discrete, e.g.\ occupancy in spruce or lodgepole pine.\\
+\begin{itemize}
+\item Create categorical variable for category membership (Recommended if possible, e.g. in \RPresence\ or \RMark.)
+
+\item Create indicator variables (0,1) for category membership (necessary in \Presence\ or \MARK).\\
+If a covariate has $K$ categories, you will need to create $K-1$ indicator variables. (Not recommended in \RPresence\  or \RMark)
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates}
+
+Modeling covariate effects is done using the {\it logit} (also known as the {\it log-odds}) link.
+
+If we model $\psi = \beta_0 + \beta_1 x$, then as $x$ varies, the predicted probability
+can be $<0$ or $>1$ which is non-sensical.
+
+Consequently, we model the effects of covariates on the {\it logit} scale 
+$$ logit{\psi} = \log{ \frac{\psi}{1-\psi}} = \beta_0 + \beta_1 x$$
+where $\log()$ is the natural (to the base $e$) logarithm.
+
+The inverse transform is:
+$$\psi = \frac{1}{1+e^{-logit}}$$
+
+\end{frame}
+
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates}
+
+\begin{tabular}{rr} \hline
+Probability & logit() \\ \hline
+.01  & -4.59  \\
+.10 & -2.20   \\
+.4  & -0.41 \\
+.5  & 0   \\
+.6 & 0.41 \\
+.9 & 2.20 \\
+.99 & 4.59 \\ \hline
+\end{tabular}
+
+Notice the symmetry between a probability of 0.01 and 0.99, etc.
+\end{frame}
+
+
+%-----------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Single Species; Single-Season - Covariates}
+
+Example of relationship
+$$logit(\psi)=-2 + 0.3x$$
+\includegraphics[height=0.50 \textheight]{Images/covariates-001}
+
+The fitted curve never goes below 0 or above 1. It is approximately linear in the central
+range of the covariate.
+This relationship can be applied to detectability or occupancy and can include 
+more than one covariate.
+
+
+\end{frame}
+
+
+
+\include{course-notes-design-mat-patterns}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
